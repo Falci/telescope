@@ -66,6 +66,8 @@ assembly "Vibe 8" {
   use handle_bolts = part("handle_bolt.part", copies: 4)
   use finder_shoe = part("finder_shoe.part", rod_d: rod_d)
   use lock_screw = part("lock_screw.part")
+  use lock_insert = part("lock_insert.part")
+  use lock_knob = part("lock_knob.part")
   use red_dot = part("red_dot.part")
   use cable_clips = part("cable_clip.part", copies: 4, rod_d: rod_d)
 
@@ -139,6 +141,8 @@ assembly "Vibe 8" {
   joint wing_3 = fixed(mid_front.wing_3, handle_bolts[3].seat, same_way: true)
   joint finder_at = fixed(rods[0].finder, finder_shoe.seat, same_way: true)
   joint lock_at = fixed(finder_shoe.lock, lock_screw.seat, same_way: true)
+  joint lock_insert_at = fixed(finder_shoe.lock, lock_insert.seat, same_way: true)
+  joint lock_knob_at = fixed(finder_shoe.lock, lock_knob.seat, same_way: true)
   joint red_dot_at = fixed(finder_shoe.finder, red_dot.seat, same_way: true)
   joint cable_at_0 = fixed(rods[0].cable_0, cable_clips[0].seat, same_way: true)
   joint cable_at_1 = fixed(rods[0].cable_1, cable_clips[1].seat, same_way: true)

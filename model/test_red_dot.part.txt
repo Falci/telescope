@@ -3,7 +3,7 @@ part "Test 6: red-dot C" {
   material "PLA"
   color "#e2b62c"
   made by print(walls: 4, infill: 25, supports: false)
-  // Disposable test piece: the click on the rod, the red-dot foot and the M4 nut channel, in 32 mm instead of 52 mm.
+  // Disposable test piece: the click onto the rod, the red-dot foot and the M4 insert hole, 32 mm tall instead of 52 mm.
   body = import("finder_shoe.part")
   top_cut = cut(above: xy(32 mm))
   frame seat = place(origin: [5.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])

@@ -1,0 +1,11 @@
+partdown 3
+part "M4 threaded insert" {
+  // rough: common shop size; check the diameter and length of yours
+  material "Brass"
+  color "#c9a24a"
+  bought
+  designation "M4 heat-set threaded insert, brass, up to 8 mm long"
+  sketch ring_plan on xy { ring = circle(d: 5.6 mm) - circle(d: 4 mm) }
+  ring = extrude(ring_plan, 8 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

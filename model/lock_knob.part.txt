@@ -1,0 +1,21 @@
+partdown 3
+part "Small M4 knob" {
+  material "PLA"
+  color "#26282b"
+  made by print(walls: 4, infill: 40, supports: false)
+  or made by print(walls: 4, infill: 40, supports: false), material "PETG"
+  // A smaller M5 knob: it fits over an M4 hex head, to tighten by hand.
+  param width = 16 mm in 14..20 mm "Width"
+  param thick = 8 mm in 7..10 mm "Height"
+  param head_fit = 7.15 mm in 7..7.5 mm "M4 head pocket (7 mm across flats)"
+  sketch knob_plan on xy(4.5 mm) { knob = circle(d: width - 2.6 mm) + spin(circle(d: 3.4 mm, center: [width / 2 - 1.7 mm, 0]), count: 8) }
+  knob = extrude(knob_plan, thick)
+  sketch hole_plan on xy(4.5 mm) { hole = circle(d: 4.4 mm) }
+  hole = cut(hole_plan)
+  // why: the head goes in from outside, in view; the 2.5 mm floor leaves enough screw for the insert and the foot
+  frame outside = place(origin: [0, 0, 4.5 mm + thick], z: [0, 0, 1], x: [1, 0, 0])
+  sketch head_plan on outside { head = ngon(6, across: head_fit) }
+  head_pocket = cut(head_plan, depth: thick - 2.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, 0, 4.5 mm], z: [0, 0, -1])
+}

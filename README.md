@@ -10,14 +10,21 @@ Interactive model and assembly guide: <https://s.falci.me/telescope> (private to
 
 This repository has every printed part of the tube, so no other project is needed. It doesn't include a mount: the author's motorized base is a separate project. The tube rests on its two altitude wheels (200 mm in diameter, 15 mm thick), so it needs a base that supports them.
 
+Designed for a printer with a 220 x 220 x 220 mm build volume (a Creality Ender-3 V3 SE), so the rings are split into three segments. The largest part is the mirror cell, 215 x 211 mm: turn off the skirt and brim for it.
+
+## About the name
+
+`Vibe 8"` comes from "vibe code": the whole project was created by AI (Claude), in conversation with its owner, who set the goals and reviewed the design. That covers the 3D model, the drawings on the panels, the assembly steps and this guide. The only exceptions are the reused parts listed under [Credits](#credits). The 8" is the mirror's diameter, and "Make no mistakes" is the classic way to end a prompt.
+
 ## Folders
 
 | Folder | Contents |
 |---|---|
-| `tests/` | three disposable plates to calibrate the printer and try the fits; **start here** |
+| `tests/` | disposable pieces to try the fits, as three plates or one by one; **start here** |
 | `parts/` | an STL of every part, in mm and already in printing position |
 | `model/` | editable source (Partdown, the interactive model's format), including the assembly steps in `build_it.tab.txt` |
 | `images/` | pictures used in this guide |
+| `CLAUDE.md` | the project's rules, for continuing it with Claude Code |
 
 ## Before printing the real parts
 
@@ -33,9 +40,31 @@ This repository has every printed part of the tube, so no other project is neede
 
 ![Test batches](images/test-batches.png)
 
-1. `test-batch-1.stl`: square (100 mm arms, 141.4 mm across the diagonal), 20 mm rod stub, clamp and knob. Go on only if they fit.
-2. `test-batch-2.stl`: one fit for each type of screw, nut and clip.
+1. `test-batch-1.stl`: clamp ear and knob. Go on only if they fit.
+2. `test-batch-2.stl`: one fit for each type of screw, nut, insert and clip.
 3. `test-batch-3.stl`: focuser and mirror templates. It takes up almost the whole 220 mm bed; turn the skirt off.
+
+### One piece at a time
+
+`tests/individual/` has the same 16 pieces as separate files, centered and in printing position, to reprint only what failed. The number at the start of the name is the batch.
+
+| File | What it checks | Try it with |
+|---|---|---|
+| `1-clamp-ear` | rod seat, bolt hole and hex head pocket; print it twice and flip one to tighten a full clamp | aluminum rod, M5 hex bolt |
+| `1-knob` | nut pocket | M5 nut |
+| `2-rod-cap` | cap on the rod | aluminum rod |
+| `2-spider-tip` | spider arm inside the cap | `2-rod-cap` |
+| `2-spider-hub` | screw and nut pocket | M4 screw, plain M4 nut |
+| `2-wheel-hub` | wheel screws, 25 mm apart | two M4 screws, M4 lock nuts, altitude wheel |
+| `2-red-dot-clip` | clip on the rod, sight's foot, insert hole | aluminum rod, red-dot, M4 insert |
+| `2-red-dot-knob` | hex head pocket; this is the real part, so keep it if it fits | M4 x 16 hex head screw |
+| `2-cable-clip` | clip on the rod | aluminum rod, 5 mm cable |
+| `2-focuser-mount-nut` | nut channel | M5 x 12, M5 nut |
+| `2-cell-nut` | nut channel | M5 collimation screw, M5 nut |
+| `2-counterweight-nut` | counterweight pocket | M20 nut, 10 x 3 mm magnet |
+| `2-secondary-ring`, `2-m3-pilot` | countersink and screw into plastic; print both | M3 x 10 countersunk screw |
+| `3-mirror-ring` | clearance around the primary; needs a 210 mm bed | primary mirror |
+| `3-focuser-template` | focuser hole pattern | focuser body |
 
 ## Parts
 
@@ -53,6 +82,7 @@ Black PLA, 4 walls, no supports. `_xN` in a file name is the quantity; without i
 | `mirrors/spider` | 1 | 15% |
 | `mirrors/secondary-retaining-ring` | 1 | 100% |
 | `accessories/red-dot-mount` | 1 | 30% |
+| `accessories/red-dot-knob` | 1 | 40% |
 | `accessories/cable-clip_x4` | 4 | 40% |
 | `mirrors/secondary-holder` | 1 | 20% |
 | `altitude/altitude-wheel_x2` | 2 | 25% |
@@ -108,9 +138,10 @@ All ten have the same fit. Use two at a time: one at the front, the other on the
 | M4 x 25 socket head | 8 | altitude wheels |
 | M4 x 30 hex head and M4 washer | 1 each | secondary center |
 | M4 x 20 hex head | 3 | secondary alignment |
-| M4 x 16 knurled screw | 1 | red-dot lock |
+| M4 x 16 hex head | 1 | red-dot lock, inside the small knob |
+| M4 heat-set insert, about 6 mm across, up to 8 mm long | 1 | red-dot mount; measure yours, the hole is 5.6 mm |
 | M4 nylon lock nut | 9 | 8 on the wheels, 1 on the secondary |
-| Plain M4 nut | 4 | 3 on the secondary, 1 on the red dot |
+| Plain M4 nut | 3 | secondary |
 | M3 x 10 countersunk | 3 | secondary retaining ring |
 | #10-24 x 1/2 in machine screw | 4 | focuser: 2 join the halves, 2 hold the panel |
 | #10-24 x 1/2 in thumb screw | 3 | focuser: 2 on the panel, 1 on the 1.25 in adapter |
@@ -146,4 +177,4 @@ Inspired by the [8" Newtonian Telescope "Leavitt"](https://printables.com/model/
 | `secondary-holder` | after [Leavitt LITE (Metric)](https://printables.com/model/355997-8-newtonian-telescope-leavitt-lite-metric) by **Aurelian**, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); this version is under the same license | redrawn, with cord and pilot holes added |
 | `focuser-idler-gear-31t`, `focuser-motor-gear-20t` | Falci, 2024 | |
 
-The matching sources in `model/` follow the same terms. The rest of the body was designed with help from AI (Claude).
+The matching sources in `model/` follow the same terms. Everything else was created by AI (Claude).

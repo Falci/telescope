@@ -1,14 +1,8 @@
 partdown 3
 // Already in printing position. Move on to batch 2 only when these fit.
-assembly "Tests, batch 1: calibration" {
-  use p0 = part("test_square.part")
-  use p1 = part("test_rod.part")
-  use p2 = part("test_clamp_a.part")
-  use p3 = part("test_clamp_b.part")
-  use p4 = part("clamp_nut.part")
+assembly "Tests, batch 1: clamp" {
+  use p0 = part("test_ear.part")
+  use p1 = part("clamp_nut.part")
   joint p0_at = fixed(world, p0.seat, same_way: true, offset_a: place(origin: [0 mm, 0 mm, 0], z: [0, 0, 1], x: [1.000000, 0.000000, 0]))
-  joint p1_at = fixed(world, p1.seat, same_way: true, offset_a: place(origin: [5 mm, 5 mm, 0], z: [0, 0, 1], x: [1.000000, 0.000000, 0]))
-  joint p2_at = fixed(world, p2.seat, same_way: true, offset_a: place(origin: [36 mm, 2 mm, 0], z: [0, 0, 1], x: [1.000000, 0.000000, 0]))
-  joint p3_at = fixed(world, p3.seat, same_way: true, offset_a: place(origin: [5 mm, 36 mm, 0], z: [0, 0, 1], x: [1.000000, 0.000000, 0]))
-  joint p4_at = fixed(world, p4.print_bed, same_way: true, offset_a: place(origin: [36 mm, 36 mm, 0], z: [0, 0, -1], x: [1.000000, 0.000000, 0]))
+  joint p1_at = fixed(world, p1.print_bed, same_way: true, offset_a: place(origin: [34 mm, 0 mm, 0], z: [0, 0, -1], x: [1.000000, 0.000000, 0]))
 }

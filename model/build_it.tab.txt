@@ -126,6 +126,7 @@
     "spider.part",
     "secondary_ring.part",
     "finder_shoe.part",
+    "lock_knob.part",
     "mid_front.part",
     "rod_cap.part",
     "cable_clip.part",
@@ -286,6 +287,26 @@
     {
      "title": "Print the head upright",
      "note": "No supports and no filament change. For the Moon, Saturn and Jupiter, use 0.12 to 0.16 mm layers.\nTo add color, paint before assembly: cover the wall with tape, cut around the edges with a knife and apply thin coats.\nPaint outdoors, away from the mirrors. Don't paint inside the head, in the rod seats or where the ears meet."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "finder_shoe.part",
+    "lock_knob.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the red-dot mount and the small knob",
+     "note": "Mount standing up and knob floor-down, no supports.\nMeasure your M4 insert first: the hole is 5.6 mm, for an insert about 6 mm across. If yours differs, change the hole in the model.",
+     "do": "printer_3d"
+    },
+    {
+     "title": "Heat-set the insert",
+     "note": "Soldering iron at about 210 °C, with an insert tip if you have one. Work in a ventilated place: the iron and brass burn.\nRest the insert on the outer hole and let the heat sink it, straight, until flush with the face.\nLet it cool and try an M4 by hand. If plastic got into the hole, run the screw through slowly."
     }
    ]
   }
@@ -1252,7 +1273,7 @@
   },
   {
    "title": "Snap the red dot onto rod A",
-   "note": "Measure your finder's foot first: if it differs from the slot, change the model before printing.\nDrop the M4 nut into the channel, fit the thumb screw, slide the red dot in and lock it.\nPush the assembly from outside onto rod A, the back one, until it clicks. To remove it, pull.\nTo adjust, slide or turn it by hand, then realign on a distant target.",
+   "note": "Measure your finder's foot first: if it differs from the slot, change the model before printing.\nPass the M4 x 16 through the small knob until its head enters the hex, with a drop of glue away from the thread, and screw it into the insert.\nSlide the red dot in and lock it with your fingers only.\nPush the assembly from outside onto rod A, the back one, until it clicks. To remove it, pull.\nTo adjust, slide or turn it by hand, then realign on a distant target.",
    "moves": [
     {
      "add": "finder_shoe",
@@ -1260,6 +1281,18 @@
      "from": "+y",
      "by": "press",
      "with": "hand"
+    },
+    {
+     "add": "lock_insert",
+     "on": "finder_shoe",
+     "from": "-x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "lock_knob",
+     "on": "finder_shoe",
+     "from": "-x"
     },
     {
      "add": "lock_screw",

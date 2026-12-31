@@ -1,5 +1,5 @@
 partdown 3
-part "Test 3A: bolt-head ear" {
+part "Test 3: clamp ear" {
   material "PLA"
   color "#e2b62c"
   made by print(walls: 4, infill: 25, supports: false)

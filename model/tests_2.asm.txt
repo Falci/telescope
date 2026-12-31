@@ -12,6 +12,7 @@ assembly "Tests, batch 2: screws and fits" {
   use p8 = part("test_m3_pilot.part")
   use p9 = part("test_big_nut.part")
   use p10 = part("test_m3_ring.part")
+  use p11 = part("lock_knob.part")
   joint p0_at = fixed(world, p0.print_bed, same_way: true, offset_a: place(origin: [-75 mm, 55 mm, 0], z: [0, 0, -1], x: [1.000000, 0.000000, 0]))
   joint p1_at = fixed(world, p1.seat, same_way: true, offset_a: place(origin: [-40 mm, 55 mm, 0], z: [0, 0, 1], x: [1.000000, 0.000000, 0]))
   joint p2_at = fixed(world, p2.seat, same_way: true, offset_a: place(origin: [0 mm, 55 mm, 0], z: [0, 0, 1], x: [1.000000, 0.000000, 0]))
@@ -23,4 +24,5 @@ assembly "Tests, batch 2: screws and fits" {
   joint p8_at = fixed(world, p8.seat, same_way: true, offset_a: place(origin: [78 mm, 8 mm, 0], z: [0, 0, 1], x: [1.000000, 0.000000, 0]))
   joint p9_at = fixed(world, p9.seat, same_way: true, offset_a: place(origin: [-55 mm, -50 mm, 0], z: [0, 0, 1], x: [1.000000, 0.000000, 0]))
   joint p10_at = fixed(world, p10.seat, same_way: true, offset_a: place(origin: [30 mm, -50 mm, 0], z: [0, 0, 1], x: [1.000000, 0.000000, 0]))
+  joint p11_at = fixed(world, p11.print_bed, same_way: true, offset_a: place(origin: [-20 mm, -50 mm, 0], z: [0, 0, -1], x: [1.000000, 0.000000, 0]))
 }
