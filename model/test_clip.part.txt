@@ -1,0 +1,12 @@
+partdown 3
+part "Test 17B: cover tab" {
+  material "PLA"
+  color "#e2b62c"
+  made by print(walls: 4, infill: 25, supports: false)
+  // Disposable test piece: one of the transport cover's three tabs.
+  body = import("mirror_cover.part")
+  sketch window_plan on xy { window = polygon([[-109.000 mm, -10.000 mm], [-96.000 mm, -10.000 mm], [-96.000 mm, 10.000 mm], [-109.000 mm, 10.000 mm]]) }
+  window = cut(window_plan, outside: true)
+  frame seat = place(origin: [-102.000 mm, 0.000 mm, 10.500 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-102.000 mm, 0.000 mm, 10.500 mm], z: [0, 0, 1])
+}

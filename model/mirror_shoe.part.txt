@@ -1,0 +1,16 @@
+partdown 3
+part "Mirror shoe" {
+  material "PLA"
+  color "#26282b"
+  made by print(walls: 4, infill: 100, supports: false)
+  or made by print(walls: 4, infill: 100, supports: false), material "PETG"
+  // Slides inside the cell's post and pushes the EVA against the side of the glass.
+  sketch plan on xy(0.3 mm) { pad = rect(6 mm, 26 mm, center: [102.9 mm, 0]) - circle(r: 103.5 mm) }
+  body = extrude(plan, 18.2 mm)
+  // why: the screw's tip goes in 1 mm and keeps the shoe from riding up
+  frame back = place(origin: [105.9 mm, 0, 11.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch dimple_plan on back { dimple = circle(d: 4.4 mm) }
+  dimple = cut(dimple_plan, depth: 1 mm)
+  frame print_bed = place(origin: [103 mm, 0, 0.3 mm], z: [0, 0, -1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

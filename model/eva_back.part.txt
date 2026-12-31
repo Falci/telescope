@@ -1,0 +1,12 @@
+partdown 3
+part "Back EVA pad" {
+  material "Rubber" (density: 120 kg/m3)
+  color "#4b5563"
+  bought
+  designation "Firm 2 mm EVA foam, 34 mm disc"
+  // Glued to the cell only; the mirror rests on it.
+  param thick = 2 mm in 2..3 mm "Thickness"
+  sketch plan on xy { disc = circle(d: 34 mm) }
+  disc = extrude(plan, thick)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

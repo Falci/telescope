@@ -8,7 +8,7 @@
   "rod_core.part": "saw"
  },
  "inputs": [
-  "480 mm <= main.tail <= 610 mm",
+  "480 mm <= main.tail <= 645 mm",
   "1500 mm <= main.focal <= 1700 mm",
   "160 mm <= main.focus_out <= 210 mm",
   "20 mm <= main.mirror_t <= 24 mm",
@@ -29,7 +29,7 @@
   },
   {
    "title": "Choose the primary mirror",
-   "note": "It should be {primary.d as length} in diameter with a {main.focal as length} focal length.\nA used one is fine: a mark near the center falls mostly in the secondary's shadow, and fine scratches only cost a little contrast.\nDon't rub or try to polish it. Remove dust with a blower.\nBuy it before cutting the tubes and gluing: the gluing is the hardest step to undo.\nMeasure the thickness of the one you will use, without touching the mirrored face. The design assumes {main.mirror_t as length}; if it differs, change the model before printing."
+   "note": "It should be {primary.d as length} in diameter with a {main.focal as length} focal length.\nA used one is fine: a mark near the center falls mostly in the secondary's shadow, and fine scratches only cost a little contrast.\nDon't rub or try to polish it. Remove dust with a blower.\nBuy it before cutting the tubes, because their length depends on the focal length. The mirror comes out of the cell with no glue to undo.\nMeasure the thickness of the one you will use, without touching the mirrored face. The design assumes {main.mirror_t as length}; if it differs, change the model before printing."
   },
   {
    "title": "Confirm the focal length",
@@ -92,7 +92,7 @@
     "0 mm"
    ],
    "kerf": "1.5 mm",
-   "note": "Take a piece of the tube or the calipers: it should fit snugly, at most slightly thick so you can sand it.",
+   "note": "Take a piece of the tube or the calipers: it should fit snugly, at most slightly thick so you can sand it.\nWithout the counterweight spider, cut the three middle ones to 160 mm, so that the ring can slide up and down: that takes two dowels.",
    "pieces": [
     {
      "part": "rod_core.part",
@@ -114,7 +114,7 @@
    }
   },
   {
-   "name": "{material} filament, black",
+   "name": "{material} filament, black and another color",
    "parts": [
     "low_segment.part",
     "mid_left.part",
@@ -132,9 +132,11 @@
     "cable_clip.part",
     "focus_body.part",
     "clamp_nut.part",
-    "focus_panel.part"
+    "focus_panel.part",
+    "weight_spider.part",
+    "mirror_shoe.part"
    ],
-   "note": "About {parts.mass as mass}, plus some 10% waste. For: {parts}\nThe rest of the focuser, the two wheels and the secondary holder add very roughly 0.5 kg: have three 1 kg spools available, and check the slicer's total.\nPrefer plain black, or matte from a reinforced line; cheap matte tends to split between layers at the clamps.",
+   "note": "Black: rings, head, spider and secondary retaining ring. About 1.25 kg, or 1.4 kg with waste: two 1 kg spools.\nAnother color, if you like: cell, cover, knobs, counterweight and clips. About 0.6 kg: one 1 kg spool.\nFor: {parts}\nPrefer plain black, or matte from a tough line; cheap matte tends to split between layers at the clamps.",
    "inputs": [
     "material = PLA or PETG"
    ]
@@ -170,13 +172,27 @@
    "count": 1
   },
   {
-   "name": "Neutral-cure silicone (RTV), 1 cartridge",
-   "note": "Neutral cure, elastic, for glass. Uses about {3 * glue.mass as mass} plus the holes; check the expiry date.",
+   "name": "Neutral-cure silicone (RTV), small tube",
+   "note": "Only for the secondary mirror: three dabs about 10 mm across. Neutral cure, for glass; check the expiry date.",
    "count": 1
   },
   {
+   "name": "Firm 2 mm EVA foam sheet, A4 size",
+   "note": "One sheet is enough: the cover's 190 mm disc, three 34 mm discs and three 24 x 14 mm strips.",
+   "count": 1
+  },
+  {
+   "name": "Flat 20 mm webbing, up to 1 mm thick",
+   "note": "About 30 cm, for the transport cover's handle. Hook-and-loop is too thick.",
+   "count": 1
+  },
+  {
+   "name": "Contact cement",
+   "note": "For gluing the EVA to the cell and shoes. Try it first on a printed scrap: some attack the plastic."
+  },
+  {
    "name": "Isopropyl alcohol and 120 grit sandpaper",
-   "note": "To clean the glass and sand the seats",
+   "note": "For cleaning the glass and sanding the bottom of the secondary holder",
    "count": 1
   },
   {
@@ -186,8 +202,8 @@
   },
   {
    "name": "Extra M20 nuts",
-   "note": "Same as the counterweight ones, zinc-plated steel, 30 mm across flats. Up to 7, to fill the 12 slots. Buy as your accessories need them.",
-   "count": 7
+   "note": "Only with the counterweight spider. Same as the three in the drawing, 30 mm across flats. Up to 11, to complete the 14. Buy them as your accessories need them.",
+   "count": 11
   }
  ],
  "tools": [
@@ -211,7 +227,7 @@
    "steps": [
     {
      "title": "Print a test knob",
-     "note": "Blind face on the bed, no supports. There are 18, but make one first.\nThe M5 nut should go in by hand and not spin. If it is loose, reduce the pocket in the model.\nIf it falls out, a drop of glue on its side holds it; keep it off the thread.",
+     "note": "Blind face on the bed, no supports. There are 28 with the counterweight spider, 21 without it, but make one first.\nThe M5 nut should go in by hand and not spin. If it is loose, reduce the pocket in the model.\nIf it falls out, a drop of glue on its side holds it; keep it off the thread.",
      "do": "printer_3d"
     }
    ]
@@ -313,18 +329,170 @@
  ],
  "steps": [
   {
-   "title": "Rest the mirror cell",
-   "note": "The three stops face up. Try the mirror first, without glue: it should drop in by itself, without forcing. If it sticks, sand the stops evenly. The mirror only goes in at the end, already glued.",
+   "title": "Assemble the counterweight spider (optional)",
+   "note": "Skip this step if you won't change accessories: without it, raise the middle ring to balance the tube.\nPut in the seven M5 x 50 from above, with the heads sunk into the hexagons, and a knob on each one from below. They must go in now: later the cell covers the heads.\nYou can add it later, but the cell has to come off with the mirror.",
    "moves": [
     {
-     "on": "cell",
+     "on": "weights",
      "up": "+z"
+    },
+    {
+     "add": "clamps[14]",
+     "on": "weights",
+     "from": "+z"
+    },
+    {
+     "add": "clamps[15]",
+     "on": "weights",
+     "from": "+z"
+    },
+    {
+     "add": "clamps[16]",
+     "on": "weights",
+     "from": "+z"
+    },
+    {
+     "add": "clamps[17]",
+     "on": "weights",
+     "from": "+z"
+    },
+    {
+     "add": "clamps[18]",
+     "on": "weights",
+     "from": "+z"
+    },
+    {
+     "add": "clamps[19]",
+     "on": "weights",
+     "from": "+z"
+    },
+    {
+     "add": "clamps[20]",
+     "on": "weights",
+     "from": "+z"
+    },
+    {
+     "add": "clamp_nuts[19]",
+     "on": "clamps[15]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[19]",
+     "on": "clamp_nuts[19]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[20]",
+     "on": "clamps[16]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[20]",
+     "on": "clamp_nuts[20]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[21]",
+     "on": "clamps[17]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[21]",
+     "on": "clamp_nuts[21]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[23]",
+     "on": "clamps[19]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[23]",
+     "on": "clamp_nuts[23]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Prepare the mirror cell",
+   "note": "With the soldering iron at about 210 °C, put a short M4 insert in the outer hole of each post. Stop flush with the plastic: it must not enter the shoe's slot.\nScrew an M4 x 6 grub screw into each M4 insert, from outside, still backed off.\nPut in the three M5 x 50 from above, until the heads sink into the hexagons, with a spring on each one from below. The heads always stay on the mirror's side, and the mirror only goes in at the end.",
+   "moves": [
+    {
+     "add": "cell",
+     "on": "weights",
+     "from": "+z"
+    },
+    {
+     "add": "clamps[21]",
+     "on": "cell",
+     "from": "+z"
+    },
+    {
+     "add": "clamps[22]",
+     "on": "cell",
+     "from": "+z"
+    },
+    {
+     "add": "clamps[23]",
+     "on": "cell",
+     "from": "+z"
+    },
+    {
+     "add": "springs",
+     "on": "cell",
+     "from": "-z"
+    },
+    {
+     "add": "shoe_inserts[0]",
+     "on": "cell",
+     "from": "+x"
+    },
+    {
+     "add": "shoe_inserts[1]",
+     "on": "cell",
+     "from": "-x"
+    },
+    {
+     "add": "shoe_inserts[2]",
+     "on": "cell",
+     "from": "-y"
+    },
+    {
+     "add": "shoe_screws[0]",
+     "on": "shoe_inserts[0]",
+     "from": "+x"
+    },
+    {
+     "add": "shoe_screws[1]",
+     "on": "shoe_inserts[1]",
+     "from": "-x"
+    },
+    {
+     "add": "shoe_screws[2]",
+     "on": "shoe_inserts[2]",
+     "from": "-y"
     }
    ]
   },
   {
    "title": "Form the bottom ring upright",
-   "note": "Join the three segments on the table and push each M5 x 50 head into the hex pocket until it disappears.\nPut the nut in the knob and thread it on from the other side, almost loose. No washers.",
+   "note": "Join the three segments on the table and push each M5 x 50 head into the hex pocket until it disappears.\nPut the nut in the knob and thread it on from the other side, almost loose. No washers.\nWith the spider, fit each arm into the T slot between two segments before you close the clamps.",
    "moves": [
     {
      "add": "low",
@@ -508,29 +676,47 @@
    ]
   },
   {
-   "title": "Glue in the counterweight magnets",
-   "note": "There are 12, one in each round hole above the nut slots. The magnet's side doesn't matter.\nPut in a drop of epoxy, push to the bottom and let it cure.\nMagnets like these pinch and are dangerous if swallowed: keep them away from children and pacemakers.",
+   "title": "Hold the cell with the knobs",
+   "note": "Pass the three screws through the ring's holes, with the springs in between, and put an M5 knob on each one from below.\nTighten all three evenly, until the springs are about 13 mm long. Tightening pulls the cell down; nothing pushes on the mirror.",
    "moves": [
     {
-     "add": "magnets",
-     "on": "low",
-     "from": "+z",
-     "glue": true
-    }
-   ]
-  },
-  {
-   "title": "Attach the cell with the springs",
-   "note": "Put the spring between the ring and the cell, on each screw.\nFit the nut in the cell's open channel and turn the wing screw from below.\nTighten all three evenly, until the spring is about 14 mm long.",
-   "moves": [
-    {
-     "add": "springs",
-     "on": "low",
-     "from": "+z"
+     "add": "clamp_nuts[25]",
+     "on": "clamps[21]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
     },
     {
-     "add": "collimation",
-     "on": "low",
+     "add": "clamp_hexes[25]",
+     "on": "clamp_nuts[25]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[26]",
+     "on": "clamps[22]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[26]",
+     "on": "clamp_nuts[26]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[27]",
+     "on": "clamps[23]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[27]",
+     "on": "clamp_nuts[27]",
      "from": "-z",
      "by": "screw",
      "with": "hand"
@@ -1224,39 +1410,48 @@
    ]
   },
   {
-   "title": "Prepare the cell for gluing",
-   "note": "Take the cell off the ring: undo the three wing screws below.\nSand the three seats with 120 grit and clean everything with isopropyl alcohol, including the back of the mirror.\nTest the glue on a printed scrap first.\nLay three 3 mm hex keys between the seats: they set the glue thickness."
+   "title": "Take the cell off the ring",
+   "note": "The mirror is tightened on the bench, off the telescope. Undo the three knobs at the bottom and lift out the cell.\nLeave the M5 x 50 and the springs in it and rest it on blocks, because the screws stick out below."
   },
   {
-   "title": "Apply the neutral-cure silicone",
-   "note": "Neutral-cure silicone only: the acetic kind, which smells of vinegar, attacks metal and mirror coatings.\nMake a 34 mm ring on each seat, slightly taller than 3 mm, with the middle open.\nFill the six holes of each seat until a head forms at the back.",
+   "title": "Glue the EVA to the plastic",
+   "note": "Use firm 2 mm EVA foam and contact cement. Cut three 34 mm discs and three 24 x 14 mm strips.\nGlue the discs to the cell and the strips to the curved side of the shoes. Never put glue on the mirror.\nLet it dry until the smell is gone, a whole day, and slide the shoes down into their slots.\nOn the transport cover, pass the strap through the two slots, on the inside, and join its ends on the outside to make the handle. Glue a 190 mm EVA disc over it, on the inside. This assumes a mirror up to 20 mm thick: with a thicker one, leave the EVA off the cover.",
    "moves": [
     {
-     "add": "glue",
+     "add": "eva_back",
      "on": "cell",
+     "from": "+z"
+    },
+    {
+     "add": "shoes",
+     "on": "cell",
+     "from": "+z"
+    },
+    {
+     "add": "eva_side",
+     "on": "shoes",
      "from": "+z"
     }
    ]
   },
   {
-   "title": "Lay the mirror on the glue",
-   "note": "Get help, with clean hands, holding only the edge. Mirrored face up.\nLower it straight until it touches the three keys and center it with strips of paper at the three stops, until they add up to {cell.play as length} on each side.\nLeave it flat and still for 7 days, at about 20 °C. Then pull out the keys and the paper.\nTilt it only after 14 days.",
+   "title": "Lay in the mirror and tighten it",
+   "note": "Get help, with clean hands, holding it by the edge only. Mirrored face up.\nLower it straight onto the three EVA discs. Bring the three shoes up to the glass with the 2 mm hex key and center the mirror.\nGive each one a quarter turn, evenly, only until the mirror can't be slid or turned by hand. Any tighter bends the glass and distorts the stars.\nWait a day and check again: the EVA gives a little at first.",
    "moves": [
     {
      "add": "primary",
-     "on": "glue",
-     "from": "+z",
-     "glue": true
+     "on": "eva_back",
+     "from": "+z"
     }
    ]
   },
   {
-   "title": "Test the glue before use",
-   "note": "Over a thick pillow, turn the cell on its side and then with the mirror facing down, 5 cm above it, for one hour.\nIf any pad lets go or stretches, redo it.\nTo remove the mirror one day: pass fishing line through the 3 mm gap, sawing through each pad, with the mirror supported."
+   "title": "Test the grip and put the cell back",
+   "note": "Over a thick pillow, turn the cell on its side and then with the mirror facing down, 5 cm above it, for one hour. If the mirror moves, tighten it and repeat.\nFor transport, fit the cover: line up its three tabs with the rails on the outside of the cell and lower it straight until all three click. It doesn't touch the glass and uses no screws.\nTo take it off, hold the ring and pull the strap handle straight up. Then turn the cover on edge and bring it out sideways, between two rods.\nFix the cell to the ring, with springs and knobs. After that the shoes can't be reached without taking it off."
   },
   {
    "title": "Join the truss and the mirror ring",
-   "note": "Get help: one person holds the truss upright, the other guides the tubes.\nCover the mirror with cardboard and loosen the bottom ring's six knobs.\nRest the ring on firm blocks and lower the tubes until they stick out {main.leg as length} below it. All three the same: they are the feet. Tighten.\nFit the three rubber feet and remove the cardboard. To wash the mirror later, take the feet off and do this in reverse.\nAlways transport it with the mirror at the bottom: if the glue lets go, it rests on the cell.",
+   "note": "Get help: one person holds the truss upright, the other guides the tubes.\nCover the mirror with the transport cover and loosen the bottom ring's six knobs.\nRest the ring on firm blocks and lower the tubes until they stick out {main.leg as length} below it. All three the same: they are the feet. Tighten.\nFit the three rubber feet and remove the cover. To wash or replace the mirror, take the feet off and do this in reverse.\nTransport it with the cover on and the mirror at the bottom. Take the cover off before observing.",
    "moves": [
     {
      "add": "rods",
@@ -1437,26 +1632,70 @@
   },
   {
    "title": "Find the balance",
-   "note": "Do it with everything you will use in place, and a hand on the tube until it stays put.\nStart with five M20 nuts, first in the front slots. They go in from below, and the magnet holds them.\nEvery extra 45 g on the focuser needs about one nut. If the lower end drops, remove one.\nWrite down the number for each use: eyepiece, camera, phone with adapter.\nSwap nuts with the tube upright: when weight comes off, one of the ends can drop.",
+   "note": "Do it with everything you will use in place, and a hand on the tube until it stays put.\nWith the spider: start with four M20 nuts for a 1.4 kg mirror, or two for a 1.6 kg one. Fill the arms toward rods B and C first. Take off the knob, put up to two on each screw and tighten by hand. Every extra 45 g on the focuser needs about one nut. Write down the number for each accessory; Try it shows an estimate.\nChange them with the tube upright: when the weight changes, one of the ends may drop.\nWithout the spider: raise the middle ring about 30 mm, for an eyepiece only and a 1.6 kg mirror, and clamp it over the cores. A 1.4 kg mirror needs about 55 mm, and then the tube hits a 770 mm mount: use the spider in that case.",
    "moves": [
     {
      "add": "big_nuts",
-     "on": "low",
+     "on": "weights",
      "from": "-z"
+    },
+    {
+     "add": "clamp_nuts[18]",
+     "on": "clamps[14]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[18]",
+     "on": "clamp_nuts[18]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[22]",
+     "on": "clamps[18]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[22]",
+     "on": "clamp_nuts[22]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[24]",
+     "on": "clamps[20]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[24]",
+     "on": "clamp_nuts[24]",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
     }
    ]
   },
   {
    "title": "Align the mirrors",
-   "note": "Through the empty focuser, center the secondary with the spider's three M4 screws. Loosen one before tightening the others; don't force.\nThen, with the wing screws below, center the secondary's reflection in the primary.\nTest at night, on a star.",
+   "note": "By day, with the Sun well away, and the tube almost upright. Put the sight tube in place of the 1.25 in eyepiece and look through the small hole.\nSecondary: rest the target on the primary, holding it by the rim, without touching the coating. With the spider's three M4 screws, center the + on the rings. Loosen one before tightening the others; don't force them.\nPrimary: remove the target. With the knobs at the bottom, center the secondary's dark reflection on the +.\nRepeat both until nothing changes, remove the tools and test at night on a star.",
    "show": [
     "push_screws",
-    "collimation"
+    "clamp_nuts[25]",
+    "clamp_nuts[26]",
+    "clamp_nuts[27]"
    ]
   },
   {
    "title": "Before use",
-   "note": "Never point it at or near the Sun: it blinds instantly and can start a fire.\nCover both mirrors during the day.\nDon't leave it in a car or a tent in the sun: PLA softens near 55 °C, and black heats up faster.\nBefore each outing, check the mirror's glue, the secondary's ring and cord, the red-dot lock, the three top caps, the knobs and the counterweight nuts."
+   "note": "Never point it at or near the Sun: it blinds instantly and can start a fire.\nCover both mirrors during the day.\nDon't leave it in a car or a tent in the sun: PLA softens near 55 °C, and black heats up faster.\nBefore each outing, check that the mirror doesn't move, and the secondary's ring and cord, the red-dot lock, the three top caps, the knobs and the counterweight nuts."
   }
  ]
 }

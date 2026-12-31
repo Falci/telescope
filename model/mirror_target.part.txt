@@ -1,0 +1,29 @@
+partdown 3
+part "Primary mirror target" {
+  material "PLA"
+  color "#26282b"
+  made by print(walls: 4, infill: 100, supports: false)
+  // Alignment tool: a rim the size of the mirror, with an open target at the center. Remove it before observing.
+  // Origin at the center of the mirror's face.
+  param mirror_d = 203 mm in 198..205 mm "Mirror diameter"
+  param play = 0.5 mm in 0.3..1 mm "Clearance around the glass"
+  let r = mirror_d / 2
+  let rim = r + play + 1.6 mm
+  // why: only the rim touches, on the outer 3 mm; rings and arms sit 1.5 mm above the coating
+  sketch disc_plan on xy(1.5 mm) {
+    // why: dark rings over the bright mirror: they show with one filament and use little of it
+    // why: seen from afar, the + covers about 12 mm of the mirror; the 28 mm empty center stays visible around it
+    rings = (circle(r: 17 mm) - circle(r: 14 mm)) + (circle(r: 30 mm) - circle(r: 27 mm)) + (circle(r: 48 mm) - circle(r: 45 mm))
+    // why: arms at 45 degrees to the +, so its lines pass between them
+    arms = (turn(rect(2 * r, 5 mm), 45 deg) + turn(rect(2 * r, 5 mm), 135 deg)) - circle(r: 15.5 mm)
+    target = rings + arms + (circle(r: rim) - circle(r: r - 3 mm))
+  }
+  disc = extrude(disc_plan.target, 2 mm)
+  sketch ledge_plan on xy { ledge = circle(r: rim) - circle(r: r - 3 mm) }
+  ledge = extrude(ledge_plan, 1.5 mm)
+  // why: the 4 mm skirt stops above the cell's stops, which end 6 mm below the face
+  sketch skirt_plan on xy { skirt = circle(r: rim) - circle(r: r + play) }
+  skirt = extrude(skirt_plan, 4 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 3.5 mm], z: [0, 0, 1])
+}

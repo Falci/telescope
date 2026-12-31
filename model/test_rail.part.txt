@@ -1,0 +1,13 @@
+partdown 3
+part "Test 17A: cover rail" {
+  material "PLA"
+  color "#e2b62c"
+  made by print(walls: 4, infill: 25, supports: false)
+  // Disposable test piece: one of the cell's three rails, where the cover's tab slides and clicks.
+  body = import("cell.part")
+  sketch window_plan on xy { window = polygon([[-109.000 mm, -12.000 mm], [-96.000 mm, -12.000 mm], [-96.000 mm, 12.000 mm], [-109.000 mm, 12.000 mm]]) }
+  window = cut(window_plan, outside: true)
+  low_cut = cut(below: xy(5 mm))
+  frame seat = place(origin: [-102.000 mm, 0.000 mm, 5.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-102.000 mm, 0.000 mm, 5.000 mm], z: [0, 0, -1])
+}

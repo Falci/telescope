@@ -1,0 +1,12 @@
+partdown 3
+// Showcase: the two alignment tools, with the target placed on the mirror. They don't stay on the telescope.
+assembly "Alignment tools" {
+  use cell = part("cell.part")
+  use primary = part("primary.part")
+  use target = part("mirror_target.part")
+  use sight = part("sight_tube.part")
+  joint cell_at = fixed(world, cell.seat, same_way: true)
+  joint primary_at = fixed(cell.mirror, primary.seat, same_way: true)
+  joint target_at = fixed(primary.seat, target.seat, same_way: true, offset_a: place(origin: [0, 0, 22 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint sight_at = fixed(world, sight.seat, same_way: true, offset_a: place(origin: [150 mm, 0, 80 mm], z: [0, 0, 1], x: [1, 0, 0]))
+}

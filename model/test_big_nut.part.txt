@@ -1,13 +1,12 @@
 partdown 3
-part "Test 12: M20 nut and magnet" {
+part "Test 12: counterweight" {
   material "PLA"
   color "#e2b62c"
   made by print(walls: 4, infill: 25, supports: false)
-  // Disposable test piece: one of the twelve counterweight slots, with the magnet seat on top.
-  body = import("low_segment.part")
-  sketch window_plan on xy { window = turn(ngon(6, across: 35.4 mm, center: [96 mm, 0]), 44.5 deg) & circle(r: 112.9 mm) }
+  // Disposable test piece: one of the counterweight spider's seven stations: the M5 head on top, and the boss that centers the M20 nut.
+  body = import("weight_spider.part")
+  sketch window_plan on xy { window = polygon([[-12.000 mm, -12.000 mm], [12.000 mm, -12.000 mm], [12.000 mm, 12.000 mm], [-12.000 mm, 12.000 mm]]) }
   window = cut(window_plan, outside: true)
-  top_cut = cut(above: xy(17.6 mm))
-  frame seat = place(origin: [68.472 mm, 67.287 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(origin: [68.472 mm, 67.287 mm, 0.000 mm], z: [0, 0, -1])
+  frame seat = place(origin: [0.000 mm, 0.000 mm, 8.000 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0.000 mm, 0.000 mm, 8.000 mm], z: [0, 0, 1])
 }

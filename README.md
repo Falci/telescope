@@ -10,7 +10,7 @@ Interactive model and assembly guide: <https://s.falci.me/telescope> (private to
 
 This repository has every printed part of the tube, so no other project is needed. It doesn't include a mount: the author's motorized base is a separate project. The tube rests on its two altitude wheels (200 mm in diameter, 15 mm thick), so it needs a base that supports them.
 
-Designed for a printer with a 220 x 220 x 220 mm build volume (a Creality Ender-3 V3 SE), so the rings are split into three segments. The largest part is the mirror cell, 215 x 211 mm: turn off the skirt and brim for it.
+Designed for a printer with a 220 x 220 x 220 mm build volume (a Creality Ender-3 V3 SE), so the rings are split into three segments. The largest part is the mirror cell, 217 x 213 mm: turn off the skirt and brim for it and for the transport cover.
 
 ## About the name
 
@@ -60,35 +60,48 @@ Designed for a printer with a 220 x 220 x 220 mm build volume (a Creality Ender-
 | `2-red-dot-knob` | hex head pocket; this is the real part, so keep it if it fits | M4 x 16 hex head screw |
 | `2-cable-clip` | clip on the rod | aluminum rod, 5 mm cable |
 | `2-focuser-mount-nut` | nut channel | M5 x 12, M5 nut |
-| `2-cell-nut` | nut channel | M5 collimation screw, M5 nut |
-| `2-counterweight-nut` | counterweight pocket | M20 nut, 10 x 3 mm magnet |
+| `2-cell-screw` | hex head pocket in the mirror cell | M5 x 50 hex head |
+| `2-counterweight-nut` | one station of the counterweight spider: hex head pocket and centering boss | M5 x 50 hex head, `1-knob`, M20 nut |
 | `2-secondary-ring`, `2-m3-pilot` | countersink and screw into plastic; print both | M3 x 10 countersunk screw |
+| `3-mirror-post`, `3-mirror-shoe` | one post of the mirror cell: shoe slot and insert hole | short M4 insert, M4 x 6 grub screw, 2 mm EVA |
+| `3-cover-rail`, `3-cover-tab` | the transport cover's click: it should slide in and out by hand | each other |
 | `3-mirror-ring` | clearance around the primary; needs a 210 mm bed | primary mirror |
 | `3-focuser-template` | focuser hole pattern | focuser body |
 
 ## Parts
 
-Black PLA, 4 walls, no supports. `_xN` in a file name is the quantity; without it, print one.
+PLA, 4 walls unless noted, no supports. `_xN` in a file name is the quantity; without it, print one.
 
 | File | Qty | Infill |
 |---|---|---|
 | `body/bottom-ring_x3` | 3 | 25% |
 | `body/middle-ring-front`, `-right`, `-left` | 1 each | 25% |
-| `body/M5-knob_x18` | 18 | 40% |
+| `body/M5-knob_x28` | 28, or 21 without the counterweight spider | 40% |
 | `head/head-focuser-segment` | 1 | 25% |
 | `head/rod-cap_x3` | 3 | 25% |
 | `panels/` | choose 2 | 25% |
-| `mirrors/mirror-cell` | 1 | 15% |
+| `mirrors/mirror-cell` | 1 | 25%, **6 walls** |
+| `mirrors/mirror-shoe_x3` | 3 | 100% |
+| `mirrors/transport-cover` | 1 | 25% |
 | `mirrors/spider` | 1 | 15% |
 | `mirrors/secondary-retaining-ring` | 1 | 100% |
+| `accessories/counterweight-spider` | 1, optional | 25% |
 | `accessories/red-dot-mount` | 1 | 30% |
 | `accessories/red-dot-knob` | 1 | 40% |
 | `accessories/cable-clip_x4` | 4 | 40% |
 | `mirrors/secondary-holder` | 1 | 20% |
 | `altitude/altitude-wheel_x2` | 2 | 25% |
 | `focuser/` | see below | 30% |
+| `collimation/sight-tube`, `collimation/primary-target` | 1 each | 100% |
 
-The black PLA adds up to very roughly 2 kg. Have three 1 kg spools available and check your slicer's total.
+Only the parts near the light path need to be black. Rough estimates with 10% waste, choosing two solid panels; check your slicer's totals:
+
+| Color | Parts | PLA |
+|---|---|---|
+| Black | rings, head, panels, spider, secondary retaining ring | 1.4 kg |
+| Black | focuser and secondary holder | 0.4 kg |
+| Any | mirror cell, shoes and cover, knobs, rod caps, counterweight spider, clips, red-dot mount, collimation tools | 0.6 kg |
+| Any | altitude wheels | 0.25 kg |
 
 ### Focuser
 
@@ -124,17 +137,45 @@ Print the wheel twice. The secondary holder already has the safety cord hole and
 
 All ten have the same fit. Use two at a time: one at the front, the other on the red-dot side. For the Moon, Saturn and Jupiter, use 0.12 to 0.16 mm layers. Don't lift the telescope by the panels; use the middle ring's handles.
 
+### Balance: with or without the counterweight spider
+
+![Counterweight spider from below](images/counterweight-spider.png)
+
+Choose one before you cut the rods.
+
+- **With `counterweight-spider`:** for changing accessories. It sits behind the mirror, held between the bottom ring's segments, and takes up to 14 M20 nuts on seven screws. Start with four for a 1.4 kg mirror, or two for a 1.6 kg one, filling the arms toward rods B and C first. Every extra 45 g on the focuser needs about one more.
+- **Without it:** about 0.3 kg lighter, but only for one fixed setup. Slide the middle ring up to the balance point: about 30 mm for an eyepiece, red-dot and 1.6 kg mirror. A 1.4 kg mirror needs about 55 mm, and then the tube hits a 770 mm high mount, so use the spider. Cut the rods 10 mm shorter (1577 mm), let them stick out 30 mm below the bottom ring instead of 40 mm, and make the three middle cores 160 mm long.
+
+A higher middle ring brings the bottom of the tube closer to the mount. With the altitude axis 770 mm above the ground and a base plate 72 mm high, about 9 mm is left, so heavier accessories need the spider or a taller mount. These figures are estimates from the model.
+
+### Collimation tools
+
+![Collimation tools](images/collimation-tools.png)
+
+Use both together, by day, with the Sun well away and the tube almost upright. They don't stay on the telescope.
+
+1. Put `sight-tube` in place of the 1.25 in eyepiece and look through its small hole. The + is at the other end.
+2. Rest `primary-target` on the primary, holding it by the rim. It only touches the outer 3 mm of the mirror. With the spider's three M4 screws, center the + on the rings.
+3. Remove the target. With the primary's three knobs, center the secondary's dark reflection on the +.
+4. Repeat until nothing changes, then check on a star at night.
+
+The + is 0.6 mm wide, a single line with a 0.4 mm nozzle: check in the slicer that it's there. The target is 207 mm across, so turn off the skirt and brim. It is sized for a 203 mm mirror.
+
 ## Hardware
 
 | Item | Qty | Where |
 |---|---|---|
 | 20 x 1 mm aluminum tube, 1587 mm (2 m stock) | 3 | rods; cut only after measuring the focal length |
-| 18 mm wooden dowel, 1 m | 1 | nine cores inside the tubes |
-| M5 x 50 hex head | 14 | clamps |
+| 18 mm wooden dowel, 1 m | 1, or 2 without the counterweight spider | nine cores inside the tubes |
+| M5 x 50 hex head | 24, or 17 without the counterweight spider | 14 clamps, 3 primary alignment, 7 counterweight |
 | M5 x 40 hex head | 4 | front segment of the middle ring |
-| M5 x 35 wing screw, M5 wide washer and 1.2 x 10 x 20 mm spring | 3 each | primary alignment |
+| 1.2 x 10 x 20 mm compression spring | 3 | primary alignment |
+| M4 heat-set insert, up to 4 mm long | 3 | mirror shoes |
+| M4 x 6 grub screw, 2 mm hex key | 3 | mirror shoes |
+| Firm 2 mm EVA foam | one A4 sheet | primary mirror, transport cover |
+| Flat 20 mm webbing, up to 1 mm thick | 30 cm | transport cover handle |
 | M5 x 12 socket head | 4 | focuser to the head |
-| Plain M5 nut | 25 | 18 knobs, 3 on the primary, 4 on the focuser |
+| Plain M5 nut | 32, or 25 without the counterweight spider | 28 or 21 knobs, 4 on the focuser |
 | M4 x 25 socket head | 8 | altitude wheels |
 | M4 x 30 hex head and M4 washer | 1 each | secondary center |
 | M4 x 20 hex head | 3 | secondary alignment |
@@ -149,8 +190,7 @@ All ten have the same fit. Use two at a time: one at the front, the other on the
 | NEMA 17 motor with 5 mm shaft | 1 | motorized focuser only |
 | M3 x 8 screw | 4 | motorized focuser only; about 4 mm may enter the motor |
 | 6000-2RS bearing, 10 x 26 x 8 mm | 1 | motorized focuser only |
-| M20 nut, zinc-plated steel | 5, up to 12 | counterweight |
-| 10 x 3 mm neodymium magnet | 12 | counterweight |
+| M20 nut | 2 to 4 to start, up to 14 | counterweight spider only |
 | Rubber foot for 20 mm tube | 3 | feet |
 
 You also need a 203 mm f/7.9 primary mirror, a 50 mm (minor axis) flat elliptical secondary, a red-dot finder and an eyepiece.
@@ -158,6 +198,19 @@ You also need a 203 mm f/7.9 primary mirror, a 50 mm (minor axis) flat elliptica
 The #10-24 list follows the original Leavitt guide and hasn't been checked in an assembly of this version.
 
 Glues, cables and other supplies are listed in `model/build_it.tab.txt`.
+
+### Holding the primary mirror
+
+![Mirror in its cell](images/mirror-cell.png)
+
+No glue touches the mirror. It rests on three EVA discs, and three EVA-lined shoes grip its side. Each shoe is pushed by an M4 grub screw.
+
+- **Tighten it on the bench,** before the cell goes into the telescope: a quarter turn past contact on each screw, only until the mirror can't be slid or turned by hand. Any tighter distorts the stars.
+- **Check again a day later,** because the EVA gives a little. Then hold the cell upside down 5 cm above a thick pillow for an hour before trusting it.
+- **Transport:** fit `transport-cover` and keep the mirror at the bottom. Its three tabs slide down rails on the outside of the cell, which guide it before it gets near the glass, and click at the end. Before first use, thread a flat strap (20 mm wide, up to 1 mm thick) through the two slots, join its ends outside as a handle, and glue a 190 mm disc of 2 mm EVA over it inside. Skip that EVA if your mirror is thicker than 20 mm. To take the cover off before observing, hold the ring, pull the handle straight up, then turn the cover on edge and bring it out sideways between two rods.
+- **Alignment screws:** the M5 heads face up, sunk into the cell, with the knobs below. Tightening pulls the cell down, so a screw can't push on the mirror.
+
+Strength estimates for typical PLA prints, with a target margin of 2: the cell holds 40 N per shoe for 30 days with a margin of 2.03, and each cover tab bends far enough to click with 2.61. The cover should let go at very roughly 30 N, and the mirror weighs about 16 N, so the cover is a backup: the shoes do the holding. The mirror's actual grip depends on your EVA, so test it.
 
 ## Safety
 

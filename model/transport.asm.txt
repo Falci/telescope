@@ -1,0 +1,20 @@
+partdown 3
+assembly "Transport cover" {
+  // The cover on the cell with the mirror. For transport only: take it off before observing.
+  use cell = part("cell.part")
+  use primary = part("primary.part")
+  use eva_back = part("eva_back.part", copies: 3)
+  use shoes = part("mirror_shoe.part", copies: 3)
+  use eva_side = part("eva_side.part", copies: 3)
+  use shoe_screws = part("shoe_screw.part", copies: 3)
+  use shoe_inserts = part("shoe_insert.part", copies: 3)
+  use cover = part("mirror_cover.part")
+  joint cell_at = fixed(world, cell.seat, same_way: true)
+  joint primary_at = fixed(cell.mirror, primary.seat, same_way: true)
+  joint eva_back_at = fixed(cell.bonds, eva_back.seat, same_way: true)
+  joint shoes_at = fixed(cell.shoes, shoes.seat, same_way: true)
+  joint eva_side_at = fixed(cell.shoes, eva_side.seat, same_way: true)
+  joint shoe_screws_at = fixed(cell.shoes, shoe_screws.seat, same_way: true)
+  joint shoe_inserts_at = fixed(cell.shoes, shoe_inserts.seat, same_way: true)
+  joint cover_at = fixed(cell.cover_seat, cover.seat, same_way: true)
+}

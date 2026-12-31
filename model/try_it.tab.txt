@@ -1061,6 +1061,2671 @@
      "scale": "620 mm / 470 mm * 0.52 * magnification / 50"
     }
    ]
+  },
+  {
+   "title": "Eyepiece only",
+   "duration": "9 s",
+   "expect": [
+    "joint of altitude over 35 deg",
+    "joint of altitude under 55 deg"
+   ],
+   "inputs": [
+    "5.8 kg <= all.mass <= 6.05 kg",
+    "rods.z_low <= -595 mm",
+    "rods.z_low >= -605 mm"
+   ],
+   "let": {
+    "missing": "max(0 g, primary.mass - mirror_mass)",
+    "excess": "-0.059 kg·m + missing * 553 mm + 0 g * 875 mm",
+    "needed": "max(0, 2.5 + excess / (64 g * 602 mm) - 0 g / 500 g)"
+   },
+   "camera": {
+    "from": [
+     "-62 deg",
+     "9 deg"
+    ],
+    "at": [
+     0,
+     0,
+     "900 mm"
+    ],
+    "span": "2700 mm"
+   },
+   "actors": {
+    "ana": {
+     "at": [
+      "900 mm",
+      "1100 mm",
+      0
+     ],
+     "facing": "-130 deg"
+    }
+   },
+   "joints": {
+    "altitude": {
+     "friction": "0.6 N·m",
+     "start": "45 deg"
+    }
+   },
+   "props": {
+    "nut_4": {
+     "on": "weights",
+     "at": [
+      "-72.0 mm",
+      "0.0 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 3)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 3))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_5": {
+     "on": "weights",
+     "at": [
+      "36.0 mm",
+      "-62.35 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 4)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 4))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_6": {
+     "on": "weights",
+     "at": [
+      "-36.0 mm",
+      "0.0 mm",
+      "-8 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 5)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 5))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_7": {
+     "on": "weights",
+     "at": [
+      "18.0 mm",
+      "-31.18 mm",
+      "-8 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 6)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 6))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_8": {
+     "on": "weights",
+     "at": [
+      "0 mm",
+      "0 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 7)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 7))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_9": {
+     "on": "weights",
+     "at": [
+      "-36.0 mm",
+      "0.0 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 8)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 8))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_10": {
+     "on": "weights",
+     "at": [
+      "18.0 mm",
+      "-31.18 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 9)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 9))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_11": {
+     "on": "weights",
+     "at": [
+      "18.0 mm",
+      "31.18 mm",
+      "-8 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 10)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 10))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_12": {
+     "on": "weights",
+     "at": [
+      "36.0 mm",
+      "62.35 mm",
+      "-8 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 11)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 11))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_13": {
+     "on": "weights",
+     "at": [
+      "18.0 mm",
+      "31.18 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 12)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 12))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_14": {
+     "on": "weights",
+     "at": [
+      "36.0 mm",
+      "62.35 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 13)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 13))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "offset_mass": {
+     "on": "weights",
+     "at": [
+      0,
+      0,
+      "1188 mm"
+     ],
+     "opacity": 0,
+     "mass": "(missing * 553 mm + max(0, 3 - nuts) * 64 g * 602 mm) / 600 mm + 0.01 g",
+     "shapes": [
+      {
+       "ball": "4 mm",
+       "color": "#26282b",
+       "ghost": true
+      }
+     ]
+    }
+   },
+   "sliders": [
+    {
+     "name": "M20 nuts",
+     "id": "nuts",
+     "range": [
+      0,
+      14
+     ],
+     "value": 4,
+     "step": 1
+    },
+    {
+     "name": "Mirror weight",
+     "id": "mirror_mass",
+     "range": [
+      "1200 g",
+      "1600 g"
+     ],
+     "value": "1409 g",
+     "step": "1 g",
+     "shownAs": "mass (g)"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Nuts to balance",
+     "text": "{needed:0}"
+    },
+    {
+     "name": "Tilt",
+     "joint": "altitude"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "big_nuts[0]",
+     "opacity": "min(1, max(0, nuts - 0))"
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "big_nuts[1]",
+     "opacity": "min(1, max(0, nuts - 1))"
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "big_nuts[2]",
+     "opacity": "min(1, max(0, nuts - 2))"
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[18]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 0)) + min(1, max(0, nuts - 7)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[18]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 0)) + min(1, max(0, nuts - 7)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[19]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 10)) + min(1, max(0, nuts - 12)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[19]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 10)) + min(1, max(0, nuts - 12)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[20]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 11)) + min(1, max(0, nuts - 13)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[20]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 11)) + min(1, max(0, nuts - 13)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[21]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 5)) + min(1, max(0, nuts - 8)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[21]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 5)) + min(1, max(0, nuts - 8)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[22]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 1)) + min(1, max(0, nuts - 3)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[22]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 1)) + min(1, max(0, nuts - 3)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[23]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 6)) + min(1, max(0, nuts - 9)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[23]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 6)) + min(1, max(0, nuts - 9)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[24]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 2)) + min(1, max(0, nuts - 4)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[24]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 2)) + min(1, max(0, nuts - 4)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.2 s",
+     "drive": "altitude",
+     "to": "45 deg",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "1.5 s",
+     "for": "0.8 s",
+     "drive": "altitude",
+     "to": "45 deg",
+     "hand": false,
+     "button": "Let go of the tube"
+    },
+    {
+     "t": "5 s",
+     "for": "1.2 s",
+     "camera": {
+      "from": [
+       "195 deg",
+       "-8 deg"
+      ],
+      "at": [
+       "weights",
+       0,
+       0,
+       "-10 mm"
+      ],
+      "span": "520 mm"
+     },
+     "button": "See the nuts"
+    }
+   ]
+  },
+  {
+   "title": "Camera",
+   "duration": "9 s",
+   "expect": [
+    "joint of altitude over 35 deg",
+    "joint of altitude under 55 deg"
+   ],
+   "inputs": [
+    "5.8 kg <= all.mass <= 6.05 kg",
+    "rods.z_low <= -595 mm",
+    "rods.z_low >= -605 mm"
+   ],
+   "let": {
+    "missing": "max(0 g, primary.mass - mirror_mass)",
+    "excess": "-0.059 kg·m + missing * 553 mm + weight * 875 mm",
+    "needed": "max(0, 2.5 + excess / (64 g * 602 mm) - weight / 500 g)"
+   },
+   "camera": {
+    "from": [
+     "-62 deg",
+     "9 deg"
+    ],
+    "at": [
+     0,
+     0,
+     "900 mm"
+    ],
+    "span": "2700 mm"
+   },
+   "actors": {
+    "ana": {
+     "at": [
+      "900 mm",
+      "1100 mm",
+      0
+     ],
+     "facing": "-130 deg"
+    }
+   },
+   "joints": {
+    "altitude": {
+     "friction": "0.6 N·m",
+     "start": "45 deg"
+    }
+   },
+   "props": {
+    "nut_4": {
+     "on": "weights",
+     "at": [
+      "-72.0 mm",
+      "0.0 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 3)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 3))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_5": {
+     "on": "weights",
+     "at": [
+      "36.0 mm",
+      "-62.35 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 4)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 4))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_6": {
+     "on": "weights",
+     "at": [
+      "-36.0 mm",
+      "0.0 mm",
+      "-8 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 5)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 5))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_7": {
+     "on": "weights",
+     "at": [
+      "18.0 mm",
+      "-31.18 mm",
+      "-8 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 6)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 6))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_8": {
+     "on": "weights",
+     "at": [
+      "0 mm",
+      "0 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 7)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 7))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_9": {
+     "on": "weights",
+     "at": [
+      "-36.0 mm",
+      "0.0 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 8)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 8))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_10": {
+     "on": "weights",
+     "at": [
+      "18.0 mm",
+      "-31.18 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 9)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 9))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_11": {
+     "on": "weights",
+     "at": [
+      "18.0 mm",
+      "31.18 mm",
+      "-8 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 10)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 10))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_12": {
+     "on": "weights",
+     "at": [
+      "36.0 mm",
+      "62.35 mm",
+      "-8 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 11)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 11))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_13": {
+     "on": "weights",
+     "at": [
+      "18.0 mm",
+      "31.18 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 12)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 12))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_14": {
+     "on": "weights",
+     "at": [
+      "36.0 mm",
+      "62.35 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 13)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 13))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "offset_mass": {
+     "on": "weights",
+     "at": [
+      0,
+      0,
+      "1188 mm"
+     ],
+     "opacity": 0,
+     "mass": "(missing * 553 mm + max(0, 3 - nuts) * 64 g * 602 mm) / 600 mm + 0.01 g",
+     "shapes": [
+      {
+       "ball": "4 mm",
+       "color": "#26282b",
+       "ghost": true
+      }
+     ]
+    },
+    "camera": {
+     "on": "focus_tube",
+     "material": "aluminum",
+     "mass": "weight",
+     "at": [
+      0,
+      0,
+      "40 mm"
+     ],
+     "shapes": [
+      {
+       "cylinder": [
+        "37 mm",
+        "58 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "30 mm"
+       ],
+       "color": "#1c1e22",
+       "finish": "metal",
+       "ghost": true
+      },
+      {
+       "cylinder": [
+        "37.6 mm",
+        "5 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "52 mm"
+       ],
+       "color": "#b3261e",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    }
+   },
+   "sliders": [
+    {
+     "name": "M20 nuts",
+     "id": "nuts",
+     "range": [
+      0,
+      14
+     ],
+     "value": 6,
+     "step": 1
+    },
+    {
+     "name": "Accessory weight",
+     "id": "weight",
+     "range": [
+      "50 g",
+      "250 g"
+     ],
+     "value": "100 g",
+     "step": "10 g",
+     "shownAs": "mass (g)"
+    },
+    {
+     "name": "Mirror weight",
+     "id": "mirror_mass",
+     "range": [
+      "1200 g",
+      "1600 g"
+     ],
+     "value": "1409 g",
+     "step": "1 g",
+     "shownAs": "mass (g)"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Nuts to balance",
+     "text": "{needed:0}"
+    },
+    {
+     "name": "Tilt",
+     "joint": "altitude"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "big_nuts[0]",
+     "opacity": "min(1, max(0, nuts - 0))"
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "big_nuts[1]",
+     "opacity": "min(1, max(0, nuts - 1))"
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "big_nuts[2]",
+     "opacity": "min(1, max(0, nuts - 2))"
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[18]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 0)) + min(1, max(0, nuts - 7)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[18]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 0)) + min(1, max(0, nuts - 7)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[19]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 10)) + min(1, max(0, nuts - 12)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[19]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 10)) + min(1, max(0, nuts - 12)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[20]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 11)) + min(1, max(0, nuts - 13)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[20]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 11)) + min(1, max(0, nuts - 13)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[21]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 5)) + min(1, max(0, nuts - 8)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[21]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 5)) + min(1, max(0, nuts - 8)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[22]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 1)) + min(1, max(0, nuts - 3)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[22]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 1)) + min(1, max(0, nuts - 3)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[23]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 6)) + min(1, max(0, nuts - 9)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[23]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 6)) + min(1, max(0, nuts - 9)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[24]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 2)) + min(1, max(0, nuts - 4)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[24]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 2)) + min(1, max(0, nuts - 4)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.2 s",
+     "drive": "altitude",
+     "to": "45 deg",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "1.5 s",
+     "for": "0.8 s",
+     "drive": "altitude",
+     "to": "45 deg",
+     "hand": false,
+     "button": "Let go of the tube"
+    },
+    {
+     "t": "5 s",
+     "for": "1.2 s",
+     "camera": {
+      "from": [
+       "195 deg",
+       "-8 deg"
+      ],
+      "at": [
+       "weights",
+       0,
+       0,
+       "-10 mm"
+      ],
+      "span": "520 mm"
+     },
+     "button": "See the nuts"
+    }
+   ]
+  },
+  {
+   "title": "Phone",
+   "duration": "9 s",
+   "expect": [
+    "joint of altitude over 35 deg",
+    "joint of altitude under 55 deg"
+   ],
+   "inputs": [
+    "5.8 kg <= all.mass <= 6.05 kg",
+    "rods.z_low <= -595 mm",
+    "rods.z_low >= -605 mm"
+   ],
+   "let": {
+    "missing": "max(0 g, primary.mass - mirror_mass)",
+    "excess": "-0.059 kg·m + missing * 553 mm + weight * 875 mm",
+    "needed": "max(0, 2.5 + excess / (64 g * 602 mm) - weight / 500 g)"
+   },
+   "camera": {
+    "from": [
+     "-62 deg",
+     "9 deg"
+    ],
+    "at": [
+     0,
+     0,
+     "900 mm"
+    ],
+    "span": "2700 mm"
+   },
+   "actors": {
+    "ana": {
+     "at": [
+      "900 mm",
+      "1100 mm",
+      0
+     ],
+     "facing": "-130 deg"
+    }
+   },
+   "joints": {
+    "altitude": {
+     "friction": "0.6 N·m",
+     "start": "45 deg"
+    }
+   },
+   "props": {
+    "nut_4": {
+     "on": "weights",
+     "at": [
+      "-72.0 mm",
+      "0.0 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 3)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 3))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_5": {
+     "on": "weights",
+     "at": [
+      "36.0 mm",
+      "-62.35 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 4)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 4))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_6": {
+     "on": "weights",
+     "at": [
+      "-36.0 mm",
+      "0.0 mm",
+      "-8 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 5)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 5))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_7": {
+     "on": "weights",
+     "at": [
+      "18.0 mm",
+      "-31.18 mm",
+      "-8 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 6)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 6))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_8": {
+     "on": "weights",
+     "at": [
+      "0 mm",
+      "0 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 7)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 7))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_9": {
+     "on": "weights",
+     "at": [
+      "-36.0 mm",
+      "0.0 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 8)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 8))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_10": {
+     "on": "weights",
+     "at": [
+      "18.0 mm",
+      "-31.18 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 9)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 9))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_11": {
+     "on": "weights",
+     "at": [
+      "18.0 mm",
+      "31.18 mm",
+      "-8 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 10)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 10))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_12": {
+     "on": "weights",
+     "at": [
+      "36.0 mm",
+      "62.35 mm",
+      "-8 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 11)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 11))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_13": {
+     "on": "weights",
+     "at": [
+      "18.0 mm",
+      "31.18 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 12)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 12))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "nut_14": {
+     "on": "weights",
+     "at": [
+      "36.0 mm",
+      "62.35 mm",
+      "-24 mm"
+     ],
+     "material": "steel",
+     "mass": "min(1, max(0, nuts - 13)) * 64 g + 0.01 g",
+     "opacity": "min(1, max(0, nuts - 13))",
+     "shapes": [
+      {
+       "prism": [
+        [
+         "17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "15.00 mm"
+        ],
+        [
+         "-17.32 mm",
+         "0.00 mm"
+        ],
+        [
+         "-8.66 mm",
+         "-15.00 mm"
+        ],
+        [
+         "8.66 mm",
+         "-15.00 mm"
+        ]
+       ],
+       "width": "15.8 mm",
+       "turn": [
+        "90 deg",
+        0,
+        0
+       ],
+       "color": "#9aa0a6",
+       "finish": "metal",
+       "ghost": true
+      }
+     ]
+    },
+    "offset_mass": {
+     "on": "weights",
+     "at": [
+      0,
+      0,
+      "1188 mm"
+     ],
+     "opacity": 0,
+     "mass": "(missing * 553 mm + max(0, 3 - nuts) * 64 g * 602 mm) / 600 mm + 0.01 g",
+     "shapes": [
+      {
+       "ball": "4 mm",
+       "color": "#26282b",
+       "ghost": true
+      }
+     ]
+    },
+    "adapter": {
+     "on": "focus_tube",
+     "material": "ABS",
+     "at": [
+      0,
+      0,
+      "70 mm"
+     ],
+     "shapes": [
+      {
+       "cylinder": [
+        "46 mm",
+        "22 mm"
+       ],
+       "at": [
+        0,
+        0,
+        "-6 mm"
+       ],
+       "color": "#2b2e33",
+       "ghost": true
+      },
+      {
+       "box": [
+        "96 mm",
+        "60 mm",
+        "5 mm"
+       ],
+       "at": [
+        0,
+        "-20 mm",
+        "7 mm"
+       ],
+       "round": "2 mm",
+       "color": "#2b2e33",
+       "ghost": true
+      },
+      {
+       "box": [
+        "6 mm",
+        "30 mm",
+        "16 mm"
+       ],
+       "at": [
+        "40 mm",
+        "-20 mm",
+        "13 mm"
+       ],
+       "color": "#2b2e33",
+       "ghost": true
+      },
+      {
+       "box": [
+        "6 mm",
+        "30 mm",
+        "16 mm"
+       ],
+       "at": [
+        "-40 mm",
+        "-20 mm",
+        "13 mm"
+       ],
+       "color": "#2b2e33",
+       "ghost": true
+      }
+     ]
+    },
+    "phone_prop": {
+     "on": "focus_tube",
+     "model": "phone",
+     "mass": "weight",
+     "at": [
+      0,
+      "-52 mm",
+      "80 mm"
+     ]
+    }
+   },
+   "sliders": [
+    {
+     "name": "M20 nuts",
+     "id": "nuts",
+     "range": [
+      0,
+      14
+     ],
+     "value": 10,
+     "step": 1
+    },
+    {
+     "name": "Accessory weight",
+     "id": "weight",
+     "range": [
+      "150 g",
+      "450 g"
+     ],
+     "value": "300 g",
+     "step": "10 g",
+     "shownAs": "mass (g)"
+    },
+    {
+     "name": "Mirror weight",
+     "id": "mirror_mass",
+     "range": [
+      "1200 g",
+      "1600 g"
+     ],
+     "value": "1409 g",
+     "step": "1 g",
+     "shownAs": "mass (g)"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Nuts to balance",
+     "text": "{needed:0}"
+    },
+    {
+     "name": "Tilt",
+     "joint": "altitude"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "big_nuts[0]",
+     "opacity": "min(1, max(0, nuts - 0))"
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "big_nuts[1]",
+     "opacity": "min(1, max(0, nuts - 1))"
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "big_nuts[2]",
+     "opacity": "min(1, max(0, nuts - 2))"
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[18]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 0)) + min(1, max(0, nuts - 7)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[18]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 0)) + min(1, max(0, nuts - 7)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[19]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 10)) + min(1, max(0, nuts - 12)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[19]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 10)) + min(1, max(0, nuts - 12)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[20]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 11)) + min(1, max(0, nuts - 13)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[20]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 11)) + min(1, max(0, nuts - 13)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[21]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 5)) + min(1, max(0, nuts - 8)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[21]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 5)) + min(1, max(0, nuts - 8)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[22]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 1)) + min(1, max(0, nuts - 3)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[22]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 1)) + min(1, max(0, nuts - 3)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[23]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 6)) + min(1, max(0, nuts - 9)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[23]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 6)) + min(1, max(0, nuts - 9)) * 2 - 0)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_nuts[24]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 2)) + min(1, max(0, nuts - 4)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.05 s",
+     "change": "clamp_hexes[24]",
+     "shift": [
+      0,
+      0,
+      "-8 mm * (min(1, max(0, nuts - 2)) + min(1, max(0, nuts - 4)) * 2 - 1)"
+     ]
+    },
+    {
+     "t": 0,
+     "for": "0.2 s",
+     "drive": "altitude",
+     "to": "45 deg",
+     "hand": false,
+     "hold": "999 s"
+    },
+    {
+     "t": "1.5 s",
+     "for": "0.8 s",
+     "drive": "altitude",
+     "to": "45 deg",
+     "hand": false,
+     "button": "Let go of the tube"
+    },
+    {
+     "t": "5 s",
+     "for": "1.2 s",
+     "camera": {
+      "from": [
+       "195 deg",
+       "-8 deg"
+      ],
+      "at": [
+       "weights",
+       0,
+       0,
+       "-10 mm"
+      ],
+      "span": "520 mm"
+     },
+     "button": "See the nuts"
+    }
+   ]
   }
  ]
 }

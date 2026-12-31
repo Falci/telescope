@@ -4,7 +4,7 @@ part "Bottom ring segment" {
   color "#26282b"
   made by print(walls: 4, infill: 25, supports: false)
   or made by print(walls: 4, infill: 25, supports: false), material "PETG"
-  // Ring that holds the mirror cell and the counterweight nuts.
+  // Ring that holds the mirror cell and the counterweight spider.
   param height = 80 mm "Ring height"
   param rod_d = 20 mm in 12..22 mm "Rod diameter"
   let rod_r = 118 mm + rod_d / 2
@@ -39,28 +39,21 @@ part "Bottom ring segment" {
   sketch head_plan on head_side { heads = repeat(ngon(6, across: head_fit, turn: 30 deg), at: [[bolt_r, 11 mm], [bolt_r, height - 10 mm]]) }
   head_pockets = cut(head_plan, depth: 4.2 mm)
   // Flat lug, printed right on the bed, for the collimation screw.
-  sketch lug_plan on xy { lug = rect(43 mm, 30 mm, center: [92.5 mm, 0]) }
+  // why: the circle stops the pad inside the wall; its corners used to poke through to the outside
+  sketch lug_plan on xy { lug = rect(43 mm, 30 mm, center: [92.5 mm, 0]) & circle(r: 113 mm) }
   lug = extrude(lug_plan, 10 mm)
   sketch collimation_plan on xy { hole = circle(d: 5.6 mm, center: [82 mm, 0]) }
   collimation_hole = cut(collimation_plan)
-  // Four M20 nut slots per segment, behind the mirror: out of the light path.
-  // why: the magnet is glued from above, with 1.2 mm of plastic to the nut; nuts go in and out by hand
-  param nut_fit = 30.4 mm in 30..31 mm "M20 nut pocket (30 mm across flats)"
-  let slot_r = 96 mm
-  sketch block_plan on xy {
-    pads = turn(ngon(6, across: nut_fit + 5 mm, center: [slot_r, 0]), -44.5 deg) + turn(ngon(6, across: nut_fit + 5 mm, center: [slot_r, 0]), -21 deg) + turn(ngon(6, across: nut_fit + 5 mm, center: [slot_r, 0]), 21 deg) + turn(ngon(6, across: nut_fit + 5 mm, center: [slot_r, 0]), 44.5 deg)
-    blocks = pads & circle(r: 113 mm)
+  // Half a pad at each end: two segments together form a T slot, open at the top, that holds one arm of the counterweight spider.
+  // why: the underside rises from the wall at 45 degrees and prints with no supports; the cell above keeps the arm from coming out
+  sketch pad_plan on seam { pad = polygon([[113 mm, 0], [111.9 mm, 0], [99 mm, 12.9 mm], [99 mm, 20 mm], [113 mm, 20 mm]]) }
+  pad = extrude(pad_plan, 15.75 mm, from: 0.25 mm)
+  other_pad = mirror(pad, across: xz)
+  sketch key_plan on xy(20 mm) {
+    key = rect(5.3 mm, 22 mm, center: [107.5 mm, 0]) + rect(12 mm, 10 mm, center: [100 mm, 0])
+    keys = turn(key, 60 deg) + turn(key, -60 deg)
   }
-  blocks = extrude(block_plan, 17.6 mm)
-  sketch slot_plan on xy(13 mm) { slots = turn(ngon(6, across: nut_fit, center: [slot_r, 0]), -44.5 deg) + turn(ngon(6, across: nut_fit, center: [slot_r, 0]), -21 deg) + turn(ngon(6, across: nut_fit, center: [slot_r, 0]), 21 deg) + turn(ngon(6, across: nut_fit, center: [slot_r, 0]), 44.5 deg) }
-  slots = cut(slot_plan, depth: 20 mm)
-  // The magnet sits over the nut's face, not over its hole.
-  sketch magnet_plan on xy(17.6 mm) { magnets = turn(circle(d: 10.3 mm, center: [slot_r - 12.4 mm, 0]), -44.5 deg) + turn(circle(d: 10.3 mm, center: [slot_r - 12.4 mm, 0]), -21 deg) + turn(circle(d: 10.3 mm, center: [slot_r - 12.4 mm, 0]), 21 deg) + turn(circle(d: 10.3 mm, center: [slot_r - 12.4 mm, 0]), 44.5 deg) }
-  magnet_seats = cut(magnet_plan, depth: 3.4 mm)
-  frame slot_0 = place(origin: [slot_r * cos(-44.5 deg), slot_r * sin(-44.5 deg), 13 mm], z: [0, 0, 1], x: [cos(-44.5 deg), sin(-44.5 deg), 0])
-  frame slot_1 = place(origin: [slot_r * cos(-21 deg), slot_r * sin(-21 deg), 13 mm], z: [0, 0, 1], x: [cos(-21 deg), sin(-21 deg), 0])
-  frame slot_2 = place(origin: [slot_r * cos(21 deg), slot_r * sin(21 deg), 13 mm], z: [0, 0, 1], x: [cos(21 deg), sin(21 deg), 0])
-  frame slot_3 = place(origin: [slot_r * cos(44.5 deg), slot_r * sin(44.5 deg), 13 mm], z: [0, 0, 1], x: [cos(44.5 deg), sin(44.5 deg), 0])
+  key_slots = cut(key_plan, depth: 8 mm)
   frame collimation = place(origin: [82 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame clamp_0 = place(origin: [bolt_r * cos(60 deg) + 21 mm * sin(60 deg), bolt_r * sin(60 deg) - 21 mm * cos(60 deg), 11 mm], z: [sin(60 deg), -cos(60 deg), 0], x: [0, 0, 1])

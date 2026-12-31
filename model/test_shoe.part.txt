@@ -1,0 +1,13 @@
+partdown 3
+part "Test 16: mirror post" {
+  material "PLA"
+  color "#e2b62c"
+  made by print(walls: 4, infill: 25, supports: false)
+  // Disposable test piece: one of the cell's posts: shoe slot and hole for the short M4 insert.
+  body = import("cell.part")
+  sketch window_plan on xy { window = polygon([[94.000 mm, -26.000 mm], [112.000 mm, -26.000 mm], [112.000 mm, 26.000 mm], [94.000 mm, 26.000 mm]]) }
+  window = cut(window_plan, outside: true)
+  low_cut = cut(below: xy(10 mm))
+  frame seat = place(origin: [106.000 mm, 0.000 mm, 10.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [106.000 mm, 0.000 mm, 10.000 mm], z: [0, 0, -1])
+}

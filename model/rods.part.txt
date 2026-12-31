@@ -30,7 +30,7 @@ part "Aluminum rod" {
   frame cable_0 = place(origin: [rod_r * cos(210 deg), rod_r * sin(210 deg), 100 mm], z: [0, 0, 1], x: [cos(120 deg), sin(120 deg), 0])
   frame cable_1 = place(origin: [rod_r * cos(210 deg), rod_r * sin(210 deg), 330 mm], z: [0, 0, 1], x: [cos(120 deg), sin(120 deg), 0])
   frame cable_2 = place(origin: [rod_r * cos(210 deg), rod_r * sin(210 deg), 560 mm], z: [0, 0, 1], x: [cos(120 deg), sin(120 deg), 0])
-  frame cable_3 = place(origin: [rod_r * cos(210 deg), rod_r * sin(210 deg), 790 mm], z: [0, 0, 1], x: [cos(120 deg), sin(120 deg), 0])
+  frame cable_3 = place(origin: [rod_r * cos(210 deg), rod_r * sin(210 deg), z_top - 30 mm], z: [0, 0, 1], x: [cos(120 deg), sin(120 deg), 0])
   // Core positions: inside each ring, with room to spare in the middle one for balancing
   frame low_cores = spin(place(origin: [0, rod_r, low], z: [0, 0, 1], x: [1, 0, 0]), count: 3, about: z)
   frame mid_cores = spin(place(origin: [0, rod_r, -40 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 3, about: z)

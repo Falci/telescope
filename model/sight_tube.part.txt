@@ -1,0 +1,21 @@
+partdown 3
+part "Sight tube" {
+  material "PLA"
+  color "#26282b"
+  made by print(walls: 4, infill: 100, supports: false)
+  // Alignment tool: it replaces the 1.25 in eyepiece. Look through the small hole and center the + on the target.
+  // Origin on the print bed: the + is at the bottom, the peephole at the top.
+  param od = 31.5 mm in 31..31.8 mm "Tube diameter"
+  // why: 0.6 mm prints as a single line with a 0.4 nozzle; thinner may break
+  param line = 0.6 mm in 0.45..1.2 mm "Width of the + lines"
+  param reach = 80 mm in 50..90 mm "How far it goes into the focuser"
+  let ro = od / 2
+  let ri = ro - 1.6 mm
+  // why: inside, the roof closes at 45 degrees up to the peephole, and the lip opens at 45 degrees: no supports
+  sketch wall_plan on xz { wall = polygon([[ri, 0], [ro, 0], [ro, reach], [ro + 2.5 mm, reach + 2.5 mm], [ro + 2.5 mm, reach + 10 mm], [1.5 mm, reach + 10 mm], [1.5 mm, reach + 8.5 mm], [ri, reach + 8.5 mm - (ri - 1.5 mm)]]) }
+  wall = revolve(wall_plan, axis: y)
+  sketch cross_plan on xy { cross = (rect(od, line) + rect(line, od)) & circle(r: ri + 0.4 mm) }
+  cross = extrude(cross_plan, 1 mm)
+  frame seat = place(origin: [0, 0, reach], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

@@ -1,0 +1,29 @@
+partdown 3
+part "Transport cover" {
+  material "PLA"
+  color "#26282b"
+  made by print(walls: 4, infill: 25, supports: false)
+  or made by print(walls: 4, infill: 25, supports: false), material "PETG"
+  // Goes on the cell's posts for transport and storage only. Take it off before observing.
+  // Origin at the top of the posts, 5 mm below the mirror's face.
+  param gap = 0.7 mm in 0.5..1.5 mm "Clearance above the glass"
+  let face = 5 mm
+  sketch plate_plan on xy(face + gap + 2 mm) {
+    plate = circle(r: 104 mm) + spin(rect(24 mm, 50 mm, center: [99 mm, 0]) & circle(r: 109 mm), count: 3) + spin(rect(9.1 mm, 16 mm, center: [-102.55 mm, 0]), count: 3)
+    slots = rect(24 mm, 4 mm, center: [0, 35 mm]) + rect(24 mm, 4 mm, center: [0, -35 mm])
+    outline = plate - slots
+  }
+  plate = extrude(plate_plan.outline, 2.8 mm)
+  // why: if the mirror slips, it stops at this rim, on its outer 3.5 mm only; the middle sits 2 mm higher
+  sketch rim_plan on xy(face + gap) { rim = circle(r: 104 mm) - circle(r: 98 mm) }
+  rim = extrude(rim_plan, 2 mm)
+  sketch leg_plan on xy { legs = spin(rect(30 mm, 50 mm, center: [100 mm, 0]) & circle(r: 109 mm), count: 3) - circle(r: 102.5 mm) }
+  legs = extrude(leg_plan, face + gap + 2 mm)
+  // why: no loose screw near the mirror; the tabs enter the cell's rails 17 mm before the end, and click
+  frame arm_side = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch arm_plan on arm_side { arm = polygon([[-107.1 mm, 8 mm], [-103 mm, 8 mm], [-103 mm, 5.7 mm], [-105.3 mm, 0.5 mm], [-105.3 mm, -13.6 mm], [-104.5 mm, -14.27 mm], [-104.5 mm, -14.8 mm], [-105.9 mm, -17 mm], [-107.1 mm, -17 mm]]) }
+  arm_0 = extrude(arm_plan, 16 mm, from: -8 mm)
+  arms = spin(arm_0, count: 3, about: z)
+  frame print_bed = place(origin: [0, 0, face + gap + 4.8 mm], z: [0, 0, 1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

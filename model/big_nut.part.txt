@@ -3,7 +3,7 @@ part "Counterweight M20 nut" {
   material "1018 steel"
   color "#9aa0a6"
   bought
-  designation "Plain M20 nut, zinc-plated steel, DIN 934 (30 mm across flats, 16 mm); stainless won't do: the magnet can't hold it"
+  designation "Plain M20 nut, DIN 934 (30 mm across flats, 16 mm), zinc-plated or stainless steel"
   sketch plan on xy { nut = ngon(6, across: 30 mm) - circle(d: 18.6 mm) }
   nut = extrude(plan, 16 mm, down: true)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
