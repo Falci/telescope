@@ -1,0 +1,38 @@
+partdown 3
+part "Secondary retaining ring" {
+  material "PLA"
+  color "#26282b"
+  made by print(walls: 4, infill: 100, supports: false)
+  or made by print(walls: 4, infill: 100, supports: false), material "PETG"
+  // why: this ring should hold the glass even if the glue lets go in an impact
+  param minor = 50 mm in 45..58 mm "Mirror minor axis"
+  param fit = 64.4 mm in 64.1..65 mm "Inner diameter, over the 64 mm holder"
+  param wall_t = 2 mm in 1.6..3 mm "Wall"
+  param overlap = 1.2 mm in 0.8..2 mm "How far the lip covers the glass"
+  let outer = fit + 2 * wall_t
+  frame slant = place(origin: [0, 0, 0], z: [-sin(45 deg), 0, cos(45 deg)], x: [cos(45 deg), 0, sin(45 deg)])
+  // Short ring that centers the glass.
+  sketch guide_plan on xy(42 mm) { guide = circle(d: minor + 3.4 mm) - circle(d: minor + 0.8 mm) }
+  guide = extrude(guide_plan, 100 mm, down: true)
+  frame guide_top = place(origin: [-4 mm * sin(45 deg), 0, 4 mm * cos(45 deg)], z: [-sin(45 deg), 0, cos(45 deg)], x: [cos(45 deg), 0, sin(45 deg)])
+  guide_cut = cut(above: guide_top)
+  sketch wall_plan on xy(42 mm) { wall = circle(d: outer) - circle(d: fit) }
+  wall = extrude(wall_plan, 100 mm, down: true)
+  // Lip in front of the glass, with 0.5 mm of clearance.
+  sketch lip_plan on slant { lip = ellipse((outer - 0.6 mm) * 1.41421, outer - 0.6 mm) - ellipse((minor - 2 * overlap) * 1.41421, minor - 2 * overlap) }
+  lip = extrude(lip_plan, 1.8 mm, from: -2.3 mm)
+  sketch round_plan on xy { round_edge = circle(d: outer) }
+  round_edge = cut(round_plan, outside: true)
+  frame front = place(origin: [2.3 mm * sin(45 deg), 0, -2.3 mm * cos(45 deg)], z: [-sin(45 deg), 0, cos(45 deg)], x: [cos(45 deg), 0, sin(45 deg)])
+  sketch front_plan on front { below = rect(300 mm, 200 mm) }
+  front_cut = cut(front_plan, depth: 150 mm)
+  // Three M3 x 10 countersunk screws, through the side.
+  frame screw_a = place(origin: [-outer / 2, 0, 36 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  hole_a = hole(screw_a, at: [0, 0], d: 3.4 mm, countersink_d: 6.2 mm, depth: 6 mm)
+  frame screw_b = place(origin: [0, outer / 2, 36 mm], z: [0, 1, 0], x: [1, 0, 0])
+  hole_b = hole(screw_b, at: [0, 0], d: 3.4 mm, countersink_d: 6.2 mm, depth: 6 mm)
+  frame screw_c = place(origin: [0, -outer / 2, 36 mm], z: [0, -1, 0], x: [1, 0, 0])
+  hole_c = hole(screw_c, at: [0, 0], d: 3.4 mm, countersink_d: 6.2 mm, depth: 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 42 mm], z: [0, 0, 1])
+}

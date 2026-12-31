@@ -1,0 +1,20 @@
+partdown 3
+part "Southern Cross panel" {
+  use plain = part("head_panel.part")
+  material "PLA"
+  color "#26282b"
+  made by print(walls: 4, infill: 25, supports: false)
+  or made by print(walls: 4, infill: 25, supports: false), material "PETG"
+  // The Southern Cross, engraved.
+  let height = plain.height
+  let bolt_r = plain.bolt_r
+  body = import("head_panel.part")
+  // Southern Cross, engraved: real proportions, as seen in the sky, with the long arm vertical; brighter stars are larger.
+  param engrave = 0.8 mm in 0.4..1 mm "Engraving depth"
+  sketch sky_plan on yz { stars = polygon([[0.00 mm, 32.50 mm], [1.67 mm, 25.04 mm], [4.88 mm, 25.88 mm], [4.04 mm, 22.67 mm], [11.50 mm, 21.00 mm], [4.04 mm, 19.33 mm], [4.88 mm, 16.12 mm], [1.67 mm, 16.96 mm], [0.00 mm, 9.50 mm], [-1.67 mm, 16.96 mm], [-4.88 mm, 16.12 mm], [-4.04 mm, 19.33 mm], [-11.50 mm, 21.00 mm], [-4.04 mm, 22.67 mm], [-4.88 mm, 25.88 mm], [-1.67 mm, 25.04 mm]]) + polygon([[-26.09 mm, 71.76 mm], [-24.56 mm, 64.95 mm], [-21.63 mm, 65.72 mm], [-22.40 mm, 62.79 mm], [-15.59 mm, 61.26 mm], [-22.40 mm, 59.73 mm], [-21.63 mm, 56.81 mm], [-24.56 mm, 57.57 mm], [-26.09 mm, 50.76 mm], [-27.61 mm, 57.57 mm], [-30.54 mm, 56.81 mm], [-29.77 mm, 59.73 mm], [-36.59 mm, 61.26 mm], [-29.77 mm, 62.79 mm], [-30.54 mm, 65.72 mm], [-27.61 mm, 64.95 mm]]) + polygon([[0.00 mm, 99.00 mm], [1.45 mm, 92.51 mm], [4.24 mm, 93.24 mm], [3.51 mm, 90.45 mm], [10.00 mm, 89.00 mm], [3.51 mm, 87.55 mm], [4.24 mm, 84.76 mm], [1.45 mm, 85.49 mm], [0.00 mm, 79.00 mm], [-1.45 mm, 85.49 mm], [-4.24 mm, 84.76 mm], [-3.51 mm, 87.55 mm], [-10.00 mm, 89.00 mm], [-3.51 mm, 90.45 mm], [-4.24 mm, 93.24 mm], [-1.45 mm, 92.51 mm]]) + polygon([[21.74 mm, 75.84 mm], [22.91 mm, 70.64 mm], [25.14 mm, 71.23 mm], [24.55 mm, 69.00 mm], [29.74 mm, 67.84 mm], [24.55 mm, 66.67 mm], [25.14 mm, 64.44 mm], [22.91 mm, 65.03 mm], [21.74 mm, 59.84 mm], [20.58 mm, 65.03 mm], [18.35 mm, 64.44 mm], [18.93 mm, 66.67 mm], [13.74 mm, 67.84 mm], [18.93 mm, 69.00 mm], [18.35 mm, 71.23 mm], [20.58 mm, 70.64 mm]]) + circle(d: 5.5 mm, center: [10.40 mm, 50.53 mm]) + polygon([[-0.90 mm, 35.00 mm], [0.90 mm, 35.00 mm], [0.90 mm, 76.50 mm], [-0.90 mm, 76.50 mm]]) + polygon([[-13.33 mm, 63.92 mm], [-13.08 mm, 62.14 mm], [11.46 mm, 65.51 mm], [11.22 mm, 67.30 mm]]) }
+  sky = cut(sky_plan, depth: engrave, wrap: body.near([114.4 mm, 0, height / 2]))
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame clamp_0 = place(origin: [bolt_r * cos(60 deg) + 21 mm * sin(60 deg), bolt_r * sin(60 deg) - 21 mm * cos(60 deg), 11 mm], z: [sin(60 deg), -cos(60 deg), 0], x: [0, 0, 1])
+  frame clamp_1 = place(origin: [bolt_r * cos(60 deg) + 21 mm * sin(60 deg), bolt_r * sin(60 deg) - 21 mm * cos(60 deg), height - 10 mm], z: [sin(60 deg), -cos(60 deg), 0], x: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

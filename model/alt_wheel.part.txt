@@ -1,0 +1,23 @@
+partdown 2
+part "Altitude wheel" {
+  // rough: simplified from the Leavitt v2 file; radius, rim and screw holes measured there
+  material "PLA"
+  color "#f3f1ea"
+  bought
+  designation "Leavitt altitude wheel; print parts/altitude/altitude-wheel_x2"
+  param flip: count = 1 in -1..1 "1 on the right, -1 on the left"
+  // The rim covers 219 degrees; its middle faces down when the tube is halfway up.
+  sketch plan on xy {
+    gap = polygon([[0, 0], [240 * cos(26 deg), flip * 240 * sin(26 deg)], [240, -flip * 240], [240 * cos(244 deg), flip * 240 * sin(244 deg)]])
+    rim = circle(r: 100) - circle(r: 75) - gap
+    arm_a = turn(rect(80, 20, center: [45, 0]), flip * 75 deg)
+    arm_b = turn(rect(80, 20, center: [45, 0]), flip * 135 deg)
+    arm_c = turn(rect(80, 20, center: [45, 0]), flip * 195 deg)
+    pad = rect(40, 40)
+    outline = rim + arm_a + arm_b + arm_c + pad
+  }
+  wheel = extrude(plan, 15, both: true)
+  screws = hole(wheel.top, at: grid(center: [0, 0], count: [2, 2], step: [25, 25]), d: 4.4, counterbore_d: 8.2, counterbore_depth: 3.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame outer = place(origin: [0, 0, 7.5], z: [0, 0, 1], x: [1, 0, 0])
+}

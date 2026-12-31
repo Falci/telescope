@@ -1,0 +1,14 @@
+partdown 2
+part "Toothed focus ring" {
+  material "PLA"
+  color "#26282b"
+  // Print it from parts/focuser.
+  mass 18 g
+  bought
+  designation "Toothed focus ring (Falci, 2024)"
+  or made by print(walls: 4, infill: 30), material "PLA"
+  // why: the owner's own 2024 design; 78 teeth outside, 3 mm thread pitch inside
+  body = import("focus_ring.stl", origin: [0, 115, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.999592, -0.028567, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

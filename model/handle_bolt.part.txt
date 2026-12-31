@@ -1,0 +1,13 @@
+partdown 3
+part "M5 x 40 handle bolt" {
+  material "304 stainless"
+  color "#c3c7cb"
+  bought
+  designation "A2 stainless: DIN 933 M5 x 40, 8 mm hex head"
+  // why: the head sits deep in the ear, because the altitude wheel passes right there
+  sketch head_plan on xy(29 mm) { head = ngon(6, across: 8 mm, turn: 30 deg) }
+  head = extrude(head_plan, 3.5 mm)
+  sketch shank_plan on xy(29 mm) { shank = circle(d: 5 mm) }
+  shank = extrude(shank_plan, 40 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

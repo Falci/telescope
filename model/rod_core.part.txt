@@ -1,0 +1,13 @@
+partdown 3
+part "Wooden core" {
+  // why: the 1 mm wall would dent when clamped; the wood supports the tube from inside, only where the clamps grip
+  material "Beech" (density: 700 kg/m3)
+  color "#c9a06a"
+  bought
+  designation "18 mm round wooden dowel, sanded to a snug fit, {length:mm} mm"
+  param d = 17.8 mm in 8..20 mm "Diameter, after sanding"
+  param length = 80 mm in 40..160 mm "Length"
+  sketch plan on xy { outline = circle(d: d) }
+  core = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

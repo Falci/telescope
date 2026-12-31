@@ -1,0 +1,16 @@
+partdown 3
+part "Secondary mirror" {
+  // rough: mirror still to buy; check its thickness on arrival
+  material "Borosilicate glass" (density: 2230 kg/m3)
+  color "#bcd3de"
+  bought
+  designation "Flat elliptical secondary mirror, {minor:mm} mm minor axis"
+  param minor = 50 mm in 45..72 mm "Minor axis"
+  param t = 12 mm in 6..16 mm "Thickness"
+  frame slant = place(origin: [0, 0, 0], z: [-sin(45 deg), 0, cos(45 deg)], x: [cos(45 deg), 0, sin(45 deg)])
+  sketch plan on slant { slab = rect(minor * 2, minor * 1.4) }
+  glass = extrude(plan, t)
+  sketch edge_plan on xy { edge = circle(d: minor) }
+  edge = cut(edge_plan, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

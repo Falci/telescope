@@ -1,0 +1,14 @@
+partdown 3
+part "Test 10: focuser channel" {
+  material "PLA"
+  color "#e2b62c"
+  made by print(walls: 4, infill: 25, supports: false)
+  // Disposable test piece: one of the focuser's four M5 holes, with its nut channel.
+  body = import("focus_segment.part")
+  sketch window_plan on xy { window = polygon([[85.000 mm, -52.000 mm], [121.000 mm, -52.000 mm], [121.000 mm, -33.000 mm], [85.000 mm, -33.000 mm]]) }
+  window = cut(window_plan, outside: true)
+  top_cut = cut(above: xy(27 mm))
+  low_cut = cut(below: xy(9 mm))
+  frame seat = place(origin: [108.000 mm, -42.000 mm, 9.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [108.000 mm, -42.000 mm, 9.000 mm], z: [0, 0, -1])
+}

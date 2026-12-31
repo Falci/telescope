@@ -1,0 +1,39 @@
+partdown 3
+part "Aluminum rod" {
+  // why: the hollow tube weighs less than a fifth of a solid 12 mm iron rod and is almost as stiff
+  material "6061-T6"
+  color "#d3d6da"
+  bought
+  designation "Round aluminum tube, 20 x 1 mm, {length:mm} mm"
+  param rod_d = 20 mm in 12..22 mm "Rod diameter"
+  param rod_wall = 1 mm in 1..6 mm "Tube wall"
+  param length = 1545 mm in 1200..1700 mm "Length"
+  param low = -598 mm "Lower end, from the axis"
+  param z_low = -600 mm "Bottom ring"
+  param z_top = 820 mm "Top ring"
+  param finder_z = 735 mm in 60..760 mm "Height of the red dot on rod A"
+  let rod_r = 118 mm + rod_d / 2
+  sketch plan on xy(low) { tube_ring = circle(d: rod_d, center: [0, rod_r]) - circle(d: rod_d - 2 * rod_wall, center: [0, rod_r]) }
+  rods = extrude(plan, length)
+  frame twins = spin(place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 3, about: z)
+  frame center = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame low_seats = spin(place(origin: [0, 0, z_low], z: [0, 0, 1], x: [cos(30 deg), sin(30 deg), 0]), count: 3, about: z)
+  frame mid_seats = spin(place(origin: [0, 0, -30 mm], z: [0, 0, 1], x: [cos(30 deg), sin(30 deg), 0]), count: 3, about: z)
+  frame top_seats = spin(place(origin: [0, 0, z_top], z: [0, 0, 1], x: [cos(30 deg), sin(30 deg), 0]), count: 3, about: z)
+  frame cell_seat = place(origin: [0, 0, z_low], z: [0, 0, 1], x: [cos(30 deg), sin(30 deg), 0])
+  frame spider_seat = place(origin: [0, 0, z_top + 110 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame secondary_seat = place(origin: [0, 0, z_top + 55 mm], z: [0, 0, 1], x: [cos(150 deg), sin(150 deg), 0])
+  // Rod A, at the back: the red-dot mount slides along it
+  frame finder = place(origin: [0, rod_r, finder_z], z: [0, 0, 1], x: [0, 1, 0])
+  // Rod B, on the left, between the focuser and the name: the cables
+  frame cable_0 = place(origin: [rod_r * cos(210 deg), rod_r * sin(210 deg), 100 mm], z: [0, 0, 1], x: [cos(120 deg), sin(120 deg), 0])
+  frame cable_1 = place(origin: [rod_r * cos(210 deg), rod_r * sin(210 deg), 330 mm], z: [0, 0, 1], x: [cos(120 deg), sin(120 deg), 0])
+  frame cable_2 = place(origin: [rod_r * cos(210 deg), rod_r * sin(210 deg), 560 mm], z: [0, 0, 1], x: [cos(120 deg), sin(120 deg), 0])
+  frame cable_3 = place(origin: [rod_r * cos(210 deg), rod_r * sin(210 deg), 790 mm], z: [0, 0, 1], x: [cos(120 deg), sin(120 deg), 0])
+  // Core positions: inside each ring, with room to spare in the middle one for balancing
+  frame low_cores = spin(place(origin: [0, rod_r, low], z: [0, 0, 1], x: [1, 0, 0]), count: 3, about: z)
+  frame mid_cores = spin(place(origin: [0, rod_r, -40 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 3, about: z)
+  frame top_cores = spin(place(origin: [0, rod_r, z_top - 5 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 3, about: z)
+  frame tips = spin(place(origin: [0, rod_r, low + length], z: [0, 0, 1], x: [1, 0, 0]), count: 3, about: z)
+}

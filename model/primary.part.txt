@@ -1,0 +1,14 @@
+partdown 3
+part "Primary mirror" {
+  // rough: diameter and focal length as listed by the seller; thickness not measured
+  material "Borosilicate glass" (density: 2230 kg/m3)
+  color "#bcd3de"
+  bought
+  designation "D203 F1600 mirror"
+  param d = 203 mm in 198..205 mm "Diameter"
+  param t = 22 mm in 15..36 mm "Thickness"
+  sketch plan on xy { disc = circle(d: d) }
+  disc = extrude(plan, t)
+  edge = chamfer(edges(disc.top, disc.sides), 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

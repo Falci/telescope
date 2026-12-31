@@ -1,0 +1,14 @@
+partdown 3
+part "Test 9: wheel hub" {
+  material "PLA"
+  color "#e2b62c"
+  made by print(walls: 4, infill: 25, supports: false)
+  // Disposable test piece: two of the four M4 holes, 25 mm apart, with the lock nut channels.
+  body = import("mid_right.part")
+  sketch window_plan on xy { window = polygon([[91.075 mm, -76.254 mm], [106.663 mm, -85.254 mm], [127.163 mm, -49.746 mm], [111.575 mm, -40.746 mm]]) }
+  window = cut(window_plan, outside: true)
+  top_cut = cut(above: xy(25 mm))
+  low_cut = cut(below: xy(10 mm))
+  frame seat = place(origin: [108.686 mm, -62.750 mm, 25.000 mm], z: [0, 0, -1], x: [0.5, 0.866025, 0])
+  frame print_bed = place(origin: [108.686 mm, -62.750 mm, 25.000 mm], z: [0, 0, 1])
+}

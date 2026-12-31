@@ -1,0 +1,13 @@
+partdown 3
+part "Test 11: cell channel" {
+  material "PLA"
+  color "#e2b62c"
+  made by print(walls: 4, infill: 25, supports: false)
+  // Disposable test piece: 5.6 mm collimation screw hole and M5 nut channel.
+  body = import("cell.part")
+  sketch window_plan on xy { window = polygon([[76.000 mm, -11.900 mm], [91.000 mm, -11.900 mm], [91.000 mm, 11.900 mm], [76.000 mm, 11.900 mm]]) }
+  window = cut(window_plan, outside: true)
+  top_cut = cut(above: xy(10 mm))
+  frame seat = place(origin: [83.500 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [83.500 mm, 0.000 mm, 0.000 mm], z: [0, 0, -1])
+}

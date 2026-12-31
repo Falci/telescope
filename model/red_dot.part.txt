@@ -1,0 +1,16 @@
+partdown 3
+part "Red-dot finder" {
+  // rough: assumed shape and weight; measure the real finder, above all its foot
+  mass 75 g
+  color "#4c5054"
+  bought
+  designation "Red-dot finder for telescopes; measure yours"
+  // Origin at the bottom of the foot; x points to the sky.
+  sketch foot_plan on yz(-22 mm) { foot = polygon([[-15.4 mm, 0.2 mm], [15.4 mm, 0.2 mm], [11.7 mm, 10 mm], [9 mm, 10 mm], [9 mm, 22 mm], [-9 mm, 22 mm], [-9 mm, 10 mm], [-11.7 mm, 10 mm]]) }
+  foot = extrude(foot_plan, 44 mm)
+  sketch beam_plan on yz(-45 mm) { beam = rect(26 mm, 12 mm, center: [0, 26 mm], corner: 4 mm) }
+  beam = extrude(beam_plan, 90 mm)
+  sketch hoop_plan on yz(33 mm) { hoop = circle(d: 34 mm, center: [0, 47 mm]) - circle(d: 28 mm, center: [0, 47 mm]) }
+  hoop = extrude(hoop_plan, 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

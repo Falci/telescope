@@ -1,0 +1,1429 @@
+{
+ "title": "Build it",
+ "about": "Measure, buy, print and assemble the new tube",
+ "show": "build",
+ "format": "4.163",
+ "made": {
+  "rods.part": "saw",
+  "rod_core.part": "saw"
+ },
+ "inputs": [
+  "480 mm <= main.tail <= 610 mm",
+  "1500 mm <= main.focal <= 1700 mm",
+  "160 mm <= main.focus_out <= 210 mm",
+  "20 mm <= main.mirror_t <= 24 mm",
+  "main.rod_d = 20 mm",
+  "0.9 mm <= main.rod_wall <= 1.1 mm",
+  "1300 mm <= main.rod_length <= 1700 mm",
+  "main.rod_length - main.tail >= main.reach + 68 mm",
+  "45 mm <= main.minor <= 72 mm"
+ ],
+ "before": [
+  {
+   "title": "Test the printer with disposable pieces",
+   "note": "Print the three test batches before any real part: tests_1, tests_2 and tests_3. They are already in the right position, without supports.\nBatch 1, calibration: go on only when the rod, the clamp and the knob fit.\nBatch 2: one fit for each type of screw, nut and clip.\nBatch 3: focuser and mirror templates; the focuser one is checked against the printed focuser body.\nThey are cut from the real parts, with the same clearances. When you switch to the final filament, repeat batch 1."
+  },
+  {
+   "title": "Print the focuser, wheels and secondary holder",
+   "note": "Everything is in the parts folder, without needing another project.\nFocuser: body, grub screw panel, motor top, toothed ring, two gears, tube, grub, collet, collet nut and 1.25 in adapter. Use 0.2 mm layers or finer on the threads, and 6 to 8 walls on the grub screw panel.\nAltitude: print the wheel twice.\nMirrors: the secondary holder already has the holes for the cord and the retaining ring."
+  },
+  {
+   "title": "Choose the primary mirror",
+   "note": "It should be {primary.d as length} in diameter with a {main.focal as length} focal length.\nA used one is fine: a mark near the center falls mostly in the secondary's shadow, and fine scratches only cost a little contrast.\nDon't rub or try to polish it. Remove dust with a blower.\nBuy it before cutting the tubes and gluing: the gluing is the hardest step to undo.\nMeasure the thickness of the one you will use, without touching the mirrored face. The design assumes {main.mirror_t as length}; if it differs, change the model before printing."
+  },
+  {
+   "title": "Confirm the focal length",
+   "note": "Do this in a dark room. Never use the Sun: the focused light blinds and burns.\nStand the mirror upright, held firmly, and point a small flashlight at it.\nPut a sheet of paper beside the flashlight and move both back together until the spot is sharp.\nThe distance to the mirror is twice the focal length: it should be about {2 * main.focal as length}.\nDo it with the mirror you will use, even if the listing says F1600: the tube length depends on it."
+  },
+  {
+   "title": "Buy the secondary mirror",
+   "note": "Buy a flat elliptical mirror with a minor axis of {main.minor as length} and a major axis of about {main.minor * 1.414 as length}.\nIt is glued to the secondary holder, which takes up to 62 mm. A 63 mm one won't fit.\nCheck in the listing which of the two numbers is the minor axis.\nWhen it arrives, measure both axes and the thickness. The design assumes {secondary.t as length}; if it differs, change the model before printing the holder and the spider."
+  },
+  {
+   "title": "Check the secondary holder",
+   "note": "Print it again if it has any crack, above all in the thin floor around the center hole.\nAn M4 hex head should fit the pocket without spinning.\nThe middle of the groove on top should be about 21.6 mm from the center of the hole.\nPass the cord through the 3.5 mm diagonal hole. If it doesn't go, clear the hole by hand with a drill bit."
+  }
+ ],
+ "buy": [
+  {
+   "name": "Round aluminum tube, 20 x 1 mm, 2 m length",
+   "size": [
+    "2000 mm",
+    "20 mm",
+    "20 mm"
+   ],
+   "color": "#d3d6da",
+   "holdable": [
+    "100 mm",
+    "0 mm"
+   ],
+   "kerf": "1 mm",
+   "note": "The end should be a closed ring, with no slit.\nChoose straight ones: roll each on the shop floor.",
+   "pieces": [
+    {
+     "part": "rods.part",
+     "name": "Haste"
+    }
+   ],
+   "step": {
+    "mark": {
+     "title": "Mark the length on the tubes",
+     "note": "Cut only after confirming the mirror's focal length: the length depends on it.\nMeasure {main.rod_length as length} from one end.\nWrap masking tape around at the mark: the edge of the tape guides the saw.",
+     "do": "tape_measure"
+    },
+    "title": "Cut the three tubes",
+    "note": "Wear safety glasses.\nHold the tube between two wooden blocks, very lightly: the 1 mm wall dents easily.\nCut slowly with a hacksaw, turning the tube bit by bit.\nAll three must be the same length.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "18 mm round wooden dowel, 1 m",
+   "size": [
+    "1000 mm",
+    "18 mm",
+    "18 mm"
+   ],
+   "color": "#c9a06a",
+   "holdable": [
+    "60 mm",
+    "0 mm"
+   ],
+   "kerf": "1.5 mm",
+   "note": "Take a piece of the tube or the calipers: it should fit snugly, at most slightly thick so you can sand it.",
+   "pieces": [
+    {
+     "part": "rod_core.part",
+     "name": "Miolo"
+    }
+   ],
+   "step": {
+    "mark": {
+     "title": "Mark the nine cores",
+     "note": "Three of each: {cores_low.length as length}, {cores_mid.length as length} and {cores_top.length as length}.\nWrite on each one: bottom, middle or top.",
+     "do": "tape_measure"
+    },
+    "title": "Cut the cores",
+    "note": "Clamp the dowel to the bench and cut with a fine-tooth saw.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "clamps"
+    }
+   }
+  },
+  {
+   "name": "{material} filament, black",
+   "parts": [
+    "low_segment.part",
+    "mid_left.part",
+    "mid_right.part",
+    "focus_segment.part",
+    "panel_falci.part",
+    "panel_crux.part",
+    "cell.part",
+    "spider.part",
+    "secondary_ring.part",
+    "finder_shoe.part",
+    "mid_front.part",
+    "rod_cap.part",
+    "cable_clip.part",
+    "focus_body.part",
+    "clamp_nut.part",
+    "focus_panel.part"
+   ],
+   "note": "About {parts.mass as mass}, plus some 10% waste. For: {parts}\nThe rest of the focuser, the two wheels and the secondary holder add very roughly 0.5 kg: have three 1 kg spools available, and check the slicer's total.\nPrefer plain black, or matte from a reinforced line; cheap matte tends to split between layers at the clamps.",
+   "inputs": [
+    "material = PLA or PETG"
+   ]
+  },
+  {
+   "name": "Spray paint for plastic",
+   "note": "Optional, in any color, for the reliefs and details. Plus masking tape and 240 grit sandpaper.",
+   "count": 1
+  },
+  {
+   "name": "Thin braided cord, 2 to 3 mm",
+   "note": "About 50 cm: holds the secondary if the screw comes loose",
+   "count": 1
+  },
+  {
+   "name": "Spare M5 nuts and M5 washers",
+   "note": "About 10 of each, stainless",
+   "count": 1
+  },
+  {
+   "name": "20 mm hook-and-loop strap",
+   "note": "About 2 m: cables on the middle ring and on the side of the base",
+   "count": 1
+  },
+  {
+   "name": "4-wire motor cable, with plug",
+   "note": "2 m, with a pair of connectors near the middle ring. Never unplug it with the board powered.",
+   "count": 1
+  },
+  {
+   "name": "USB extension",
+   "note": "Measure the camera's cable first. Up to 5 m in total can be ordinary; beyond that, active.",
+   "count": 1
+  },
+  {
+   "name": "Neutral-cure silicone (RTV), 1 cartridge",
+   "note": "Neutral cure, elastic, for glass. Uses about {3 * glue.mass as mass} plus the holes; check the expiry date.",
+   "count": 1
+  },
+  {
+   "name": "Isopropyl alcohol and 120 grit sandpaper",
+   "note": "To clean the glass and sand the seats",
+   "count": 1
+  },
+  {
+   "name": "Slow-cure epoxy (30 min or more)",
+   "note": "About 25 ml: glues the cores and fills the gap inside the tubes",
+   "count": 1
+  },
+  {
+   "name": "Extra M20 nuts",
+   "note": "Same as the counterweight ones, zinc-plated steel, 30 mm across flats. Up to 7, to fill the 12 slots. Buy as your accessories need them.",
+   "count": 7
+  }
+ ],
+ "tools": [
+  "Safety glasses",
+  "Tape measure and calipers",
+  "Hacksaw with a fine blade for metal",
+  "Half-round file and fine sandpaper",
+  "Masking tape",
+  "7, 8 and 10 mm wrenches",
+  "2, 3 and 4 mm hex (Allen) keys",
+  "Blanket, for assembling on the floor"
+ ],
+ "making": [
+  {
+   "parts": [
+    "clamp_nut.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print a test knob",
+     "note": "Blind face on the bed, no supports. There are 18, but make one first.\nThe M5 nut should go in by hand and not spin. If it is loose, reduce the pocket in the model.\nIf it falls out, a drop of glue on its side holds it; keep it off the thread.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rods.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Deburr the tubes",
+     "note": "The cut end slices skin: wear gloves.\nFile outside and inside, then sand.\nWipe up the aluminum dust with a damp cloth, away from the mirrors.",
+     "do": {
+      "tool": "file",
+      "on": "ends"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rod_core.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Sand the cores until they fit",
+     "note": "Sand evenly until each slides into the tube by hand, snug, without forcing: wood that is too tight splits the tube when it swells.\nBreak the edges at the ends.",
+     "do": {
+      "tool": "sandpaper",
+      "on": "all"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rod_cap.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the caps first",
+     "note": "They are small and serve as a test.",
+     "do": "printer_3d"
+    },
+    {
+     "title": "Test the cap on the tube",
+     "note": "It should go on by hand, snug, and not come off when you shake the tube: it is what holds the spider.\nIf it won't go on, adjust horizontal expansion in the slicer before printing the rings.\nWhen you print the spider, try each T in its cap."
+    }
+   ]
+  },
+  {
+   "parts": [
+    "panel_falci.part",
+    "panel_crux.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Choose two panels for the head",
+     "note": "There are ten: FALCI, Vibe 8\", Moon, Southern Cross, Saturn, Jupiter, Voyager record, handle, plain and lattice.\nThey all have the same fit: use one at the front and another on the red-dot side. The third segment is always the focuser's.\nDon't lift the telescope by the panels: use the middle ring's handles. The lattice lets side light in.\nThese steps show FALCI and Southern Cross."
+    },
+    {
+     "title": "Print the head upright",
+     "note": "No supports and no filament change. For the Moon, Saturn and Jupiter, use 0.12 to 0.16 mm layers.\nTo add color, paint before assembly: cover the wall with tape, cut around the edges with a knife and apply thin coats.\nPaint outdoors, away from the mirrors. Don't paint inside the head, in the rod seats or where the ears meet."
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Rest the mirror cell",
+   "note": "The three stops face up. Try the mirror first, without glue: it should drop in by itself, without forcing. If it sticks, sand the stops evenly. The mirror only goes in at the end, already glued.",
+   "moves": [
+    {
+     "on": "cell",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Form the bottom ring upright",
+   "note": "Join the three segments on the table and push each M5 x 50 head into the hex pocket until it disappears.\nPut the nut in the knob and thread it on from the other side, almost loose. No washers.",
+   "moves": [
+    {
+     "add": "low",
+     "on": "cell",
+     "from": "-z"
+    },
+    {
+     "add": "clamps[0]",
+     "on": "low",
+     "from": "+x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[0]",
+     "on": "clamps[0]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[0]",
+     "on": "clamp_nuts[0]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamps[1]",
+     "on": "low",
+     "from": "+x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[1]",
+     "on": "clamps[1]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[1]",
+     "on": "clamp_nuts[1]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamps[2]",
+     "on": "low",
+     "from": [
+      -0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[2]",
+     "on": "clamps[2]",
+     "from": [
+      0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[2]",
+     "on": "clamp_nuts[2]",
+     "from": [
+      0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamps[3]",
+     "on": "low",
+     "from": [
+      -0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[3]",
+     "on": "clamps[3]",
+     "from": [
+      0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[3]",
+     "on": "clamp_nuts[3]",
+     "from": [
+      0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamps[4]",
+     "on": "low",
+     "from": [
+      -0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[4]",
+     "on": "clamps[4]",
+     "from": [
+      0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[4]",
+     "on": "clamp_nuts[4]",
+     "from": [
+      0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamps[5]",
+     "on": "low",
+     "from": [
+      -0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[5]",
+     "on": "clamps[5]",
+     "from": [
+      0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[5]",
+     "on": "clamp_nuts[5]",
+     "from": [
+      0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Glue in the counterweight magnets",
+   "note": "There are 12, one in each round hole above the nut slots. The magnet's side doesn't matter.\nPut in a drop of epoxy, push to the bottom and let it cure.\nMagnets like these pinch and are dangerous if swallowed: keep them away from children and pacemakers.",
+   "moves": [
+    {
+     "add": "magnets",
+     "on": "low",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Attach the cell with the springs",
+   "note": "Put the spring between the ring and the cell, on each screw.\nFit the nut in the cell's open channel and turn the wing screw from below.\nTighten all three evenly, until the spring is about 14 mm long.",
+   "moves": [
+    {
+     "add": "springs",
+     "on": "low",
+     "from": "+z"
+    },
+    {
+     "add": "collimation",
+     "on": "low",
+     "from": "-z",
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Join the middle ring",
+   "note": "Do this on the table. All three segments have handles; the two with hubs go at the back, with the handle beside rod A.\nOn the front rods, fit the M5 x 40 bolts now: the head goes deep into the hex pocket, and later the wheel covers the opening.\nThe M5 x 50 go at the back. Thread on the six knobs and leave everything loose.",
+   "moves": [
+    {
+     "add": "mid_left",
+     "on": "mid_right",
+     "from": "-x"
+    },
+    {
+     "add": "mid_front",
+     "on": "mid_right",
+     "from": "-y"
+    },
+    {
+     "add": "clamps[6]",
+     "on": "mid_right",
+     "from": "+x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[6]",
+     "on": "clamps[6]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[6]",
+     "on": "clamp_nuts[6]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamps[7]",
+     "on": "mid_right",
+     "from": "+x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[7]",
+     "on": "clamps[7]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[7]",
+     "on": "clamp_nuts[7]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "handle_bolts[0]",
+     "on": "mid_front",
+     "from": [
+      0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[14]",
+     "on": "handle_bolts[0]",
+     "from": [
+      -0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[14]",
+     "on": "clamp_nuts[14]",
+     "from": [
+      -0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "handle_bolts[1]",
+     "on": "mid_front",
+     "from": [
+      0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[15]",
+     "on": "handle_bolts[1]",
+     "from": [
+      -0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[15]",
+     "on": "clamp_nuts[15]",
+     "from": [
+      -0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "handle_bolts[2]",
+     "on": "mid_front",
+     "from": [
+      -0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[16]",
+     "on": "handle_bolts[2]",
+     "from": [
+      0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[16]",
+     "on": "clamp_nuts[16]",
+     "from": [
+      0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "handle_bolts[3]",
+     "on": "mid_front",
+     "from": [
+      -0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[17]",
+     "on": "handle_bolts[3]",
+     "from": [
+      0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[17]",
+     "on": "clamp_nuts[17]",
+     "from": [
+      0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the altitude wheels",
+   "note": "Put the lock nuts in the channels on the sides of the hub: they stay visible and can't spin.\nFour M4 x 25 screws per wheel, from outside. Nothing goes through into the tube.\nBoth wheels have the gap in the rim on the same side.",
+   "moves": [
+    {
+     "add": "wheel_right",
+     "on": "mid_right",
+     "from": "+x"
+    },
+    {
+     "add": "hub_right",
+     "on": "wheel_right",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "wheel_left",
+     "on": "mid_left",
+     "from": "-x"
+    },
+    {
+     "add": "hub_left",
+     "on": "wheel_left",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Glue the cores into the tubes",
+   "note": "They sit where the rings grip. Without them, the 1 mm wall can dent.\nWear gloves and cover the wood completely with epoxy, ends included.\nPush the middle one in first: its lower edge sits {-40 mm - rods.low as length} from the lower end. Mark that distance on a broom handle.\nThen the bottom one, flush with the end, and the top one, {rods.low + rods.length - rods.z_top + 5 mm - cores_top.length as length} in.\nMark on the outside, with tape, where each one is. Leave the tubes lying down until cured.",
+   "moves": [
+    {
+     "add": "cores_mid",
+     "on": "rods",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "cores_low",
+     "on": "rods",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "add": "cores_top",
+     "on": "rods",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Pass the three tubes through",
+   "note": "Work on the floor, on a blanket.\nThe ring's lower edge sits {-30 mm - rods.low as length} from the lower end of all three tubes.\nMark with tape and tighten lightly.\nThe ring must grip over the core, inside the tape marks.",
+   "moves": [
+    {
+     "add": "rods",
+     "on": "mid_right",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Attach the focuser body",
+   "note": "Turn the body so that the panel window faces up.\nPut the M5 nuts in the channels on the sides of the pad.\nFour M5 x 12 screws from outside, through the body's own wells. Longer ones hit the bottom of the hole.",
+   "moves": [
+    {
+     "add": "focus_body",
+     "on": "top_focus",
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ]
+    },
+    {
+     "add": "focus_screws",
+     "on": "focus_body",
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the top ring",
+   "note": "Rods: A is at the back, B on the left and C on the right.\nThe name FALCI is at the front, between B and C; the focuser is on the left, between A and B.\nLower edge {rods.z_top - rods.low as length} from the lower end of the tubes: this distance sets the focus.\nLeave the bolts loose.",
+   "moves": [
+    {
+     "add": "top_focus",
+     "on": "rods",
+     "from": "+z"
+    },
+    {
+     "add": "head_sky",
+     "on": "rods",
+     "from": "+z"
+    },
+    {
+     "add": "head_front",
+     "on": "rods",
+     "from": "+z"
+    },
+    {
+     "add": "clamps[8]",
+     "on": "head_sky",
+     "from": "+x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[8]",
+     "on": "clamps[8]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[8]",
+     "on": "clamp_nuts[8]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamps[9]",
+     "on": "head_sky",
+     "from": "+x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[9]",
+     "on": "clamps[9]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[9]",
+     "on": "clamp_nuts[9]",
+     "from": "-x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamps[10]",
+     "on": "top_focus",
+     "from": [
+      -0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[10]",
+     "on": "clamps[10]",
+     "from": [
+      0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[10]",
+     "on": "clamp_nuts[10]",
+     "from": [
+      0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamps[11]",
+     "on": "top_focus",
+     "from": [
+      -0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[11]",
+     "on": "clamps[11]",
+     "from": [
+      0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[11]",
+     "on": "clamp_nuts[11]",
+     "from": [
+      0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamps[12]",
+     "on": "head_front",
+     "from": [
+      -0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[12]",
+     "on": "clamps[12]",
+     "from": [
+      0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[12]",
+     "on": "clamp_nuts[12]",
+     "from": [
+      0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamps[13]",
+     "on": "head_front",
+     "from": [
+      -0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_nuts[13]",
+     "on": "clamps[13]",
+     "from": [
+      0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "clamp_hexes[13]",
+     "on": "clamp_nuts[13]",
+     "from": [
+      0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Align and tighten the rings",
+   "note": "Check the measurements on each tube.\nTighten the knobs a little at a time, until the ears almost touch.\nFingers only: with pliers the plastic ear gets crushed.\nIf a ring is off its core, don't tighten: position it again.",
+   "show": [
+    "clamps",
+    "clamp_nuts",
+    "clamp_hexes"
+   ]
+  },
+  {
+   "title": "Fit the motor and gears",
+   "note": "Press the 6000 bearing into the idler gear and onto the post of the motor top.\nFix the NEMA 17 motor with four M3 x 8 screws and press the small gear onto its shaft.\nDon't force the screws: they should go only about 4 mm into the motor.",
+   "moves": [
+    {
+     "add": "focus_bearing",
+     "on": "focus_plate",
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "focus_idler",
+     "on": "focus_bearing",
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ],
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "focus_motor",
+     "on": "focus_plate",
+     "from": [
+      0.866,
+      -0.5,
+      0
+     ]
+    },
+    {
+     "add": "focus_pinion",
+     "on": "focus_motor",
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ],
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Assemble the motorized focuser",
+   "note": "The motor goes on the side of rod B, the left one.\nSnap the toothed ring into the motor top; it is tight, but must turn afterwards.\nSlide the tube and the grub into the body, thread the tube into the ring and close the two halves with two #10-24 screws and nuts.\nClose the upper window with the panel: two #10-24 screws, and two thumb screws that press on the grub. The Vibe 8\" engraving is on it.\nPut the collet in the tube and thread the collet nut on. It takes 2 in eyepieces directly, and 1.25 in ones through the adapter.\nThe nut pockets are 9.7 mm wide, for #10-24 nuts. An M5 nut is 8 mm and spins in them.",
+   "moves": [
+    {
+     "add": "focus_plate",
+     "on": "focus_body",
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ]
+    },
+    {
+     "add": "focus_ring",
+     "on": "focus_plate",
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ]
+    },
+    {
+     "add": "focus_tube",
+     "on": "focus_ring",
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ],
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "focus_panel",
+     "on": "focus_body",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Put the center screw in the holder",
+   "note": "M4 x 30 hex head, from the mirror side, until the head seats at the bottom of the pocket.\nDo it before gluing: the glass then covers the head.\nPass the cord through the diagonal hole and tie a firm knot.",
+   "moves": [
+    {
+     "add": "center_screw",
+     "on": "holder",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Glue the secondary to the holder",
+   "note": "Work over a cloth and hold the glass only by its edge.\nSand the holder's floor and clean it, and the back of the mirror, with isopropyl alcohol.\nPut down three dots of neutral-cure silicone about 10 mm wide, away from the screw head.\nThe ring in the next step centers the glass while the glue cures.",
+   "moves": [
+    {
+     "add": "secondary",
+     "on": "holder",
+     "from": [
+      -0.612,
+      0.354,
+      -0.707
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Attach the retaining ring",
+   "note": "Before gluing, try the ring on the holder and check that its three holes meet the pilot holes. Clear them to 2.6 mm if needed.\nWith the glue still fresh, slide the ring on from the front, without touching the mirrored face.\nFit three M3 x 10 countersunk screws and stop as soon as they touch.\nLet it cure lying down for at least 48 hours. The ring should hold the glass if the glue lets go.",
+   "moves": [
+    {
+     "add": "ring",
+     "on": "holder",
+     "from": "-z"
+    },
+    {
+     "add": "ring_screws[0]",
+     "on": "ring",
+     "from": [
+      0.866,
+      -0.5,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "ring_screws[1]",
+     "on": "ring",
+     "from": [
+      -0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "ring_screws[2]",
+     "on": "ring",
+     "from": [
+      0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Hang the holder on the spider",
+   "note": "Put the three M4 nuts in the pockets under the spider and thread in the M4 x 20 screws until they poke through.\nPass the center screw, then add the washer and lock nut on top.\nRest the three tips in the groove and tighten little: just until the holder doesn't wobble.\nTie the cord to the spider's hole, with little slack.",
+   "moves": [
+    {
+     "add": "spider",
+     "on": "holder",
+     "from": "+z"
+    },
+    {
+     "add": "center_nut",
+     "on": "spider",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "push_screws",
+     "on": "spider",
+     "from": "+z",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Lock the spider with the caps",
+   "note": "No screws. Rest the spider on the head, with each T against a tube, and hold the secondary from below.\nPush the three caps all the way down: each covers the tube and wraps the T.\nTest with the tube upright: pull the spider up and sideways. Nothing may lift or wobble. If a cap comes off easily, put one turn of electrical tape on the tube, clear of the T.\nTo remove, hold the spider and pull the caps.",
+   "moves": [
+    {
+     "add": "spider",
+     "on": "top_focus",
+     "from": "+z"
+    },
+    {
+     "add": "caps",
+     "on": "rods",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Prepare the cell for gluing",
+   "note": "Take the cell off the ring: undo the three wing screws below.\nSand the three seats with 120 grit and clean everything with isopropyl alcohol, including the back of the mirror.\nTest the glue on a printed scrap first.\nLay three 3 mm hex keys between the seats: they set the glue thickness."
+  },
+  {
+   "title": "Apply the neutral-cure silicone",
+   "note": "Neutral-cure silicone only: the acetic kind, which smells of vinegar, attacks metal and mirror coatings.\nMake a 34 mm ring on each seat, slightly taller than 3 mm, with the middle open.\nFill the six holes of each seat until a head forms at the back.",
+   "moves": [
+    {
+     "add": "glue",
+     "on": "cell",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Lay the mirror on the glue",
+   "note": "Get help, with clean hands, holding only the edge. Mirrored face up.\nLower it straight until it touches the three keys and center it with strips of paper at the three stops, until they add up to {cell.play as length} on each side.\nLeave it flat and still for 7 days, at about 20 °C. Then pull out the keys and the paper.\nTilt it only after 14 days.",
+   "moves": [
+    {
+     "add": "primary",
+     "on": "glue",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Test the glue before use",
+   "note": "Over a thick pillow, turn the cell on its side and then with the mirror facing down, 5 cm above it, for one hour.\nIf any pad lets go or stretches, redo it.\nTo remove the mirror one day: pass fishing line through the 3 mm gap, sawing through each pad, with the mirror supported."
+  },
+  {
+   "title": "Join the truss and the mirror ring",
+   "note": "Get help: one person holds the truss upright, the other guides the tubes.\nCover the mirror with cardboard and loosen the bottom ring's six knobs.\nRest the ring on firm blocks and lower the tubes until they stick out {main.leg as length} below it. All three the same: they are the feet. Tighten.\nFit the three rubber feet and remove the cardboard. To wash the mirror later, take the feet off and do this in reverse.\nAlways transport it with the mirror at the bottom: if the glue lets go, it rests on the cell.",
+   "moves": [
+    {
+     "add": "rods",
+     "on": "low",
+     "from": "+z"
+    },
+    {
+     "add": "leg_caps",
+     "on": "rods",
+     "from": "-z",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Snap the red dot onto rod A",
+   "note": "Measure your finder's foot first: if it differs from the slot, change the model before printing.\nDrop the M4 nut into the channel, fit the thumb screw, slide the red dot in and lock it.\nPush the assembly from outside onto rod A, the back one, until it clicks. To remove it, pull.\nTo adjust, slide or turn it by hand, then realign on a distant target.",
+   "moves": [
+    {
+     "add": "finder_shoe",
+     "on": "rods",
+     "from": "+y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "lock_screw",
+     "on": "finder_shoe",
+     "from": "-x",
+     "by": "screw",
+     "with": "hand"
+    },
+    {
+     "add": "red_dot",
+     "on": "finder_shoe",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the clips on rod B",
+   "note": "Push on from outside, by hand. To remove, pull.\nOne channel is for the USB cable and the other for the motor's.",
+   "moves": [
+    {
+     "add": "cable_clips",
+     "on": "rods",
+     "from": [
+      -0.866,
+      -0.5,
+      0
+     ],
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Run the cables along the tube",
+   "note": "USB: leave an 8 cm loop at the camera, for the 20 mm of focus travel.\nBoth run down rod B, each in its own channel.\nAt the middle ring, pass them between rod B and the left wheel and strap them through the two slots.\nLeave the plugs there, so the tube can come off the base.",
+   "wires": [
+    {
+     "color": "black",
+     "d": "4 mm",
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "focus_tube",
+      0,
+      0,
+      "66 mm"
+     ],
+     "to": [
+      "-127.0 mm",
+      "-52.0 mm",
+      "559.0 mm"
+     ],
+     "via": [
+      [
+       "-119.2 mm",
+       "-78.7 mm",
+       "1441.0 mm"
+      ],
+      [
+       "-119.2 mm",
+       "-78.7 mm",
+       "1211.0 mm"
+      ],
+      [
+       "-119.2 mm",
+       "-78.7 mm",
+       "981.0 mm"
+      ],
+      [
+       "-119.2 mm",
+       "-78.7 mm",
+       "751.0 mm"
+      ],
+      [
+       "-117.0 mm",
+       "-38.0 mm",
+       "700.0 mm"
+      ]
+     ]
+    },
+    {
+     "color": "red",
+     "d": "4 mm",
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "focus_motor",
+      "0 mm",
+      "22 mm",
+      "30 mm"
+     ],
+     "to": [
+      "-127.0 mm",
+      "-38.0 mm",
+      "559.0 mm"
+     ],
+     "via": [
+      [
+       "-127.7 mm",
+       "-63.9 mm",
+       "1445.0 mm"
+      ],
+      [
+       "-127.7 mm",
+       "-63.9 mm",
+       "1211.0 mm"
+      ],
+      [
+       "-127.7 mm",
+       "-63.9 mm",
+       "981.0 mm"
+      ],
+      [
+       "-127.7 mm",
+       "-63.9 mm",
+       "751.0 mm"
+      ],
+      [
+       "-119.0 mm",
+       "-30.0 mm",
+       "700.0 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bring the USB to the base",
+   "note": "The next steps describe the author's motorized base, which is not part of this repository; adapt them to yours.\n35 cm slack loop between the ring and the left side: tilting uses up to 26 cm.\nGo down inside the wheel, between the two rollers, and strap it to the front leg of the side.\nRun along the table to the center window, leave 20 cm spare in the drum and come out through the cross's 30 mm hole, beside the 12 V cable.\nAt the center the cable only twists: good for the 270° each way."
+  },
+  {
+   "title": "Run it to the table beside you",
+   "note": "From the camera to the edge of the cross: about 2.9 m.\nWith the table 1 m away and 75 cm high, 2 m more: 4.9 m in total, including the camera's own cable.\nThe limit for USB 2.0 without a repeater is 5 m. A table farther away needs an active USB extension.\nTape down the stretch on the floor, out of the way."
+  },
+  {
+   "title": "Test the cables by hand",
+   "note": "Everything off. Tilt from 0 to 90° and turn the base 270° each way.\nNo cable may stretch, enter the altitude wheel or touch the belt.\nThe motor's continues along the front loop to the electronics box: about 2 m."
+  },
+  {
+   "title": "Find the balance",
+   "note": "Do it with everything you will use in place, and a hand on the tube until it stays put.\nStart with five M20 nuts, first in the front slots. They go in from below, and the magnet holds them.\nEvery extra 45 g on the focuser needs about one nut. If the lower end drops, remove one.\nWrite down the number for each use: eyepiece, camera, phone with adapter.\nSwap nuts with the tube upright: when weight comes off, one of the ends can drop.",
+   "moves": [
+    {
+     "add": "big_nuts",
+     "on": "low",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Align the mirrors",
+   "note": "Through the empty focuser, center the secondary with the spider's three M4 screws. Loosen one before tightening the others; don't force.\nThen, with the wing screws below, center the secondary's reflection in the primary.\nTest at night, on a star.",
+   "show": [
+    "push_screws",
+    "collimation"
+   ]
+  },
+  {
+   "title": "Before use",
+   "note": "Never point it at or near the Sun: it blinds instantly and can start a fire.\nCover both mirrors during the day.\nDon't leave it in a car or a tent in the sun: PLA softens near 55 °C, and black heats up faster.\nBefore each outing, check the mirror's glue, the secondary's ring and cord, the red-dot lock, the three top caps, the knobs and the counterweight nuts."
+  }
+ ]
+}

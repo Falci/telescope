@@ -1,0 +1,12 @@
+partdown 3
+part "Test 7: spider tip" {
+  material "PLA"
+  color "#e2b62c"
+  made by print(walls: 4, infill: 25, supports: false)
+  // Disposable test piece: the T that goes into the rod cap.
+  body = import("spider.part")
+  sketch window_plan on xy { window = polygon([[98.000 mm, -9.000 mm], [121.000 mm, -9.000 mm], [121.000 mm, 9.000 mm], [98.000 mm, 9.000 mm]]) }
+  window = cut(window_plan, outside: true)
+  frame seat = place(origin: [109.000 mm, 0.000 mm, 16.000 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [109.000 mm, 0.000 mm, 16.000 mm], z: [0, 0, 1])
+}

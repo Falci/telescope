@@ -1,0 +1,31 @@
+partdown 3
+part "Spider" {
+  material "PLA"
+  color "#26282b"
+  made by print(walls: 4, infill: 15)
+  or made by print(walls: 4, infill: 15), material "PETG"
+  // One piece with three vanes; prints upside down, without supports.
+  // why: M4 in the center and three M4 on a 21.65 mm radius, in the holder's groove
+  param vane = 3 mm in 2.4..4 mm "Vane thickness"
+  param push_r = 21.65 mm in 21.2..22.1 mm "Radius of the three alignment screws"
+  sketch hub_plan on xy(5 mm) { hub = circle(r: 29 mm) }
+  hub = extrude(hub_plan, 11 mm)
+  sketch vane_plan on xz { arm = polygon([[20 mm, 16 mm], [116 mm, 16 mm], [116 mm, 4 mm], [44 mm, 5 mm], [20 mm, 5 mm]]) }
+  vane_a = extrude(vane_plan, vane, both: true)
+  more_vanes = spin(vane_a, count: 3, about: z)
+  // why: with the caps built in it would measure 239 mm and not fit the 220 bed; each vane ends in a T that rests against the tube, and the rod cap holds it
+  sketch post_plan on xy {
+    foot = rect(4.5 mm, 16 mm, center: [117.05 mm, 0]) - circle(r: 10.15 mm, center: [128 mm, 0])
+    posts = spin(foot, count: 3)
+  }
+  posts = extrude(post_plan, 16 mm)
+  sketch holes_plan on xy { holes = circle(d: 4.5 mm) + spin(circle(d: 4.5 mm, center: [-push_r, 0]), count: 3) + circle(d: 3.5 mm, center: [23 mm * cos(225 deg), 23 mm * sin(225 deg)]) }
+  holes = cut(holes_plan)
+  // M4 nut pockets, open from below: the screw pushes the nut against the floor.
+  sketch nut_plan on xy(8.6 mm) { nuts = spin(ngon(6, across: 7.3 mm, center: [-push_r, 0]), count: 3) }
+  nut_pockets = cut(nut_plan, depth: 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hub_top = place(origin: [0, 0, 16 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pushers = spin(place(origin: [-push_r, 0, 16 mm], z: [0, 0, 1], x: [-1, 0, 0]), count: 3, about: z)
+  frame print_bed = place(origin: [0, 0, 16 mm], z: [0, 0, 1])
+}

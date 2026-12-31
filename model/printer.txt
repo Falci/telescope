@@ -1,0 +1,1 @@
+{"name":"Creality Ender-3 V3 SE","bed":[220,220,250]}

@@ -1,0 +1,8 @@
+partdown 3
+// Already in printing position. The ring takes up almost the whole bed: turn the skirt off.
+assembly "Tests, batch 3: templates" {
+  use p0 = part("test_mirror_ring.part")
+  use p1 = part("test_focus_plate.part")
+  joint p0_at = fixed(world, p0.seat, same_way: true, offset_a: place(origin: [0 mm, 0 mm, 0], z: [0, 0, 1], x: [1.000000, 0.000000, 0]))
+  joint p1_at = fixed(world, p1.seat, same_way: true, offset_a: place(origin: [0 mm, 0 mm, 0], z: [0, 0, 1], x: [1.000000, 0.000000, 0]))
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Focuser screw" {
+  material "304 stainless"
+  color "#c3c7cb"
+  bought
+  designation "A2 stainless: ISO 4762 M5 x 12 + M5 nut"
+  sketch head_plan on xy { head = circle(d: 8.5 mm) }
+  head = extrude(head_plan, 5 mm)
+  sketch rod_plan on xy { rod = circle(d: 5 mm) }
+  rod = extrude(rod_plan, 12 mm, down: true)
+  sketch nut_plan on xy(-6.9 mm) { nut = ngon(6, across: 8 mm, turn: 30 deg) }
+  nut = extrude(nut_plan, 4.7 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

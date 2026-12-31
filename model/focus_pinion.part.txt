@@ -1,0 +1,14 @@
+partdown 2
+part "Motor gear" {
+  material "PLA"
+  color "#26282b"
+  // Print it from parts/focuser.
+  mass 3 g
+  bought
+  designation "Motor gear (Falci, 2024)"
+  or made by print(walls: 4, infill: 30), material "PLA"
+  // why: the owner's own 2024 design; 20 teeth
+  body = import("focus_pinion.stl", origin: [74.55, 90.75, 1.9])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.996723, -0.080895, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

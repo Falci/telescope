@@ -1,0 +1,12 @@
+partdown 3
+part "Center screw nut" {
+  material "304 stainless"
+  color "#c3c7cb"
+  bought
+  designation "M4 nylon lock nut (DIN 985) + M4 washer"
+  sketch washer_plan on xy { washer = circle(d: 9 mm) - circle(d: 4.02 mm) }
+  washer = extrude(washer_plan, 0.8 mm)
+  sketch nut_plan on xy(0.8 mm) { nut = ngon(6, across: 7 mm) - circle(d: 4.02 mm) }
+  nut = extrude(nut_plan, 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

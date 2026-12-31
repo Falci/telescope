@@ -1,0 +1,47 @@
+partdown 3
+part "Secondary holder" {
+  // why: redrawn from the measurements of metric_conversion-Leavitt_Secondary_cell_62.5mm.stl (Leavitt LITE by Aurelian, CC BY-SA 4.0), with cord and pilot holes added
+  // rough: measurements from the file; check the groove and the hole with calipers
+  material "PLA"
+  color "#26282b"
+  designation "Secondary holder, after Leavitt LITE 62.5 mm; print parts/mirrors/secondary-holder"
+  made by print(walls: 3, infill: 20)
+  param glass_t = 12 mm in 6..16 mm "Mirror thickness"
+  param glue = 1 mm in 0.5..3 mm "Silicone behind the glass"
+  let back = glass_t + glue
+  let top = back * 1.41421 + 37.05 mm
+  frame pocket_floor = place(origin: [-back * sin(45 deg), 0, back * cos(45 deg)], z: [-sin(45 deg), 0, cos(45 deg)], x: [cos(45 deg), 0, sin(45 deg)])
+  frame rim = place(origin: [-(back - 5.1 mm) * sin(45 deg), 0, (back - 5.1 mm) * cos(45 deg)], z: [-sin(45 deg), 0, cos(45 deg)], x: [cos(45 deg), 0, sin(45 deg)])
+  sketch core_plan on xy(top) { core = circle(d: 62.5 mm) }
+  core = extrude(core_plan, 80 mm, down: true)
+  sketch floor_plan on pocket_floor { front = rect(300 mm, 200 mm) }
+  floor_cut = cut(floor_plan, depth: 150 mm)
+  sketch wall_plan on xy(top) { wall = circle(d: 64 mm) - circle(d: 62.4 mm) }
+  wall = extrude(wall_plan, 80 mm, down: true)
+  sketch rim_plan on rim { front = rect(300 mm, 200 mm) }
+  rim_cut = cut(rim_plan, depth: 150 mm)
+  // V groove where the three alignment screws rest.
+  sketch groove_plan on xz { groove = polygon([[19 mm, top + 0.01 mm], [24.3 mm, top + 0.01 mm], [21.65 mm, top - 2.5 mm]]) }
+  groove = cut(groove_plan, axis: y)
+  sketch bolt_plan on xy(top) { bolt = circle(d: 4.3 mm) }
+  bolt_hole = cut(bolt_plan)
+  sketch head_plan on xy(top - 2.5 mm) { head = ngon(6, across: 7.3 mm) }
+  head_pocket = cut(head_plan, depth: 90 mm)
+  // 3.5 mm diagonal hole for the safety cord.
+  frame drill = place(origin: [-28 mm, 0, top], z: [cos(65 deg), 0, sin(65 deg)], x: [0, 1, 0])
+  sketch cord_plan on drill { cord = circle(d: 3.5 mm) }
+  cord_hole = cut(cord_plan, both: true, depth: 16 mm)
+  // Pilot holes for the retaining ring.
+  frame pilot_a = place(origin: [-32 mm, 0, 36 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  sketch pilot_plan_a on pilot_a { pilot = circle(d: 2.6 mm) }
+  pilot_hole_a = cut(pilot_plan_a, depth: 10 mm)
+  frame pilot_b = place(origin: [0, 32 mm, 36 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch pilot_plan_b on pilot_b { pilot = circle(d: 2.6 mm) }
+  pilot_hole_b = cut(pilot_plan_b, depth: 10 mm)
+  frame pilot_c = place(origin: [0, -32 mm, 36 mm], z: [0, -1, 0], x: [1, 0, 0])
+  sketch pilot_plan_c on pilot_c { pilot = circle(d: 2.6 mm) }
+  pilot_hole_c = cut(pilot_plan_c, depth: 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt = place(origin: [0, 0, top - 2.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, top], z: [0, 0, 1])
+}

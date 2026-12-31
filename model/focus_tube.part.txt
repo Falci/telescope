@@ -1,0 +1,18 @@
+partdown 2
+part "Focus tube and eyepiece" {
+  // rough: simplified; its thread runs in the focus ring
+  material "PLA"
+  color "#26282b"
+  bought
+  designation "Focus tube with grub, collet and collet nut (parts/focuser), plus an eyepiece"
+  sketch barrel_plan on xy(-40) { outline = circle(r: 34) - circle(r: 28) }
+  barrel = extrude(barrel_plan, 72)
+  sketch cap_plan on xy(32) { cap = circle(r: 34) }
+  cap = extrude(cap_plan, 8)
+  sketch eye_plan on cap.top { eye = circle(r: 17) }
+  eye = extrude(eye_plan, 30)
+  sketch lens_plan on eye.top { lens = circle(r: 11) }
+  lens = cut(lens_plan, depth: 4)
+  soft = chamfer(edges(cap.top, cap.sides), 2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

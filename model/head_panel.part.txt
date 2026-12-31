@@ -1,0 +1,46 @@
+partdown 3
+part "Head panel, plain" {
+  material "PLA"
+  color "#26282b"
+  made by print(walls: 4, infill: 25, supports: false)
+  or made by print(walls: 4, infill: 25, supports: false), material "PETG"
+  // Common base of the art panels: the same fit works at the front (B and C) and at the side (A and C).
+  // why: the art can be swapped; change fits only here, and every panel follows
+  param height = 110 mm "Ring height"
+  param rod_d = 20 mm in 12..22 mm "Rod diameter"
+  let rod_r = 118 mm + rod_d / 2
+  let bolt_r = rod_r + rod_d / 2 + 3.2 mm
+  let ear_r = bolt_r + 6.8 mm
+  // A third of the ring: thin wall with flanges sloped at 45 degrees, which print without supports.
+  sketch profile on xz { half = polygon([[112 mm, 0], [118.5 mm, 0], [118.5 mm, 2.5 mm], [114.4 mm, 6 mm], [114.4 mm, height - 6 mm], [118.5 mm, height - 2.5 mm], [118.5 mm, height], [112 mm, height]]) }
+  body = revolve(profile, axis: y)
+  // Cuts the full ring down to this segment's 120 degrees.
+  sketch wedge_plan on xy { wedge = polygon([[0.29 mm, 0], [150.29 mm, -150 mm * tan(60 deg)], [400 mm, 0], [150.29 mm, 150 mm * tan(60 deg)]]) }
+  wedge = cut(wedge_plan, outside: true)
+  // why: the 0.25 mm gap on each side grips the rod and then closes, so the tube isn't crushed
+  frame seam = place(origin: [0, 0, 0], z: [sin(60 deg), -cos(60 deg), 0], x: [cos(60 deg), sin(60 deg), 0])
+  sketch ear_plan on seam {
+    low = polygon([[113 mm, 0], [ear_r, 0], [ear_r, 18 mm], [ear_r - 4 mm, 22 mm], [113 mm, 22 mm]])
+    high = polygon([[113 mm, height], [ear_r, height], [ear_r, height - 20 mm], [113 mm, height - 20 mm - (ear_r - 113 mm) * 0.84]])
+    outline = low + high
+  }
+  ear = extrude(ear_plan, 20.75 mm, from: 0.25 mm)
+  // Rod seat: a half-round that holds the tube evenly.
+  sketch rod_plan on xy { rod = circle(d: rod_d + 0.2 mm, center: [rod_r * cos(60 deg), rod_r * sin(60 deg)]) }
+  rod_seat = cut(rod_plan)
+  // Through holes: the head goes in from outside on one side, the knob tightens on the other.
+  sketch bolt_plan on seam { holes = repeat(circle(d: 5.5 mm), at: [[bolt_r, 11 mm], [bolt_r, height - 10 mm]]) }
+  bolt_holes = cut(bolt_plan)
+  other_ear = mirror(ear, across: xz)
+  other_seat = mirror(rod_seat, across: xz)
+  other_holes = mirror(bolt_holes, across: xz)
+  // why: the bolt head disappears into the ear and can't spin; corner up, it prints without supports
+  param head_fit = 8.4 mm in 8.1..8.8 mm "M5 head pocket (8 mm across flats)"
+  frame head_side = place(origin: [21 mm * sin(60 deg), -21 mm * cos(60 deg), 0], z: [sin(60 deg), -cos(60 deg), 0], x: [cos(60 deg), sin(60 deg), 0])
+  sketch head_plan on head_side { heads = repeat(ngon(6, across: head_fit, turn: 30 deg), at: [[bolt_r, 11 mm], [bolt_r, height - 10 mm]]) }
+  head_pockets = cut(head_plan, depth: 4.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame clamp_0 = place(origin: [bolt_r * cos(60 deg) + 21 mm * sin(60 deg), bolt_r * sin(60 deg) - 21 mm * cos(60 deg), 11 mm], z: [sin(60 deg), -cos(60 deg), 0], x: [0, 0, 1])
+  frame clamp_1 = place(origin: [bolt_r * cos(60 deg) + 21 mm * sin(60 deg), bolt_r * sin(60 deg) - 21 mm * cos(60 deg), height - 10 mm], z: [sin(60 deg), -cos(60 deg), 0], x: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

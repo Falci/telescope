@@ -1,0 +1,20 @@
+partdown 3
+part "Grub screw panel" {
+  // why: closes the window of the focuser body and holds the grub screws; it is leavitt-v2-focuser-grub-screw-panel.stl, with only the engraving added
+  material "PLA"
+  color "#26282b"
+  designation "Leavitt v2 grub screw panel, with an engraving added"
+  made by print(walls: 4, infill: 30)
+  body = import("focus_panel.stl", origin: [0, 0, 0])
+  // Easter egg on the face that looks at the sky; it reads upright from the eyepiece side.
+  param engrave = 0.8 mm in 0.4..1 mm "Engraving depth"
+  frame sky_face = place(origin: [0, 54 mm, -21 mm], z: [0, 1, 0], x: [1, 0, 0])
+  sketch egg_plan on sky_face {
+    name = text("Vibe 8\"", height: 8 mm, font: bold, at: [0, -0.6 mm], align: center)
+    motto = text("Make no mistakes", height: 5 mm, font: bold, at: [0, -8 mm], align: center)
+    egg = name + motto
+  }
+  egg_cut = cut(egg_plan, depth: engrave)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 49.5 mm, -42 mm], z: [0, 0, -1])
+}

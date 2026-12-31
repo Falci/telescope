@@ -1,0 +1,18 @@
+partdown 3
+part "Collimation screw" {
+  material "304 stainless"
+  color "#c3c7cb"
+  bought
+  designation "A2 stainless: DIN 316 M5 x 35 wing screw + DIN 9021 M5 wide washer + M5 nut"
+  sketch washer_plan on xy { washer = circle(d: 15 mm) }
+  washer = extrude(washer_plan, 1 mm, down: true)
+  sketch neck_plan on xy(-1 mm) { neck = circle(d: 9 mm) }
+  neck = extrude(neck_plan, 5 mm, down: true)
+  sketch wing_plan on xz { wings = polygon([[-3 mm, -1.5 mm], [3 mm, -1.5 mm], [12 mm, -6 mm], [12 mm, -13 mm], [8 mm, -13 mm], [3 mm, -7 mm], [-3 mm, -7 mm], [-8 mm, -13 mm], [-12 mm, -13 mm], [-12 mm, -6 mm]], corner: 1 mm) }
+  wings = extrude(wing_plan, 2.4 mm, both: true)
+  sketch rod_plan on xy(-1 mm) { rod = circle(d: 5 mm) }
+  rod = extrude(rod_plan, 35 mm)
+  sketch nut_plan on xy(29 mm) { nut = ngon(6, across: 8 mm) }
+  nut = extrude(nut_plan, 4.7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

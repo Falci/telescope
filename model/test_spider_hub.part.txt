@@ -1,0 +1,12 @@
+partdown 3
+part "Test 8: spider center" {
+  material "PLA"
+  color "#e2b62c"
+  made by print(walls: 4, infill: 25, supports: false)
+  // Disposable test piece: 4.5 mm M4 holes and plain M4 nut pocket.
+  body = import("spider.part")
+  sketch window_plan on xy { window = polygon([[-29.000 mm, -8.000 mm], [7.000 mm, -8.000 mm], [7.000 mm, 8.000 mm], [-29.000 mm, 8.000 mm]]) }
+  window = cut(window_plan, outside: true)
+  frame seat = place(origin: [-11.000 mm, 0.000 mm, 16.000 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-11.000 mm, 0.000 mm, 16.000 mm], z: [0, 0, 1])
+}

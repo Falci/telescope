@@ -1,0 +1,18 @@
+partdown 2
+part "Focuser top with motor" {
+  material "PLA"
+  color "#26282b"
+  // Print it from parts/focuser.
+  mass 36 g
+  bought
+  designation "Focuser top with motor mount (Falci, 2024)"
+  or made by print(walls: 4, infill: 30), material "PLA"
+  // why: the owner's own 2024 design, which replaces the original focuser top
+  body = import("focus_plate.stl", origin: [0, 0, 0])
+  // Origin: the focuser's axis, at the plate's top face.
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame idler_seat = place(origin: [52.2, -20.5, 5.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_seat = place(origin: [78.5, -24, -5], z: [0, 0, -1], x: [1, 0, 0])
+  frame pinion_seat = place(origin: [78.5, -24, 1.9], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -5], z: [0, 0, -1])
+}

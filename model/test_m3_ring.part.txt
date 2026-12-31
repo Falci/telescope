@@ -1,0 +1,13 @@
+partdown 3
+part "Test 13A: secondary ring" {
+  material "PLA"
+  color "#e2b62c"
+  made by print(walls: 4, infill: 25, supports: false)
+  // Disposable test piece: a band of the ring: fit over the 64 mm holder and M3 countersinks.
+  body = import("secondary_ring.part")
+  low_cut = cut(below: xy(30 mm))
+  sketch inner_plan on xy { inner = circle(r: 30.5 mm) }
+  inner = cut(inner_plan)
+  frame seat = place(origin: [0.000 mm, 0.000 mm, 42.000 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0.000 mm, 0.000 mm, 42.000 mm], z: [0, 0, 1])
+}

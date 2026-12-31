@@ -1,0 +1,25 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-30T08:58:50.899Z"
+ },
+ "title": "Vibe 8\"",
+ "units": "metric",
+ "couldInjure": true,
+ "risks": [],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Tilt the tube and watch the light arrive"
+  },
+  {
+   "title": "Build it",
+   "about": "Printing, shopping and assembly"
+  },
+  {
+   "title": "Test clamps",
+   "about": "Can the clamp take the tightening?"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Test 14: focuser template" {
+  material "PLA"
+  color "#e2b62c"
+  made by print(walls: 4, infill: 25, supports: false)
+  // Disposable test piece: the focuser's four holes, at 85 x 69 mm, to lay over the printed focuser body.
+  body = import("focus_segment.part")
+  sketch window_plan on xy { window = polygon([[113.500 mm, -49.500 mm], [115.600 mm, -49.500 mm], [115.600 mm, 49.500 mm], [113.500 mm, 49.500 mm]]) }
+  window = cut(window_plan, outside: true)
+  top_cut = cut(above: xy(96 mm))
+  low_cut = cut(below: xy(9 mm))
+  frame face = place(origin: [130 mm, 0, 52.5 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch open_plan on face { open = rect(72 mm, 57 mm, corner: 3 mm) }
+  open = cut(open_plan)
+  frame seat = place(origin: [113.500 mm, 0.000 mm, 52.500 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [113.500 mm, 0.000 mm, 52.500 mm], z: [-1, 0, 0])
+}

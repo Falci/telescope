@@ -1,0 +1,10 @@
+partdown 3
+part "M5 knob nut" {
+  material "304 stainless"
+  color "#c3c7cb"
+  bought
+  designation "A2 stainless: plain M5 nut, DIN 934"
+  sketch nut_plan on xy(-47 mm) { nut = ngon(6, across: 8 mm) - circle(d: 5.1 mm) }
+  nut = extrude(nut_plan, 4.7 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

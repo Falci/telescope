@@ -1,0 +1,13 @@
+partdown 3
+part "Test 3B: knob ear" {
+  material "PLA"
+  color "#e2b62c"
+  made by print(walls: 4, infill: 25, supports: false)
+  // Disposable test piece: the other half of the clamp.
+  body = import("low_segment.part")
+  sketch window_plan on xy { window = polygon([[55.734 mm, -98.534 mm], [72.134 mm, -126.940 mm], [91.187 mm, -115.940 mm], [74.787 mm, -87.534 mm]]) }
+  window = cut(window_plan, outside: true)
+  top_cut = cut(above: xy(22 mm))
+  frame seat = place(origin: [73.593 mm, -106.467 mm, 0.000 mm], z: [0, 0, 1], x: [0.5, -0.866025, 0])
+  frame print_bed = place(origin: [73.593 mm, -106.467 mm, 0.000 mm], z: [0, 0, -1])
+}

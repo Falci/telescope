@@ -1,0 +1,19 @@
+partdown 2
+part "NEMA 17 motor" {
+  // rough: the person has three motors, NEMA 17 or maybe 14; not yet measured
+  mass 280 g
+  color "#6a6d70"
+  bought
+  designation "NEMA 17 motor, 5 mm shaft"
+  sketch face_plan on xy { outline = rect(42.3, 42.3, corner: 4) }
+  body = extrude(face_plan, 40)
+  sketch pilot_plan on body.bottom { pilot = circle(d: 22) }
+  pilot = extrude(pilot_plan, 2)
+  sketch shaft_plan on pilot.bottom { shaft = circle(d: 5) }
+  shaft = extrude(shaft_plan, 22)
+  screws = hole(body.bottom, at: grid(center: [0, 0], count: [2, 2], step: [31, 31]), d: 3, depth: 5)
+  color body.bottom "#c3c7cb"
+  color body.top "#c3c7cb"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shaft_axis = place(origin: [0, 0, -27], z: [0, 0, 1], x: [1, 0, 0])
+}

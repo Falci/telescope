@@ -1,0 +1,20 @@
+partdown 3
+part "FALCI panel" {
+  use plain = part("head_panel.part")
+  material "PLA"
+  color "#26282b"
+  made by print(walls: 4, infill: 25, supports: false)
+  or made by print(walls: 4, infill: 25, supports: false), material "PETG"
+  // The name, engraved.
+  let height = plain.height
+  let bolt_r = plain.bolt_r
+  body = import("head_panel.part")
+  param name_height = 42 mm in 25..48 mm "Letter height"
+  param engrave = 1 mm in 0.4..1.2 mm "Engraving depth"
+  sketch name_plan on yz { name = text("FALCI", height: name_height, font: bold, at: [0, (height - name_height) / 2], align: center) }
+  name_cut = cut(name_plan, depth: engrave, wrap: body.near([114.4 mm, 0, height / 2]))
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame clamp_0 = place(origin: [bolt_r * cos(60 deg) + 21 mm * sin(60 deg), bolt_r * sin(60 deg) - 21 mm * cos(60 deg), 11 mm], z: [sin(60 deg), -cos(60 deg), 0], x: [0, 0, 1])
+  frame clamp_1 = place(origin: [bolt_r * cos(60 deg) + 21 mm * sin(60 deg), bolt_r * sin(60 deg) - 21 mm * cos(60 deg), height - 10 mm], z: [sin(60 deg), -cos(60 deg), 0], x: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

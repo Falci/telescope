@@ -1,0 +1,16 @@
+partdown 3
+part "Plain panel" {
+  use plain = part("head_panel.part")
+  material "PLA"
+  color "#26282b"
+  made by print(walls: 4, infill: 25, supports: false)
+  or made by print(walls: 4, infill: 25, supports: false), material "PETG"
+  // Solid, smooth wall, no art.
+  let height = plain.height
+  let bolt_r = plain.bolt_r
+  body = import("head_panel.part")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame clamp_0 = place(origin: [bolt_r * cos(60 deg) + 21 mm * sin(60 deg), bolt_r * sin(60 deg) - 21 mm * cos(60 deg), 11 mm], z: [sin(60 deg), -cos(60 deg), 0], x: [0, 0, 1])
+  frame clamp_1 = place(origin: [bolt_r * cos(60 deg) + 21 mm * sin(60 deg), bolt_r * sin(60 deg) - 21 mm * cos(60 deg), height - 10 mm], z: [sin(60 deg), -cos(60 deg), 0], x: [0, 0, 1])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

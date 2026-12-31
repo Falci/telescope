@@ -1,0 +1,14 @@
+partdown 3
+part "Focuser body" {
+  // why: this is the Leavitt part, unchanged: leavitt-v2-focuser-outer-bottom.stl
+  material "PLA"
+  color "#26282b"
+  designation "Leavitt v2 focuser outer bottom, unchanged"
+  made by print(walls: 4, infill: 30)
+  body = import("focus_body.stl", origin: [0, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_0 = place(origin: [42.5 mm, -37 mm, -39 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [-42.5 mm, -37 mm, -39 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_2 = place(origin: [42.5 mm, 32 mm, -39 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_3 = place(origin: [-42.5 mm, 32 mm, -39 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

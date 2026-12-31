@@ -1,0 +1,14 @@
+partdown 3
+part "Test 13B: M3 hole" {
+  material "PLA"
+  color "#e2b62c"
+  made by print(walls: 4, infill: 25, supports: false)
+  // Disposable test piece: 2.6 mm pilot hole, to see whether the M3 cuts its thread without cracking.
+  body = import("secondary_holder.part")
+  sketch window_plan on xy { window = polygon([[-33.000 mm, -7.000 mm], [-19.000 mm, -7.000 mm], [-19.000 mm, 7.000 mm], [-33.000 mm, 7.000 mm]]) }
+  window = cut(window_plan, outside: true)
+  top_cut = cut(above: xy(42 mm))
+  low_cut = cut(below: xy(30 mm))
+  frame seat = place(origin: [-26.000 mm, 0.000 mm, 30.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [-26.000 mm, 0.000 mm, 30.000 mm], z: [0, 0, -1])
+}

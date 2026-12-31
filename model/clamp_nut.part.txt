@@ -1,0 +1,21 @@
+partdown 3
+part "M5 knob" {
+  material "PLA"
+  color "#26282b"
+  made by print(walls: 4, infill: 40, supports: false)
+  or made by print(walls: 4, infill: 40, supports: false), material "PETG"
+  // Eight-lobe knob, sized for a firm grip and an M5 nut.
+  param width = 22 mm in 18..24 mm "Width"
+  param thick = 12 mm in 10..14 mm "Height"
+  param nut_fit = 8.2 mm in 8..8.6 mm "M5 nut pocket (8 mm across flats)"
+  sketch knob_plan on xy(-42 mm) { knob = circle(d: width - 3.4 mm) + spin(circle(d: 4.6 mm, center: [width / 2 - 2.3 mm, 0]), count: 8) }
+  knob = extrude(knob_plan, thick, down: true)
+  sketch hole_plan on xy(-42 mm) { hole = circle(d: 5.5 mm) }
+  hole = cut(hole_plan)
+  // why: the nut goes in from outside, visible and replaceable, and pulls on a 5 mm floor
+  frame outside = place(origin: [0, 0, -42 mm - thick], z: [0, 0, -1], x: [1, 0, 0])
+  sketch nut_plan on outside { nut = ngon(6, across: nut_fit) }
+  nut_pocket = cut(nut_plan, depth: thick - 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, 0, -42 mm], z: [0, 0, 1])
+}

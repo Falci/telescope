@@ -1,0 +1,64 @@
+{
+ "title": "Test handle (edited)",
+ "format": "5.163",
+ "target": 2,
+ "body": "mid_left",
+ "inputs": [],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=dddwaja2346264666;axis=z;parts=0lyon,1,0 2exv5,1,0 2n8jk,1,0 2ox2t,3,0 3qq8e,14,2 5a6tv,1,0 5rywu,12,0 73jdj,1,0 75nzn,1,0 7j2dn,1,0 97m6c,1,1 9hv4k,3,0 a7xrf,1,0 ar1zl,1,0 bpv4o,1,0 cu87w,1,0 cxreo,4,0 dmloz,2,1 em08r,1,0 expo6,3,2 g3rlw,1,0 gy2bu,1,0 hrcua,8,4 iqh5o,1,0 is351,1,0 ixliv,1,1 jci3q,1,0 jvyer,4,0 kt397,1,0 lc30s,3,0 lxf9r,18,4 o9d9h,18,2 om6rf,3,0 pmxls,1,0 q21c3,9,2 qnh1j,1,0 tdowt,3,0 tm4aw,5,0 tn1r6,3,0 tydal,1,0 tz4ft,3,0 v6w8u,4,2 vr09n,3,0 wwgkc,1,0 yghe9,1,0;3qq8e:contact=56.2,126,56.2,56.2,101.4,101.4 -128,128,-128,-128,-102.2,-102.2 0,60,6.4,45.4,15.6,54.6;97m6c:contact=56.2,126,56.2,82.8 -128,128,-15.3,128 0,60,0,60;dmloz:contact=56.2,126,66.1,126 -128,128,-10.8,128 0,60,0,60;expo6:contact=56.2,126,56.2,56.2,77.4,77.4 -128,128,-124.1,97.6,-97.6,124.1 0,60,0,0,60,60;hrcua:contact=56.2,126,95.8,95.8,108.3,108.3,125,125,126,126 -128,128,45.8,45.8,67.4,67.4,67.3,67.3,88.9,88.9 0,60,14,14,39,39,21,21,46,46;ixliv:contact=56.2,126,56.2,82.8 -128,128,-128,15.3 0,60,0,60;lxf9r:contact=56.2,126,56.2,56.2,83.3,83.3,57.9,57.9,104.7,104.7 -128,128,-121.3,-121.3,123.3,123.3,-96.3,-96.3,128,128 0,60,0,0,39,39,22,22,60,60;o9d9h:contact=56.2,126,90.8,90.8,99.5,99.5 -128,128,-113.3,-113.3,-102.9,-102.9 0,60,7,46,15,54;q21c3:contact=56.2,126,56.2,56.2,76.2,76.2 -128,128,-123,98.7,-98.7,123 0,60,0,0,60,60;v6w8u:contact=56.2,126,56.2,56.2,82.6,82.6 -128,128,113.1,113.1,128,128 0,60,6.4,45.4,15.6,54.6;expo6:material=6061-T6;q21c3:material=Beech;ixliv:material=PLA;97m6c:material=PLA;#=1r434y0",
+  "touches": "0=1;0:expo6=1;0:q21c3=1;0:ixliv=0.34;0:97m6c=0.35;1=0",
+  "strength": "formed=",
+  "answer": "source=dddwaja2346264666;axis=z;solid=3664577088;strength=2547256403;up=[0,0,1];asked=738450729;seconds=8"
+ },
+ "partBox": [
+  [
+   56.22,
+   -128.05,
+   0
+  ],
+  [
+   126.05,
+   128.05,
+   60
+  ]
+ ],
+ "partUp": [
+  0,
+  0,
+  1
+ ],
+ "down": [
+  0,
+  0,
+  -1
+ ],
+ "loadDuration": "60 s",
+ "clamps": [
+  {
+   "name": "Rods A and B",
+   "faces": [
+    "rod_seat concave [0,0,-1] from [59.17,100.78,0] to [74.09,119.47,60] 0t7z-lpm3-158-@mv3m",
+    "other_seat concave [0,0,-1] from [59.17,-119.47,0] to [74.09,-100.78,60] 0t7z-lpm3-158-@gyvw"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Hand lifting the telescope",
+   "faces": [
+    "hand flat [0,0,-1] from [85.75,-74.88,45] to [116.4,5.34,45] 0t7z-lpm3-15-@lb6j"
+   ],
+   "force": [
+    0,
+    0,
+    "143.17709 N"
+   ],
+   "supports": false
+  }
+ ],
+ "original": {
+  "mark": 1188195298,
+  "setup": "{\"title\":\"Test handle\",\"target\":2,\"partBox\":[[56.22,-128.05,0],[126.05,128.05,60]],\"partUp\":[0,0,1],\"down\":[0,0,-1],\"clamps\":[{\"name\":\"Rods A and B\",\"faces\":[\"rod_seat concave [0,0,-1] from [59.17,100.78,0] to [74.09,119.47,60] 0t7z-lpm3-158-@mv3m\",\"other_seat concave [0,0,-1] from [59.17,-119.47,0] to [74.09,-100.78,60] 0t7z-lpm3-158-@gyvw\"]}],\"forces\":[{\"name\":\"Hand lifting the telescope\",\"faces\":[\"hand flat [0,0,-1] from [85.75,-74.88,45] to [116.4,5.34,45] 0t7z-lpm3-15-@lb6j\"],\"newtons\":[0,0,120],\"supports\":false}],\"madeFor\":{\"loads\":\"source=dmyzi22346264666;axis=z;parts=0lyon,1,0 2exv5,1,0 2n8jk,1,0 2ox2t,3,0 3qq8e,14,2 5a6tv,1,0 5rywu,12,0 73jdj,1,0 75nzn,1,0 7j2dn,1,0 97m6c,1,1 9hv4k,3,0 a7xrf,1,0 ar1zl,1,0 bpv4o,1,0 cu87w,1,0 cxreo,4,0 dmloz,2,1 em08r,1,0 expo6,3,2 g3rlw,1,0 gy2bu,1,0 hrcua,8,4 is351,1,0 ixliv,1,1 jci3q,1,0 jvyer,4,0 k7dxz,1,0 kincd,1,0 kt397,1,0 lc30s,3,0 lxf9r,18,4 o9d9h,18,2 om6rf,3,0 pmxls,1,0 q21c3,9,2 qnh1j,1,0 tdowt,3,0 tm4aw,5,0 tn1r6,3,0 tydal,1,0 tz4ft,3,0 v6w8u,4,2 vr09n,3,0 wwgkc,1,0;3qq8e:contact=56.2,126,56.2,56.2,101.4,101.4 -128,128,-128,-128,-102.2,-102.2 0,60,6.4,45.4,15.6,54.6;97m6c:contact=56.2,126,56.2,82.8 -128,128,-15.3,128 0,60,0,60;dmloz:contact=56.2,126,66.1,126 -128,128,-10.8,128 0,60,0,60;expo6:contact=56.2,126,56.2,56.2,77.4,77.4 -128,128,-124.1,97.6,-97.6,124.1 0,60,0,0,60,60;hrcua:contact=56.2,126,95.8,95.8,108.3,108.3,125,125,126,126 -128,128,45.8,45.8,67.4,67.4,67.3,67.3,88.9,88.9 0,60,14,14,39,39,21,21,46,46;ixliv:contact=56.2,126,56.2,82.8 -128,128,-128,15.3 0,60,0,60;lxf9r:contact=56.2,126,56.2,56.2,83.3,83.3,57.9,57.9,104.7,104.7 -128,128,-121.3,-121.3,123.3,123.3,-96.3,-96.3,128,128 0,60,0,0,39,39,22,22,60,60;o9d9h:contact=56.2,126,90.8,90.8,99.5,99.5 -128,128,-113.3,-113.3,-102.9,-102.9 0,60,7,46,15,54;q21c3:contact=56.2,126,56.2,56.2,76.2,76.2 -128,128,-123,98.7,-98.7,123 0,60,0,0,60,60;v6w8u:contact=56.2,126,56.2,56.2,82.6,82.6 -128,128,113.1,113.1,128,128 0,60,6.4,45.4,15.6,54.6;expo6:material=6061-T6;q21c3:material=Beech;ixliv:material=PLA;97m6c:material=PLA;0lyon:all=f6fyos/tndh3x;2exv5:all=yk7154/zmccyp;2n8jk:all=1n63h97/1n2gpwz;2ox2t:all=pyzmd1/1ez9e2h;3qq8e:all=yqyd3x/28oqf8;5a6tv:all=1tjcyud/5z3c0r;5rywu:all=aezmq3/1svaal5;73jdj:all=43qhse/12vldwk;75nzn:all=dlrdve/1eget29;7j2dn:all=gibxgu/l7u0ja;97m6c:all=m60w2y/jkksjq;9hv4k:all=1etl1af/pf43vl;a7xrf:all=1lc5h1c;ar1zl:all=wvtrrv;bpv4o:all=1w7dfsy/13cj952;cu87w:all=1hqyt52/1ebrjg0;cxreo:all=cnrff4/xe2dsb;dmloz:all=1afxaqf/lwhjwg;em08r:all=b0512y/axkagu;expo6:all=g3s0y9/1m1e82j;g3rlw:all=18oxlny/e9vkn5;gy2bu:all=1ftiwmc/1ms62og;hrcua:all=wui0k/ueqb7d;is351:all=1hr05xa;ixliv:all=189kb8p/g4rhuf;jci3q:all=icngzh;jvyer:all=1fzwh6p/ss8y3u;k7dxz:all=13eb06/1k9gglv;kincd:all=1s7a3vu/1a2pags;kt397:all=1fadoz3;lc30s:all=1fofar0/wu9nwo;lxf9r:all=s1n3s0/y6fqc0;o9d9h:all=11gvsw1/1kggg2y;om6rf:all=1jdbrx/pck9hg;pmxls:all=db1mi7/1yobcy7;q21c3:all=1ur9ss8/m6l1tn;qnh1j:all=4ncvnx;tdowt:all=1th6vy/pzibwc;tm4aw:all=y23ojc/pc68s4;tn1r6:all=md5ab0/1pdq28p;tydal:all=1gufzi/16uzvra;tz4ft:all=1bqk0ny/zjw2b1;v6w8u:all=vo0cl9/fl8b7l;vr09n:all=jufo9w/1wrpqz;wwgkc:all=vzfiy6/3fzenq;#=xynfwv\",\"touches\":\"0=1;0:expo6=1;0:q21c3=1;0:ixliv=0.34;0:97m6c=0.35;1=0\"},\"format\":\"5.163\"}"
+ }
+}

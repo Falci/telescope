@@ -1,0 +1,25 @@
+partdown 3
+part "Rod cap" {
+  material "PLA"
+  color "#26282b"
+  made by print(walls: 4, infill: 25)
+  or made by print(walls: 4, infill: 25), material "PETG"
+  // Covers the end of the tube and holds the spider vane, without screws. Prints upside down, without supports.
+  param rod_d = 20 mm in 12..22 mm "Rod diameter"
+  param play = 0.15 mm in 0.05..0.4 mm "Clearance around the spider's T"
+  let grip = rod_d / 2 - 0.03 mm
+  let wall = rod_d / 2 + 1.8 mm
+  sketch plan on xy(-16.7 mm) { outline = circle(r: wall) + rect(2 * wall, 15.5 mm, center: [0, -7.75 mm]) }
+  cap = extrude(plan, 20.2 mm)
+  // why: 1.5 mm to spare above the tube; the cap rests on the spider, not on the sawn end
+  sketch tube_plan on xy(1.5 mm) { tube = circle(r: grip) }
+  tube_hole = cut(tube_plan, depth: 20 mm)
+  // T-shaped slot: the two lips hold the vane, and the roof keeps it seated on the head.
+  sketch key_plan on xy(-1 mm) { key = rect(16 mm + 2 * play, 8.2 mm + play, center: [0, -9.1 mm - play / 2]) + rect(3 mm + 2 * play + 0.1 mm, 6 mm, center: [0, -14 mm]) }
+  key_hole = cut(key_plan, depth: 20 mm)
+  // why: the slit lets the skirt open and grip the tube, even if the printer is slightly off
+  sketch slit_plan on xy(-1.5 mm) { slit = rect(1.6 mm, 6 mm, center: [0, 11 mm]) }
+  slit = cut(slit_plan, depth: 20 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 3.5 mm], z: [0, 0, 1])
+}

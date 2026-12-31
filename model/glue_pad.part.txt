@@ -1,0 +1,12 @@
+partdown 3
+part "Silicone pad" {
+  // why: 3 mm of rubber lets plastic and glass expand differently without bending the mirror
+  material "Rubber" (density: 1050 kg/m3)
+  color "#8f9499"
+  bought
+  designation "Neutral-cure silicone (RTV), applied: ring of 34 x 12 x {bond:mm} mm"
+  param bond = 3 mm in 2..4 mm "Thickness"
+  sketch plan on xy { ring = circle(d: 34 mm) - circle(d: 12 mm) }
+  pad = extrude(plan, bond)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

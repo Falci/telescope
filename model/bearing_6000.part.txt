@@ -1,0 +1,11 @@
+partdown 2
+part "6000 bearing" {
+  // rough: size taken from the idler's 26 mm bore; check it on the printed gear
+  material "1018 steel"
+  color "#c3c7cb"
+  bought
+  designation "6000-2RS bearing, 10 x 26 x 8 mm"
+  sketch plan on xy { outline = circle(d: 25.9) - circle(d: 10) }
+  ring = extrude(plan, 8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

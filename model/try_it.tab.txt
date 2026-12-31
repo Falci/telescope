@@ -1,0 +1,1066 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.163",
+ "physics": 8,
+ "result": "magnification",
+ "place": "campsite",
+ "let": {
+  "focal": "main.focal",
+  "magnification": "focal / eyepiece"
+ },
+ "design": {
+  "fixed": true,
+  "at": [
+   0,
+   0,
+   "770 mm + rods.z_low - 45 mm"
+  ]
+ },
+ "props": {
+  "mount": {
+   "fixed": true,
+   "material": "plywood",
+   "shapes": [
+    {
+     "prism": [
+      [
+       "-185 mm",
+       "72 mm"
+      ],
+      [
+       "-125 mm",
+       "72 mm"
+      ],
+      [
+       "-40 mm",
+       "630 mm"
+      ],
+      [
+       "-95 mm",
+       "630 mm"
+      ]
+     ],
+     "width": "20 mm",
+     "at": [
+      "172 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "color": "#c79a63",
+     "finish": "wood"
+    },
+    {
+     "prism": [
+      [
+       "125 mm",
+       "72 mm"
+      ],
+      [
+       "185 mm",
+       "72 mm"
+      ],
+      [
+       "95 mm",
+       "630 mm"
+      ],
+      [
+       "40 mm",
+       "630 mm"
+      ]
+     ],
+     "width": "20 mm",
+     "at": [
+      "172 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "color": "#c79a63",
+     "finish": "wood"
+    },
+    {
+     "prism": [
+      [
+       "-95 mm",
+       "610 mm"
+      ],
+      [
+       "95 mm",
+       "610 mm"
+      ],
+      [
+       "95 mm",
+       "690 mm"
+      ],
+      [
+       "-95 mm",
+       "690 mm"
+      ]
+     ],
+     "width": "20 mm",
+     "at": [
+      "172 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "color": "#c79a63",
+     "finish": "wood"
+    },
+    {
+     "prism": [
+      [
+       "-150 mm",
+       "300 mm"
+      ],
+      [
+       "150 mm",
+       "300 mm"
+      ],
+      [
+       "145 mm",
+       "345 mm"
+      ],
+      [
+       "-145 mm",
+       "345 mm"
+      ]
+     ],
+     "width": "20 mm",
+     "at": [
+      "172 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "color": "#c79a63",
+     "finish": "wood"
+    },
+    {
+     "prism": [
+      [
+       "-185 mm",
+       "72 mm"
+      ],
+      [
+       "-125 mm",
+       "72 mm"
+      ],
+      [
+       "-40 mm",
+       "630 mm"
+      ],
+      [
+       "-95 mm",
+       "630 mm"
+      ]
+     ],
+     "width": "20 mm",
+     "at": [
+      "-172 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "color": "#c79a63",
+     "finish": "wood"
+    },
+    {
+     "prism": [
+      [
+       "125 mm",
+       "72 mm"
+      ],
+      [
+       "185 mm",
+       "72 mm"
+      ],
+      [
+       "95 mm",
+       "630 mm"
+      ],
+      [
+       "40 mm",
+       "630 mm"
+      ]
+     ],
+     "width": "20 mm",
+     "at": [
+      "-172 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "color": "#c79a63",
+     "finish": "wood"
+    },
+    {
+     "prism": [
+      [
+       "-95 mm",
+       "610 mm"
+      ],
+      [
+       "95 mm",
+       "610 mm"
+      ],
+      [
+       "95 mm",
+       "690 mm"
+      ],
+      [
+       "-95 mm",
+       "690 mm"
+      ]
+     ],
+     "width": "20 mm",
+     "at": [
+      "-172 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "color": "#c79a63",
+     "finish": "wood"
+    },
+    {
+     "prism": [
+      [
+       "-150 mm",
+       "300 mm"
+      ],
+      [
+       "150 mm",
+       "300 mm"
+      ],
+      [
+       "145 mm",
+       "345 mm"
+      ],
+      [
+       "-145 mm",
+       "345 mm"
+      ]
+     ],
+     "width": "20 mm",
+     "at": [
+      "-172 mm",
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      "90 deg"
+     ],
+     "color": "#c79a63",
+     "finish": "wood"
+    },
+    {
+     "box": [
+      "364 mm",
+      "360 mm",
+      "20 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "62 mm"
+     ],
+     "color": "#c79a63",
+     "finish": "wood"
+    },
+    {
+     "cylinder": [
+      "420 mm",
+      "20 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "30 mm"
+     ],
+     "color": "#8d6a43",
+     "finish": "wood"
+    },
+    {
+     "cylinder": [
+      "350 mm",
+      "12 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "46 mm"
+     ],
+     "color": "#9aa0a6",
+     "finish": "metal"
+    },
+    {
+     "cylinder": [
+      "60 mm",
+      "20 mm"
+     ],
+     "at": [
+      "150 mm",
+      "140 mm",
+      "10 mm"
+     ],
+     "color": "#4a4f55"
+    },
+    {
+     "cylinder": [
+      "60 mm",
+      "20 mm"
+     ],
+     "at": [
+      "-150 mm",
+      "140 mm",
+      "10 mm"
+     ],
+     "color": "#4a4f55"
+    },
+    {
+     "cylinder": [
+      "60 mm",
+      "20 mm"
+     ],
+     "at": [
+      0,
+      "-180 mm",
+      "10 mm"
+     ],
+     "color": "#4a4f55"
+    },
+    {
+     "cylinder": [
+      "22 mm",
+      "24 mm"
+     ],
+     "at": [
+      "152 mm",
+      "64.3 mm",
+      "677.8 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#b9bec4",
+     "finish": "metal"
+    },
+    {
+     "cylinder": [
+      "22 mm",
+      "24 mm"
+     ],
+     "at": [
+      "152 mm",
+      "-64.3 mm",
+      "677.8 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#b9bec4",
+     "finish": "metal"
+    },
+    {
+     "cylinder": [
+      "22 mm",
+      "24 mm"
+     ],
+     "at": [
+      "-152 mm",
+      "64.3 mm",
+      "677.8 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#b9bec4",
+     "finish": "metal"
+    },
+    {
+     "cylinder": [
+      "22 mm",
+      "24 mm"
+     ],
+     "at": [
+      "-152 mm",
+      "-64.3 mm",
+      "677.8 mm"
+     ],
+     "turn": [
+      0,
+      "90 deg",
+      0
+     ],
+     "color": "#b9bec4",
+     "finish": "metal"
+    }
+   ]
+  },
+  "rays": {
+   "on": "rods[0]",
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "85 mm",
+       0,
+       "1700 mm"
+      ],
+      [
+       "85 mm",
+       0,
+       "rods.z_low + 37 mm + primary.t"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow",
+     "flow": "900 mm/s"
+    },
+    {
+     "tube": [
+      [
+       "-85 mm",
+       0,
+       "1700 mm"
+      ],
+      [
+       "-85 mm",
+       0,
+       "rods.z_low + 37 mm + primary.t"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow",
+     "flow": "900 mm/s"
+    },
+    {
+     "tube": [
+      [
+       0,
+       "80 mm",
+       "1700 mm"
+      ],
+      [
+       0,
+       "80 mm",
+       "rods.z_low + 37 mm + primary.t"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow",
+     "flow": "900 mm/s"
+    },
+    {
+     "tube": [
+      [
+       0,
+       "-80 mm",
+       "1700 mm"
+      ],
+      [
+       0,
+       "-80 mm",
+       "rods.z_low + 37 mm + primary.t"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow",
+     "flow": "900 mm/s"
+    },
+    {
+     "tube": [
+      [
+       "60 mm",
+       "60 mm",
+       "1700 mm"
+      ],
+      [
+       "60 mm",
+       "60 mm",
+       "rods.z_low + 37 mm + primary.t"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow",
+     "flow": "900 mm/s"
+    },
+    {
+     "tube": [
+      [
+       "-60 mm",
+       "-60 mm",
+       "1700 mm"
+      ],
+      [
+       "-60 mm",
+       "-60 mm",
+       "rods.z_low + 37 mm + primary.t"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow",
+     "flow": "900 mm/s"
+    }
+   ]
+  },
+  "cone": {
+   "on": "rods[0]",
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "85 mm",
+       0,
+       "rods.z_low + 37 mm + primary.t"
+      ],
+      [
+       "11 mm",
+       0,
+       "rods.z_top + 55 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow"
+    },
+    {
+     "tube": [
+      [
+       "-85 mm",
+       0,
+       "rods.z_low + 37 mm + primary.t"
+      ],
+      [
+       "-11 mm",
+       0,
+       "rods.z_top + 55 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow"
+    },
+    {
+     "tube": [
+      [
+       0,
+       "80 mm",
+       "rods.z_low + 37 mm + primary.t"
+      ],
+      [
+       0,
+       "10 mm",
+       "rods.z_top + 55 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow"
+    },
+    {
+     "tube": [
+      [
+       0,
+       "-80 mm",
+       "rods.z_low + 37 mm + primary.t"
+      ],
+      [
+       0,
+       "-10 mm",
+       "rods.z_top + 55 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow"
+    },
+    {
+     "tube": [
+      [
+       "60 mm",
+       "60 mm",
+       "rods.z_low + 37 mm + primary.t"
+      ],
+      [
+       "8 mm",
+       "8 mm",
+       "rods.z_top + 55 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow"
+    },
+    {
+     "tube": [
+      [
+       "-60 mm",
+       "-60 mm",
+       "rods.z_low + 37 mm + primary.t"
+      ],
+      [
+       "-8 mm",
+       "-8 mm",
+       "rods.z_top + 55 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow"
+    }
+   ]
+  },
+  "exit_beam": {
+   "on": "rods[0]",
+   "opacity": 0,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "11 mm",
+       0,
+       "rods.z_top + 55 mm"
+      ],
+      [
+       "-182 mm",
+       "105 mm",
+       "rods.z_top + 55 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow"
+    },
+    {
+     "tube": [
+      [
+       "-11 mm",
+       0,
+       "rods.z_top + 55 mm"
+      ],
+      [
+       "-182 mm",
+       "105 mm",
+       "rods.z_top + 55 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow"
+    },
+    {
+     "tube": [
+      [
+       0,
+       "10 mm",
+       "rods.z_top + 55 mm"
+      ],
+      [
+       "-182 mm",
+       "105 mm",
+       "rods.z_top + 55 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow"
+    },
+    {
+     "tube": [
+      [
+       0,
+       "-10 mm",
+       "rods.z_top + 55 mm"
+      ],
+      [
+       "-182 mm",
+       "105 mm",
+       "rods.z_top + 55 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow"
+    },
+    {
+     "tube": [
+      [
+       "8 mm",
+       "8 mm",
+       "rods.z_top + 55 mm"
+      ],
+      [
+       "-182 mm",
+       "105 mm",
+       "rods.z_top + 55 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow"
+    },
+    {
+     "tube": [
+      [
+       "-8 mm",
+       "-8 mm",
+       "rods.z_top + 55 mm"
+      ],
+      [
+       "-182 mm",
+       "105 mm",
+       "rods.z_top + 55 mm"
+      ]
+     ],
+     "d": "6 mm",
+     "color": "#ffd26a",
+     "finish": "glow"
+    }
+   ]
+  },
+  "backpack": {
+   "model": "backpack",
+   "at": [
+    "-800 mm",
+    "1250 mm",
+    0
+   ]
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    "350 mm",
+    "560 mm",
+    0
+   ]
+  },
+  "field": {
+   "at": [
+    "-250 mm",
+    "640 mm",
+    "1600 mm"
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    "78 deg"
+   ],
+   "opacity": 0,
+   "scale": 0.05,
+   "fixed": true,
+   "shapes": [
+    {
+     "cylinder": [
+      "620 mm",
+      "6 mm"
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#10141f",
+     "finish": "matte",
+     "ghost": true
+    }
+   ]
+  },
+  "moon": {
+   "at": [
+    "-250 mm",
+    "640 mm",
+    "1600 mm"
+   ],
+   "turn": [
+    "90 deg",
+    0,
+    "78 deg"
+   ],
+   "opacity": 0,
+   "scale": 0.05,
+   "fixed": true,
+   "shapes": [
+    {
+     "cylinder": [
+      "470 mm",
+      "10 mm"
+     ],
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "color": "#ece8dc",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "130 mm",
+      "13 mm"
+     ],
+     "at": [
+      "-70 mm",
+      "90 mm",
+      0
+     ],
+     "color": "#c3beb2",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "100 mm",
+      "13 mm"
+     ],
+     "at": [
+      "50 mm",
+      "110 mm",
+      0
+     ],
+     "color": "#cbc6ba",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "150 mm",
+      "13 mm"
+     ],
+     "at": [
+      "-120 mm",
+      "-10 mm",
+      0
+     ],
+     "color": "#bfbaae",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "80 mm",
+      "13 mm"
+     ],
+     "at": [
+      "120 mm",
+      "40 mm",
+      0
+     ],
+     "color": "#c9c4b8",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "38 mm",
+      "13 mm"
+     ],
+     "at": [
+      "20 mm",
+      "-150 mm",
+      0
+     ],
+     "color": "#fbf8ee",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "28 mm",
+      "13 mm"
+     ],
+     "at": [
+      "-60 mm",
+      "-110 mm",
+      0
+     ],
+     "color": "#fbf8ee",
+     "finish": "glow",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      "24 mm",
+      "13 mm"
+     ],
+     "at": [
+      "90 mm",
+      "-80 mm",
+      0
+     ],
+     "color": "#d3cec2",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "joints": {
+  "altitude": {
+   "sound": "motor"
+  },
+  "focus": {
+   "friction": "30 N"
+  }
+ },
+ "actors": {
+  "ana": {
+   "model": "woman",
+   "at": [
+    "-900 mm",
+    "300 mm",
+    0
+   ],
+   "facing": "-60 deg"
+  }
+ },
+ "camera": {
+  "from": [
+   "78 deg",
+   "7 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "1000 mm"
+  ],
+  "span": "3300 mm"
+ },
+ "scenes": [
+  {
+   "title": "See the Moon",
+   "duration": "13 s",
+   "expect": [
+    "joint of altitude over 44 deg"
+   ],
+   "inputs": [
+    "185 mm <= wheel_right.ysize <= 195 mm",
+    "rods.z_low >= -615 mm"
+   ],
+   "sliders": [
+    {
+     "name": "Eyepiece",
+     "id": "eyepiece",
+     "range": [
+      "17 mm",
+      "40 mm"
+     ],
+     "value": "25 mm",
+     "step": "1 mm",
+     "shownAs": "length (mm)",
+     "on": "focus_tube"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Magnification",
+     "text": "{magnification:0}×"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "3 s",
+     "drive": "altitude",
+     "to": "45 deg",
+     "hand": false,
+     "hold": "999 s",
+     "button": "Point at the Moon"
+    },
+    {
+     "t": "2 s",
+     "for": "2.6 s",
+     "actor": "ana",
+     "to": [
+      "-430 mm",
+      "-400 mm",
+      0
+     ],
+     "facing": "-28 deg",
+     "look": "focus_tube"
+    },
+    {
+     "t": "5.5 s",
+     "for": "0.8 s",
+     "change": "rays",
+     "opacity": 0.75,
+     "button": "Follow the light"
+    },
+    {
+     "t": "6.8 s",
+     "for": "0.8 s",
+     "change": "cone",
+     "opacity": 0.75
+    },
+    {
+     "t": "8 s",
+     "for": "0.8 s",
+     "change": "exit_beam",
+     "opacity": 0.9
+    },
+    {
+     "t": "9 s",
+     "for": "1.5 s",
+     "change": "field",
+     "opacity": 1,
+     "scale": 1
+    },
+    {
+     "t": "9 s",
+     "for": "1.5 s",
+     "change": "moon",
+     "opacity": 1,
+     "scale": "620 mm / 470 mm * 0.52 * magnification / 50"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "title": "Test clamps",
+ "format": "5.163",
+ "target": 2,
+ "body": "low[0]",
+ "inputs": [
+  "low.rod_d",
+  "main.rod_d - 2 * main.rod_wall - cores_low[0].d <= 0.3 mm",
+  "cores_low[0].length >= 75 mm"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=dddwaja2346264666;axis=z;parts=0lyon,1,0 2exv5,1,0 2n8jk,1,0 2ox2t,3,1 3qq8e,14,4 5a6tv,1,0 5rywu,12,4 73jdj,1,0 75nzn,1,0 7j2dn,1,0 97m6c,1,0 9hv4k,3,0 a7xrf,1,0 ar1zl,1,0 bpv4o,1,1 cu87w,1,0 cxreo,4,0 dmloz,2,0 em08r,1,0 expo6,3,2 g3rlw,1,1 gy2bu,1,0 hrcua,8,0 iqh5o,1,0 is351,1,0 ixliv,1,0 jci3q,1,0 jvyer,4,0 kt397,1,0 lc30s,3,1 lxf9r,18,4 o9d9h,18,2 om6rf,3,0 pmxls,1,0 q21c3,9,2 qnh1j,1,0 tdowt,3,0 tm4aw,5,1 tn1r6,2,2 tydal,1,0 tz4ft,3,1 v6w8u,4,0 v7flu,1,0 vr09n,3,0 wwgkc,1,0 yghe9,1,0;2ox2t:contact=48.8,118.5,48.8,77 -128,128,-17,17 0,80,34,37;3qq8e:contact=48.8,118.5,48.8,48.8,51,51,90.2,90.2,101.4,101.4 -128,128,-128,-128,108.7,108.7,-102.2,-102.2,128,128 0,80,6.4,6.4,65.4,65.4,15.6,15.6,74.6,74.6;5rywu:contact=48.8,118.5,52.6,52.6,71.6,71.6,66.7,66.7,84.5,84.5 -128,128,-65.7,-36.4,23.5,51.5,-51.5,-23.5,36.4,65.7 0,80,14.2,14.2,14.2,14.2,17.2,17.2,17.2,17.2;bpv4o:contact=48.8,118.5,48.8,111 -128,128,-105.5,105.5 0,80,24,53;expo6:contact=48.8,118.5,50.6,50.6,77.4,77.4 -128,128,-124.1,97.6,-97.6,124.1 0,80,0,0,80,80;g3rlw:contact=48.8,118.5,48.8,101.5 -128,128,-101.5,101.5 0,80,37,59;lc30s:contact=48.8,118.5,74.5,89.5 -128,128,-12,12 0,80,0,34;lxf9r:contact=48.8,118.5,48.8,48.8,83.3,83.3,57.9,57.9,104.7,104.7 -128,128,-121.3,-121.3,123.3,123.3,-96.3,-96.3,128,128 0,80,0,0,59,59,22,22,80,80;o9d9h:contact=48.8,118.5,90.8,90.8,99.5,99.5 -128,128,-113.3,-113.3,-102.9,-102.9 0,80,7,66,15,74;q21c3:contact=48.8,118.5,51.8,51.9,76.1,76.2 -128,128,-123,98.7,-98.7,123 0,80,0,0,80,80;tm4aw:contact=48.8,118.5,48.8,91.3 -128,128,-90.1,-44.4 0,80,0,13;tn1r6:contact=48.8,118.5,48.8,48.8,86.5,86.5 -128,128,-128,-21.8,21.8,128 0,80,0,0,80,80;tz4ft:contact=48.8,118.5,77,87 -128,128,-5,5 0,80,10.1,23.6;expo6:material=6061-T6;q21c3:material=Beech;3qq8e:material=304 stainless;low.rod_d @ low.rod_d:mm1:20 @ low.rod_d=20;main.rod_d - 2 * main.rod_wall - cores_low[0].d <%3D 0.3 mm @ main.rod_d:mm1:20 main.rod_wall:mm1:1 cores_low[0].d:mm1:17.8 @ main.rod_d-2*main.rod_wall-cores_low[0].d <%3D 0.3=true;cores_low[0].length >%3D 75 mm @ cores_low[0].length:mm1:120 @ cores_low[0].length >%3D 75=true;tn1r6:layout=0,0,0,0,0,69.7,256.1,80;3qq8e:layout=6920,653.1,9.3,17.9,735.5,69.7,256.1,80;#=56zj4y",
+  "touches": "0=1;0:expo6=1;0:q21c3=1;0:tn1r6=1;1=1;1:tn1r6=1;1:3qq8e=0.39;2=1;2:tn1r6=0.36;2:3qq8e=1;3=1;3:tn1r6=0.36;3:3qq8e=1",
+  "strength": "formed=",
+  "answer": "source=dddwaja2346264666;axis=z;solid=2185247657;strength=413632451;up=[0,0,1];asked=3184235025;seconds=17"
+ },
+ "partBox": [
+  [
+   48.78,
+   -128.05,
+   0
+  ],
+  [
+   118.5,
+   128.05,
+   80
+  ]
+ ],
+ "partUp": [
+  0,
+  0,
+  1
+ ],
+ "down": [
+  0,
+  0,
+  -1
+ ],
+ "loadDuration": "3600 s",
+ "clamps": [
+  {
+   "name": "Haste",
+   "faces": [
+    "rod_seat concave [0,0,-1] from [59.17,100.78,0] to [74.08,119.47,22] 0t7z-m3x4-167-o9e0-@mv3m",
+    "rod_seat concave [0,0,-1] from [59.17,100.75,34.72] to [74.08,119.47,80] 0t7z-bt4j-135-08ym-@mv3m"
+   ]
+  },
+  {
+   "name": "Neighboring ear",
+   "faces": [
+    "ear flat [-0.87,0.5,0] from [69.26,119.47,0] to [74.22,128.05,22] 0t7z-seke-99-mztj-geyz-@s0r1",
+    "ear flat [-0.87,0.5,0] from [69.26,119.47,51.68] to [74.22,128.05,80] 0t7z-z523-89-geyz-0gg6-@s0r1"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Lower bolt",
+   "faces": [
+    "head_pockets flat [0.87,-0.5,0] from [83.05,110.25,6.15] to [87.25,117.52,15.85] 0t7z-m3x4-53-c61o-@px87"
+   ],
+   "force": [
+    "-519.6 N",
+    "300 N",
+    0
+   ],
+   "supports": false
+  },
+  {
+   "name": "Upper bolt",
+   "faces": [
+    "head_pockets flat [0.87,-0.5,0] from [83.05,110.25,65.15] to [87.25,117.52,74.85] 0t7z-bt4j-53-jrkp-@px87"
+   ],
+   "force": [
+    "-519.6 N",
+    "300 N",
+    0
+   ],
+   "supports": false
+  }
+ ]
+}

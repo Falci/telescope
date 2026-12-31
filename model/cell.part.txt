@@ -1,0 +1,43 @@
+partdown 3
+part "Mirror cell" {
+  material "PLA"
+  color "#26282b"
+  made by print(walls: 4, infill: 15)
+  or made by print(walls: 4, infill: 15), material "PETG"
+  // Open plate: air flows behind the glass. Prints flat, without supports.
+  // rough: measure the mirror before printing
+  param mirror_d = 203 mm in 198..205 mm "Mirror diameter"
+  param mirror_t = 22 mm in 15..36 mm "Mirror thickness"
+  // why: in the cold PLA shrinks about 0.2 mm in radius and glass hardly at all; less than 0.3 mm could squeeze the mirror
+  param play = 0.35 mm in 0.3..1.5 mm "Clearance around the glass"
+  let post_in = mirror_d / 2 + play
+  param bond = 3 mm in 2..4 mm "Silicone thickness"
+  // why: the stops end 6 mm below the face; nothing covers the mirror
+  let top = 7 mm + mirror_t
+  sketch plan on xy {
+    rim = circle(r: 104 mm) - circle(r: 94 mm)
+    hub = circle(r: 26 mm)
+    spokes = spin(rect(94 mm, 24 mm, center: [50 mm, 0]), count: 3)
+    lobes = spin(rect(24 mm, 46 mm, center: [100 mm, 0]) & circle(r: 111 mm), count: 3)
+    outline = rim + hub + spokes + lobes + spin(circle(d: 38 mm, center: [60 mm, 0]), count: 3) - circle(r: 13 mm) - spin(circle(d: 12 mm, center: [60 mm, 0]), count: 3)
+  }
+  plate = extrude(plan, 10 mm)
+  // Silicone seats: a 34 mm ring, open in the middle so air also cures the glue from inside.
+  // why: six holes, wider at the back; the silicone goes through and becomes a rivet, so it doesn't rely only on sticking to the plastic
+  sketch key_plan on xy { keys = spin(circle(d: 4.6 mm, center: [71.500 mm, 0.000 mm]) + circle(d: 4.6 mm, center: [65.750 mm, 9.959 mm]) + circle(d: 4.6 mm, center: [54.250 mm, 9.959 mm]) + circle(d: 4.6 mm, center: [48.500 mm, 0.000 mm]) + circle(d: 4.6 mm, center: [54.250 mm, -9.959 mm]) + circle(d: 4.6 mm, center: [65.750 mm, -9.959 mm]), count: 3) }
+  keys = cut(key_plan)
+  sketch key_back_plan on xy(2.5 mm) { backs = spin(circle(d: 7.6 mm, center: [71.500 mm, 0.000 mm]) + circle(d: 7.6 mm, center: [65.750 mm, 9.959 mm]) + circle(d: 7.6 mm, center: [54.250 mm, 9.959 mm]) + circle(d: 7.6 mm, center: [48.500 mm, 0.000 mm]) + circle(d: 7.6 mm, center: [54.250 mm, -9.959 mm]) + circle(d: 7.6 mm, center: [65.750 mm, -9.959 mm]), count: 3) }
+  key_backs = cut(key_back_plan, depth: 10 mm)
+  // why: three wide supports, curved like the glass; they hold it sideways if the glue lets go, without squeezing
+  sketch post_plan on xy(9 mm) { posts = spin(rect(30 mm, 44 mm, center: [100 mm, 0]) & circle(r: 111 mm), count: 3) - circle(r: post_in) }
+  posts = extrude(post_plan, top - 9 mm)
+  sketch hole_plan on xy { holes = spin(circle(d: 5.6 mm, center: [82 mm, 0]), count: 3) }
+  holes = cut(hole_plan)
+  // Channels open on both sides: the nuts slide in from the side, stay visible and can't spin.
+  sketch m5_plan on xy(10 mm) { channels = spin(rect(8.3 mm, 30 mm, center: [82 mm, 0]), count: 3) }
+  m5_channels = cut(m5_plan, depth: 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame mirror = place(origin: [0, 0, 10 mm + bond], z: [0, 0, 1], x: [1, 0, 0])
+  frame bonds = spin(place(origin: [60 mm, 0, 10 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 3, about: z)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Test 2: rod stub" {
+  material "PLA"
+  color "#e2b62c"
+  made by print(walls: 4, infill: 25, supports: false)
+  // Disposable test piece: stands in for the 20 mm tube until it is bought; also shows roundness.
+  sketch plan on xy { outline = circle(d: 20 mm) - circle(d: 13 mm) }
+  tube = extrude(plan, 30 mm)
+  frame seat = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [0, 0, -1])
+}
