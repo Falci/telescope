@@ -7,8 +7,9 @@ part "Red-dot mount" {
   // C-shaped snap, like the cable clips: clicks on from outside, slides and turns on rod A. Prints upright, without supports.
   // Origin on the rod's axis; x points away from the tube.
   param rod_d = 20 mm in 12..22 mm "Rod diameter"
-  param base_w = 31.5 mm in 28..36 mm "Foot width at the bottom"
-  param mouth_w = 23.9 mm in 20..30 mm "Foot width at the mouth"
+  // why: in the printed test the foot jammed; 0.4 mm more on each side, and the M4 screw takes up the play
+  param base_w = 32.3 mm in 28..36 mm "Foot width at the bottom"
+  param mouth_w = 24.7 mm in 20..30 mm "Foot width at the mouth"
   param depth = 10.2 mm in 6..14 mm "Foot height"
   // why: slightly smaller than the tube, so the C stays where it is put without a screw
   param squeeze = 0.1 mm in 0..0.3 mm "Grip of the C on the rod"
