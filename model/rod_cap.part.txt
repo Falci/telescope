@@ -1,7 +1,7 @@
 partdown 3
 part "Rod cap" {
   material "PLA"
-  color "#26282b"
+  color "#e2b62c"
   made by print(walls: 4, infill: 25)
   or made by print(walls: 4, infill: 25), material "PETG"
   // Covers the end of the tube and holds the spider vane, without screws. Prints upside down, without supports.

@@ -1,7 +1,7 @@
 partdown 3
 part "Small M4 knob" {
   material "PLA"
-  color "#26282b"
+  color "#e2b62c"
   made by print(walls: 4, infill: 40, supports: false)
   or made by print(walls: 4, infill: 40, supports: false), material "PETG"
   // A smaller M5 knob: it fits over an M4 hex head, to tighten by hand.

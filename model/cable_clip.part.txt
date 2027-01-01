@@ -1,7 +1,7 @@
 partdown 3
 part "Cable clip" {
   material "PLA"
-  color "#26282b"
+  color "#e2b62c"
   made by print(walls: 4, infill: 40)
   or made by print(walls: 4, infill: 40), material "PETG"
   // Snaps onto the rod from outside and comes off the same way; USB on one side, motor on the other.
