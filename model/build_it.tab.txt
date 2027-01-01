@@ -945,7 +945,7 @@
   },
   {
    "title": "Glue the cores into the tubes",
-   "note": "They sit where the rings grip. Without them, the 1 mm wall can dent.\nWear gloves and cover the wood completely with epoxy, ends included.\nPush the middle one in first: its lower edge sits {-40 mm - rods.low as length} from the lower end. Mark that distance on a broom handle.\nThen the bottom one, flush with the end, and the top one, {rods.low + rods.length - rods.z_top + 5 mm - cores_top.length as length} in.\nMark on the outside, with tape, where each one is. Leave the tubes lying down until cured.",
+   "note": "They sit where the rings grip. Without them, the 1 mm wall can dent.\nWear gloves and cover the wood completely with epoxy, ends included.\nPush the middle one in first: its lower edge sits {-40 mm - rods.low as length} from the lower end. Mark that distance on a broom handle.\nThen the bottom one, with its edge {rods.z_low - 40 mm - rods.low as length} from the lower end, and the top one, {rods.low + rods.length - rods.z_top + 5 mm - cores_top.length as length} in.\nMark on the outside, with tape, where each one is. Leave the tubes lying down until cured.",
    "moves": [
     {
      "add": "cores_mid",
@@ -1451,7 +1451,7 @@
   },
   {
    "title": "Join the truss and the mirror ring",
-   "note": "Get help: one person holds the truss upright, the other guides the tubes.\nCover the mirror with the transport cover and loosen the bottom ring's six knobs.\nRest the ring on firm blocks and lower the tubes until they stick out {main.leg as length} below it. All three the same: they are the feet. Tighten.\nFit the three rubber feet and remove the cover. To wash or replace the mirror, take the feet off and do this in reverse.\nTransport it with the cover on and the mirror at the bottom. Take the cover off before observing.",
+   "note": "Get help: one person holds the truss upright, the other guides the tubes.\nCover the mirror with the transport cover and loosen the bottom ring's six knobs.\nRest the ring on firm blocks and lower the tubes until they stick out {main.leg as length} below it. All three the same: they are the feet. Tighten.\nPart of the feet is spare length for a future mirror with a longer focus: slide only the bottom ring down by the difference in focal length, at most {main.leg - 40 mm as length}, and rebalance.\nFit the three rubber feet and remove the cover. To wash or replace the mirror, take the feet off and do this in reverse.\nTransport it with the cover on and the mirror at the bottom. Take the cover off before observing.",
    "moves": [
     {
      "add": "rods",

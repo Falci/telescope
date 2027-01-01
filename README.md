@@ -1,6 +1,6 @@
 # Vibe 8" (Make no mistakes)
 
-A 3D-printable body for a 203 mm, 1600 mm focal length (f/7.9) Newtonian telescope: three aluminum rods, printed rings, and a focuser driven by hand or by a motor.
+A 3D-printable body for a 203 mm, 1600 mm nominal focal length (f/7.9) Newtonian telescope: three aluminum rods, printed rings, and a focuser driven by hand or by a motor.
 
 ![Telescope](images/telescope.png)
 
@@ -30,7 +30,7 @@ Designed for a printer with a 220 x 220 x 220 mm build volume (a Creality Ender-
 
 - [ ] Test batch 1 fits, and was repeated with the final filament
 - [ ] Test batches 2 and 3 checked
-- [ ] Primary's focal length measured (it sets the tube length)
+- [x] Primary's focal length measured: 1591 mm (it sets the tube length; measure again with a new mirror)
 - [ ] Primary's diameter and thickness measured (design: 203 mm and 22 mm)
 - [ ] New secondary bought and measured (design: 50 mm minor axis, 12 mm thick)
 - [ ] Red-dot foot measured
@@ -144,9 +144,15 @@ All ten have the same fit. Use two at a time: one at the front, the other on the
 Choose one before you cut the rods.
 
 - **With `counterweight-spider`:** for changing accessories. It sits behind the mirror, held between the bottom ring's segments, and takes up to 14 M20 nuts on seven screws. Start with four for a 1.4 kg mirror, or two for a 1.6 kg one, filling the arms toward rods B and C first. Every extra 45 g on the focuser needs about one more.
-- **Without it:** about 0.3 kg lighter, but only for one fixed setup. Slide the middle ring up to the balance point: about 30 mm for an eyepiece, red-dot and 1.6 kg mirror. A 1.4 kg mirror needs about 55 mm, and then the tube hits a 770 mm high mount, so use the spider. Cut the rods 10 mm shorter (1577 mm), let them stick out 30 mm below the bottom ring instead of 40 mm, and make the three middle cores 160 mm long.
+- **Without it:** about 0.3 kg lighter, but only for one fixed setup. Slide the middle ring up to the balance point: about 30 mm for an eyepiece, red-dot and 1.6 kg mirror. A 1.4 kg mirror needs about 55 mm, and then the tube hits a 770 mm high mount, so use the spider. Cut the rods to 1568 mm, with no spare length, let them stick out 30 mm below the bottom ring instead of 82 mm, and make the three middle cores 160 mm long.
 
-A higher middle ring brings the bottom of the tube closer to the mount. With the altitude axis 770 mm above the ground and a base plate 72 mm high, about 9 mm is left, so heavier accessories need the spider or a taller mount. These figures are estimates from the model.
+### Spare rod length for another mirror
+
+The rods stick out 82 mm below the bottom ring: 40 mm are the feet, and 42 mm are spare. If a new mirror has a longer focus, slide only the bottom ring down by the difference (1 mm per mm, up to 1633 mm of focal length with a 22 mm thick mirror), then rebalance. A mirror that is thicker uses up the spare too. If it turns out not to be needed, saw it off.
+
+With the counterweight spider and the mount below, the longer feet leave about 7 mm above the base plate while tilting from vertical to horizontal. Tilted past vertical the other way, the back foot would hit it by about 3 mm. Raise the mount by 15 mm or so, or trim the feet.
+
+A higher middle ring also brings the bottom of the tube closer to the mount. With the altitude axis 770 mm above the ground and a base plate 72 mm high, about 9 mm is left without the spider and with 30 mm feet, so heavier accessories need the spider or a taller mount. These figures are estimates from the model.
 
 ### Collimation tools
 
@@ -165,7 +171,7 @@ The + is 0.6 mm wide, a single line with a 0.4 mm nozzle: check in the slicer th
 
 | Item | Qty | Where |
 |---|---|---|
-| 20 x 1 mm aluminum tube, 1587 mm (2 m stock) | 3 | rods; cut only after measuring the focal length |
+| 20 x 1 mm aluminum tube, 1620 mm (2 m stock) | 3 | rods; 1578 mm for the measured mirror, plus 42 mm spare at the feet |
 | 18 mm wooden dowel, 1 m | 1, or 2 without the counterweight spider | nine cores inside the tubes |
 | M5 x 50 hex head | 24, or 17 without the counterweight spider | 14 clamps, 3 primary alignment, 7 counterweight |
 | M5 x 40 hex head | 4 | front segment of the middle ring |

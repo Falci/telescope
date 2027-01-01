@@ -14,7 +14,7 @@
   "at": [
    0,
    0,
-   "770 mm + rods.z_low - 45 mm"
+   "770 mm + rods.low - 5 mm"
   ]
  },
  "props": {

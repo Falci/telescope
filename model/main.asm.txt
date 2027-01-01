@@ -2,20 +2,20 @@ partdown 3
 assembly "Vibe 8" {
   // Open tube on three rods. Change "tail" to find the balance: the top ring follows and keeps the focus.
   param tail = 600 mm in 480..645 mm "Altitude axis to the base of the bottom ring"
-  // why: the counterweight spider is optional. Without it, eyepiece only: tail 640, leg 30, rod_length 1577 and finder_z 695 mm
-  // rough: focal length from the mirror's listing; confirm it on the Moon before the final adjustment
-  param focal = 1600 mm in 1500..1700 mm "Focal length"
+  // why: the counterweight spider is optional. Without it, eyepiece only: tail 640, leg 30, rod_length 1568 and finder_z 686 mm
+  // why: measured by the owner with the flashlight test: 3182 mm to the mirror, twice the focal length. Measure again with a new mirror
+  param focal = 1591 mm in 1500..1700 mm "Focal length"
   // rough: taken from the Leavitt v2 focuser
   param focus_out = 184 mm in 160..210 mm "Tube axis to the focal plane"
   param mirror_t = 22 mm in 15..36 mm "Primary thickness"
   param rod_d = 20 mm in 12..22 mm "Rod diameter (all three)"
   param rod_wall = 1 mm in 1..6 mm "Rod wall"
-  // why: the rods run past the bottom ring and are the feet; 40 mm keeps the knobs off the ground
-  param leg = 40 mm in 30..50 mm "How far the rods run past the bottom ring"
-  param rod_length = 1587 mm in 1300..1700 mm "Rod length"
+  // why: 40 mm already keep the knobs off the floor; the other 42 are the spare the owner asked for, at the bottom, for a future mirror with a longer focus: just slide the bottom ring down
+  param leg = 82 mm in 30..100 mm "How far the rods run past the bottom ring"
+  param rod_length = 1620 mm in 1300..1700 mm "Rod length"
   // why: 50 mm covers a whole 1.25 in eyepiece at f/7.9 and fits the Leavitt LITE holder, which is 64 mm outside
   param minor = 50 mm in 45..72 mm "Secondary minor axis"
-  param finder_z = 735 mm in 60..760 mm "Height of the red dot on rod A, above the altitude axis"
+  param finder_z = 726 mm in 60..760 mm "Height of the red dot on rod A, above the altitude axis"
   let face = 37 mm + mirror_t - tail
   let reach = focal - focus_out + face
   use rods = part("rods.part", copies: 3, rod_d: rod_d, rod_wall: rod_wall, length: rod_length, low: -leg - tail, z_low: -tail, z_top: reach - 55 mm, finder_z: finder_z)
@@ -152,7 +152,7 @@ assembly "Vibe 8" {
   joint cable_at_1 = fixed(rods[0].cable_1, cable_clips[1].seat, same_way: true)
   joint cable_at_2 = fixed(rods[0].cable_2, cable_clips[2].seat, same_way: true)
   joint cable_at_3 = fixed(rods[0].cable_3, cable_clips[3].seat, same_way: true)
-  joint cores_low_at = fixed(rods[0].low_cores, cores_low.seat, same_way: true)
+  joint cores_low_at = fixed(rods[0].low_core_seats, cores_low.seat, same_way: true)
   joint cores_mid_at = fixed(rods[0].mid_cores, cores_mid.seat, same_way: true)
   joint cores_top_at = fixed(rods[0].top_cores, cores_top.seat, same_way: true)
   joint caps_at = fixed(rods[0].tips, caps.seat, same_way: true)
