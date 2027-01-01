@@ -9,7 +9,7 @@
 - `tests/`: fit-test plates, and the same pieces one by one in `individual/` (the number is the plate).
 - `images/`: README pictures.
 
-The interactive model (<https://s.falci.me/telescope>) is in Portuguese; `model/` is its English copy. A change to one must reach the other.
+The interactive model (<https://s.falci.me/telescope>) is in English, like `model/`. A change to one must reach the other. Only the wording of some steps in its `build_it.tab.txt` differs: there they cover the parts that v0 reuses from the old telescope. Here they assume that every part is printed.
 
 ## Versions
 
@@ -49,6 +49,7 @@ The interactive model (<https://s.falci.me/telescope>) is in Portuguese; `model/
 3. If a part with a fit test changed, update the test plate **and** its file in `tests/individual/`.
 4. Update the README: part table, hardware, dimensions and pictures.
 5. Say what was checked and what wasn't. Strength results are estimates; give the load and the margin.
+6. If the rods, the weights or the rings' positions changed, run `model/bending.py` again and pack its tables for the bending tab, here and in the interactive model.
 
 Don't change these without a real measurement: focal length (sets the rod length), primary thickness, secondary size, red-dot foot, focuser holes.
 

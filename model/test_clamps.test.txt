@@ -40,7 +40,7 @@
  "loadDuration": "3600 s",
  "clamps": [
   {
-   "name": "Haste",
+   "name": "Rod",
    "faces": [
     "rod_seat concave [0,0,-1] from [59.17,100.78,0] to [74.08,119.47,22] 0t7z-m3x4-167-o9e0-@mv3m",
     "rod_seat concave [0,0,-1] from [59.17,100.75,34.72] to [74.08,119.47,80] 0t7z-bt4j-135-08ym-@mv3m"

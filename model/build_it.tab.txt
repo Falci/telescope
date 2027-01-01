@@ -62,7 +62,7 @@
    "pieces": [
     {
      "part": "rods.part",
-     "name": "Haste"
+     "name": "Rod"
     }
    ],
    "step": {
@@ -1792,7 +1792,7 @@
   },
   {
    "title": "Before use",
-   "note": "Never point it at or near the Sun: it blinds instantly and can start a fire.\nCover both mirrors during the day.\nDon't leave it in a car or a tent in the sun: PLA softens near 55 °C, and black heats up faster.\nBefore each outing, check that the mirror doesn't move, and the secondary's ring and cord, the red-dot lock (if fitted), the three top caps, the knobs and the counterweight nuts."
+   "note": "Never point it at or near the Sun: it blinds instantly and can start a fire.\nCover both mirrors during the day.\nWhen not in use, keep the transport cover on the primary and the telescope out of direct sunlight, even indoors: the mirror focuses the Sun and can start a fire with nobody near.\nDon't leave it in a car or a tent in the sun: PLA softens near 55 °C, and black heats up faster.\nBefore each outing, check that the mirror doesn't move, and the secondary's ring and cord, the red-dot lock (if fitted), the three top caps, the knobs and the counterweight nuts."
   }
  ]
 }

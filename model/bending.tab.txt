@@ -1,0 +1,790 @@
+{
+ "title": "Bending",
+ "about": "How far the head and foot sag on the wheels",
+ "show": "model",
+ "format": "4.163",
+ "headline": "Head: {abs(head_lo) / 1 mm:1} to {abs(head_hi) / 1 mm:1} mm",
+ "note": "Own beam estimate, without play in the clamps. The picture shows the worst case, exaggerated.",
+ "look": "right",
+ "hide": [
+  "rods",
+  "cable_clips"
+ ],
+ "let": {
+  "lean": "90 deg - target",
+  "side": "cos(target)",
+  "axial": "sin(target)",
+  "extra": "added / 300 g",
+  "head_lo": "-(head(0, 0) * side + head(0, 1) * axial + extra * (head(0, 2) * side + head(0, 3) * axial))",
+  "head_hi": "-(head(1, 0) * side + head(1, 1) * axial + extra * (head(1, 2) * side + head(1, 3) * axial))",
+  "foot_lo": "-(foot(0, 0) * side + foot(0, 1) * axial + extra * (foot(0, 2) * side + foot(0, 3) * axial))",
+  "foot_hi": "-(foot(1, 0) * side + foot(1, 1) * axial + extra * (foot(1, 2) * side + foot(1, 3) * axial))",
+  "miss_lo": "abs(miss(0, 0) * side + miss(0, 1) * axial + extra * (miss(0, 2) * side + miss(0, 3) * axial) - miss(0, 1) - extra * miss(0, 3))",
+  "miss_hi": "abs(miss(1, 0) * side + miss(1, 1) * axial + extra * (miss(1, 2) * side + miss(1, 3) * axial) - miss(1, 1) - extra * miss(1, 3))",
+  "aim_lo": "abs(aim(0, 0) * side + aim(0, 1) * axial + extra * (aim(0, 2) * side + aim(0, 3) * axial) - aim(0, 1) - extra * aim(0, 3))",
+  "aim_hi": "abs(aim(1, 0) * side + aim(1, 1) * axial + extra * (aim(1, 2) * side + aim(1, 3) * axial) - aim(1, 1) - extra * aim(1, 3))",
+  "turn_h": "(head_turn(1, 0) * side + head_turn(1, 1) * axial + extra * (head_turn(1, 2) * side + head_turn(1, 3) * axial)) * times",
+  "turn_f": "(foot_turn(1, 0) * side + foot_turn(1, 1) * axial + extra * (foot_turn(1, 2) * side + foot_turn(1, 3) * axial)) * times",
+  "pz": "main.tail + main.leg + 5 mm",
+  "hz": "(z - pz) * cos(lean) - y * sin(lean)",
+  "hy": "y * cos(lean) + (z - pz) * sin(lean)",
+  "b0": "bend(0, hz, 1, 0) * side + bend(0, hz, 1, 1) * axial + extra * (bend(0, hz, 1, 2) * side + bend(0, hz, 1, 3) * axial)",
+  "b1": "bend(1, hz, 1, 0) * side + bend(1, hz, 1, 1) * axial + extra * (bend(1, hz, 1, 2) * side + bend(1, hz, 1, 3) * axial)",
+  "b2": "bend(2, hz, 1, 0) * side + bend(2, hz, 1, 1) * axial + extra * (bend(2, hz, 1, 2) * side + bend(2, hz, 1, 3) * axial)",
+  "c00": "(128 mm) + times * (bend(0, -682 mm, 1, 0) * side + bend(0, -682 mm, 1, 1) * axial + extra * (bend(0, -682 mm, 1, 2) * side + bend(0, -682 mm, 1, 3) * axial))",
+  "y00": "c00 * cos(lean) - (-682 mm) * sin(lean)",
+  "z00": "pz + c00 * sin(lean) + (-682 mm) * cos(lean)",
+  "c01": "(128 mm) + times * (bend(0, -420 mm, 1, 0) * side + bend(0, -420 mm, 1, 1) * axial + extra * (bend(0, -420 mm, 1, 2) * side + bend(0, -420 mm, 1, 3) * axial))",
+  "y01": "c01 * cos(lean) - (-420 mm) * sin(lean)",
+  "z01": "pz + c01 * sin(lean) + (-420 mm) * cos(lean)",
+  "c02": "(128 mm) + times * (bend(0, -30 mm, 1, 0) * side + bend(0, -30 mm, 1, 1) * axial + extra * (bend(0, -30 mm, 1, 2) * side + bend(0, -30 mm, 1, 3) * axial))",
+  "y02": "c02 * cos(lean) - (-30 mm) * sin(lean)",
+  "z02": "pz + c02 * sin(lean) + (-30 mm) * cos(lean)",
+  "c03": "(128 mm) + times * (bend(0, 290 mm, 1, 0) * side + bend(0, 290 mm, 1, 1) * axial + extra * (bend(0, 290 mm, 1, 2) * side + bend(0, 290 mm, 1, 3) * axial))",
+  "y03": "c03 * cos(lean) - (290 mm) * sin(lean)",
+  "z03": "pz + c03 * sin(lean) + (290 mm) * cos(lean)",
+  "c04": "(128 mm) + times * (bend(0, 610 mm, 1, 0) * side + bend(0, 610 mm, 1, 1) * axial + extra * (bend(0, 610 mm, 1, 2) * side + bend(0, 610 mm, 1, 3) * axial))",
+  "y04": "c04 * cos(lean) - (610 mm) * sin(lean)",
+  "z04": "pz + c04 * sin(lean) + (610 mm) * cos(lean)",
+  "c05": "(128 mm) + times * (bend(0, 938 mm, 1, 0) * side + bend(0, 938 mm, 1, 1) * axial + extra * (bend(0, 938 mm, 1, 2) * side + bend(0, 938 mm, 1, 3) * axial))",
+  "y05": "c05 * cos(lean) - (938 mm) * sin(lean)",
+  "z05": "pz + c05 * sin(lean) + (938 mm) * cos(lean)",
+  "c10": "(-64 mm) + times * (bend(1, -682 mm, 1, 0) * side + bend(1, -682 mm, 1, 1) * axial + extra * (bend(1, -682 mm, 1, 2) * side + bend(1, -682 mm, 1, 3) * axial))",
+  "y10": "c10 * cos(lean) - (-682 mm) * sin(lean)",
+  "z10": "pz + c10 * sin(lean) + (-682 mm) * cos(lean)",
+  "c11": "(-64 mm) + times * (bend(1, -420 mm, 1, 0) * side + bend(1, -420 mm, 1, 1) * axial + extra * (bend(1, -420 mm, 1, 2) * side + bend(1, -420 mm, 1, 3) * axial))",
+  "y11": "c11 * cos(lean) - (-420 mm) * sin(lean)",
+  "z11": "pz + c11 * sin(lean) + (-420 mm) * cos(lean)",
+  "c12": "(-64 mm) + times * (bend(1, -30 mm, 1, 0) * side + bend(1, -30 mm, 1, 1) * axial + extra * (bend(1, -30 mm, 1, 2) * side + bend(1, -30 mm, 1, 3) * axial))",
+  "y12": "c12 * cos(lean) - (-30 mm) * sin(lean)",
+  "z12": "pz + c12 * sin(lean) + (-30 mm) * cos(lean)",
+  "c13": "(-64 mm) + times * (bend(1, 290 mm, 1, 0) * side + bend(1, 290 mm, 1, 1) * axial + extra * (bend(1, 290 mm, 1, 2) * side + bend(1, 290 mm, 1, 3) * axial))",
+  "y13": "c13 * cos(lean) - (290 mm) * sin(lean)",
+  "z13": "pz + c13 * sin(lean) + (290 mm) * cos(lean)",
+  "c14": "(-64 mm) + times * (bend(1, 610 mm, 1, 0) * side + bend(1, 610 mm, 1, 1) * axial + extra * (bend(1, 610 mm, 1, 2) * side + bend(1, 610 mm, 1, 3) * axial))",
+  "y14": "c14 * cos(lean) - (610 mm) * sin(lean)",
+  "z14": "pz + c14 * sin(lean) + (610 mm) * cos(lean)",
+  "c15": "(-64 mm) + times * (bend(1, 938 mm, 1, 0) * side + bend(1, 938 mm, 1, 1) * axial + extra * (bend(1, 938 mm, 1, 2) * side + bend(1, 938 mm, 1, 3) * axial))",
+  "y15": "c15 * cos(lean) - (938 mm) * sin(lean)",
+  "z15": "pz + c15 * sin(lean) + (938 mm) * cos(lean)",
+  "c20": "(-64 mm) + times * (bend(2, -682 mm, 1, 0) * side + bend(2, -682 mm, 1, 1) * axial + extra * (bend(2, -682 mm, 1, 2) * side + bend(2, -682 mm, 1, 3) * axial))",
+  "y20": "c20 * cos(lean) - (-682 mm) * sin(lean)",
+  "z20": "pz + c20 * sin(lean) + (-682 mm) * cos(lean)",
+  "c21": "(-64 mm) + times * (bend(2, -420 mm, 1, 0) * side + bend(2, -420 mm, 1, 1) * axial + extra * (bend(2, -420 mm, 1, 2) * side + bend(2, -420 mm, 1, 3) * axial))",
+  "y21": "c21 * cos(lean) - (-420 mm) * sin(lean)",
+  "z21": "pz + c21 * sin(lean) + (-420 mm) * cos(lean)",
+  "c22": "(-64 mm) + times * (bend(2, -30 mm, 1, 0) * side + bend(2, -30 mm, 1, 1) * axial + extra * (bend(2, -30 mm, 1, 2) * side + bend(2, -30 mm, 1, 3) * axial))",
+  "y22": "c22 * cos(lean) - (-30 mm) * sin(lean)",
+  "z22": "pz + c22 * sin(lean) + (-30 mm) * cos(lean)",
+  "c23": "(-64 mm) + times * (bend(2, 290 mm, 1, 0) * side + bend(2, 290 mm, 1, 1) * axial + extra * (bend(2, 290 mm, 1, 2) * side + bend(2, 290 mm, 1, 3) * axial))",
+  "y23": "c23 * cos(lean) - (290 mm) * sin(lean)",
+  "z23": "pz + c23 * sin(lean) + (290 mm) * cos(lean)",
+  "c24": "(-64 mm) + times * (bend(2, 610 mm, 1, 0) * side + bend(2, 610 mm, 1, 1) * axial + extra * (bend(2, 610 mm, 1, 2) * side + bend(2, 610 mm, 1, 3) * axial))",
+  "y24": "c24 * cos(lean) - (610 mm) * sin(lean)",
+  "z24": "pz + c24 * sin(lean) + (610 mm) * cos(lean)",
+  "c25": "(-64 mm) + times * (bend(2, 938 mm, 1, 0) * side + bend(2, 938 mm, 1, 1) * axial + extra * (bend(2, 938 mm, 1, 2) * side + bend(2, 938 mm, 1, 3) * axial))",
+  "y25": "c25 * cos(lean) - (938 mm) * sin(lean)",
+  "z25": "pz + c25 * sin(lean) + (938 mm) * cos(lean)"
+ },
+ "rows": [
+  {
+   "name": "Target's altitude",
+   "slider": "target",
+   "range": [
+    "0 deg",
+    "90 deg"
+   ],
+   "start": "30 deg",
+   "step": "1 deg",
+   "shownAs": "angle"
+  },
+  {
+   "name": "Alignment",
+   "value": "{miss_lo / 1 mm:1} to {miss_hi / 1 mm:1} mm",
+   "color": "blue",
+   "parts": [
+    "primary",
+    "secondary"
+   ],
+   "bar": "min(1, miss_hi / 5 mm)",
+   "warn": "miss_hi - 5 mm",
+   "note": "How far the mirror's axis moves from its place at the zenith. Up to about 5 mm, the image stays sharp."
+  },
+  {
+   "name": "Foot sags",
+   "value": "{abs(foot_lo) / 1 mm:1} to {abs(foot_hi) / 1 mm:1} mm"
+  },
+  {
+   "name": "Aim moves",
+   "value": "{aim_lo * 60 / 1 deg:1}' to {aim_hi * 60 / 1 deg:1}'",
+   "note": "From the zenith. The camera sees about 12' x 7'."
+  },
+  {
+   "name": "Extra weight on the focuser",
+   "slider": "added",
+   "range": [
+    "0 g",
+    "500 g"
+   ],
+   "start": "0 g",
+   "step": "50 g",
+   "shownAs": "mass (g)",
+   "note": "Includes the added M20 nuts at the foot."
+  },
+  {
+   "name": "Exaggeration",
+   "slider": "times",
+   "range": [
+    1,
+    60
+   ],
+   "start": 30,
+   "step": 1
+  }
+ ],
+ "charts": [
+  {
+   "name": "Alignment",
+   "shownAs": "length",
+   "x": "target",
+   "label": "Target's altitude",
+   "yrange": [
+    "0 mm",
+    "6 mm"
+   ],
+   "lines": [
+    {
+     "name": "Stiff rings",
+     "y": "miss_lo"
+    },
+    {
+     "name": "Soft rings",
+     "y": "miss_hi"
+    },
+    {
+     "name": "Limit",
+     "y": "5 mm",
+     "dashed": true
+    }
+   ]
+  }
+ ],
+ "maps": [
+  {
+   "name": "Rod bends",
+   "shownAs": "length",
+   "range": [
+    "0 mm",
+    "4 mm"
+   ],
+   "over": true,
+   "value": "if(abs(hy - (128 mm) - b0 * times) <= 10 mm, if(hz >= -682 mm, if(hz <= -420 mm, abs(b0))))",
+   "slice": [
+    [
+     "0 mm",
+     "min(y00, y01) - 25 mm",
+     "min(z00, z01) - 25 mm"
+    ],
+    [
+     "0 mm",
+     "max(y00, y01) + 25 mm",
+     "max(z00, z01) + 25 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Rod bends",
+   "shownAs": "length",
+   "range": [
+    "0 mm",
+    "4 mm"
+   ],
+   "over": true,
+   "value": "if(abs(hy - (128 mm) - b0 * times) <= 10 mm, if(hz >= -420 mm, if(hz <= -30 mm, abs(b0))))",
+   "slice": [
+    [
+     "0 mm",
+     "min(y01, y02) - 25 mm",
+     "min(z01, z02) - 25 mm"
+    ],
+    [
+     "0 mm",
+     "max(y01, y02) + 25 mm",
+     "max(z01, z02) + 25 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Rod bends",
+   "shownAs": "length",
+   "range": [
+    "0 mm",
+    "4 mm"
+   ],
+   "over": true,
+   "value": "if(abs(hy - (128 mm) - b0 * times) <= 10 mm, if(hz >= -30 mm, if(hz <= 290 mm, abs(b0))))",
+   "slice": [
+    [
+     "0 mm",
+     "min(y02, y03) - 25 mm",
+     "min(z02, z03) - 25 mm"
+    ],
+    [
+     "0 mm",
+     "max(y02, y03) + 25 mm",
+     "max(z02, z03) + 25 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Rod bends",
+   "shownAs": "length",
+   "range": [
+    "0 mm",
+    "4 mm"
+   ],
+   "over": true,
+   "value": "if(abs(hy - (128 mm) - b0 * times) <= 10 mm, if(hz >= 290 mm, if(hz <= 610 mm, abs(b0))))",
+   "slice": [
+    [
+     "0 mm",
+     "min(y03, y04) - 25 mm",
+     "min(z03, z04) - 25 mm"
+    ],
+    [
+     "0 mm",
+     "max(y03, y04) + 25 mm",
+     "max(z03, z04) + 25 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Rod bends",
+   "shownAs": "length",
+   "range": [
+    "0 mm",
+    "4 mm"
+   ],
+   "over": true,
+   "value": "if(abs(hy - (128 mm) - b0 * times) <= 10 mm, if(hz >= 610 mm, if(hz <= 938 mm, abs(b0))))",
+   "slice": [
+    [
+     "0 mm",
+     "min(y04, y05) - 25 mm",
+     "min(z04, z05) - 25 mm"
+    ],
+    [
+     "0 mm",
+     "max(y04, y05) + 25 mm",
+     "max(z04, z05) + 25 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Rod bends",
+   "shownAs": "length",
+   "range": [
+    "0 mm",
+    "4 mm"
+   ],
+   "over": true,
+   "value": "if(abs(hy - (-64 mm) - b1 * times) <= 10 mm, if(hz >= -682 mm, if(hz <= -420 mm, abs(b1))))",
+   "slice": [
+    [
+     "-110.85 mm",
+     "min(y10, y11) - 25 mm",
+     "min(z10, z11) - 25 mm"
+    ],
+    [
+     "-110.85 mm",
+     "max(y10, y11) + 25 mm",
+     "max(z10, z11) + 25 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Rod bends",
+   "shownAs": "length",
+   "range": [
+    "0 mm",
+    "4 mm"
+   ],
+   "over": true,
+   "value": "if(abs(hy - (-64 mm) - b1 * times) <= 10 mm, if(hz >= -420 mm, if(hz <= -30 mm, abs(b1))))",
+   "slice": [
+    [
+     "-110.85 mm",
+     "min(y11, y12) - 25 mm",
+     "min(z11, z12) - 25 mm"
+    ],
+    [
+     "-110.85 mm",
+     "max(y11, y12) + 25 mm",
+     "max(z11, z12) + 25 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Rod bends",
+   "shownAs": "length",
+   "range": [
+    "0 mm",
+    "4 mm"
+   ],
+   "over": true,
+   "value": "if(abs(hy - (-64 mm) - b1 * times) <= 10 mm, if(hz >= -30 mm, if(hz <= 290 mm, abs(b1))))",
+   "slice": [
+    [
+     "-110.85 mm",
+     "min(y12, y13) - 25 mm",
+     "min(z12, z13) - 25 mm"
+    ],
+    [
+     "-110.85 mm",
+     "max(y12, y13) + 25 mm",
+     "max(z12, z13) + 25 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Rod bends",
+   "shownAs": "length",
+   "range": [
+    "0 mm",
+    "4 mm"
+   ],
+   "over": true,
+   "value": "if(abs(hy - (-64 mm) - b1 * times) <= 10 mm, if(hz >= 290 mm, if(hz <= 610 mm, abs(b1))))",
+   "slice": [
+    [
+     "-110.85 mm",
+     "min(y13, y14) - 25 mm",
+     "min(z13, z14) - 25 mm"
+    ],
+    [
+     "-110.85 mm",
+     "max(y13, y14) + 25 mm",
+     "max(z13, z14) + 25 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Rod bends",
+   "shownAs": "length",
+   "range": [
+    "0 mm",
+    "4 mm"
+   ],
+   "over": true,
+   "value": "if(abs(hy - (-64 mm) - b1 * times) <= 10 mm, if(hz >= 610 mm, if(hz <= 938 mm, abs(b1))))",
+   "slice": [
+    [
+     "-110.85 mm",
+     "min(y14, y15) - 25 mm",
+     "min(z14, z15) - 25 mm"
+    ],
+    [
+     "-110.85 mm",
+     "max(y14, y15) + 25 mm",
+     "max(z14, z15) + 25 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Rod bends",
+   "shownAs": "length",
+   "range": [
+    "0 mm",
+    "4 mm"
+   ],
+   "over": true,
+   "value": "if(abs(hy - (-64 mm) - b2 * times) <= 10 mm, if(hz >= -682 mm, if(hz <= -420 mm, abs(b2))))",
+   "slice": [
+    [
+     "110.85 mm",
+     "min(y20, y21) - 25 mm",
+     "min(z20, z21) - 25 mm"
+    ],
+    [
+     "110.85 mm",
+     "max(y20, y21) + 25 mm",
+     "max(z20, z21) + 25 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Rod bends",
+   "shownAs": "length",
+   "range": [
+    "0 mm",
+    "4 mm"
+   ],
+   "over": true,
+   "value": "if(abs(hy - (-64 mm) - b2 * times) <= 10 mm, if(hz >= -420 mm, if(hz <= -30 mm, abs(b2))))",
+   "slice": [
+    [
+     "110.85 mm",
+     "min(y21, y22) - 25 mm",
+     "min(z21, z22) - 25 mm"
+    ],
+    [
+     "110.85 mm",
+     "max(y21, y22) + 25 mm",
+     "max(z21, z22) + 25 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Rod bends",
+   "shownAs": "length",
+   "range": [
+    "0 mm",
+    "4 mm"
+   ],
+   "over": true,
+   "value": "if(abs(hy - (-64 mm) - b2 * times) <= 10 mm, if(hz >= -30 mm, if(hz <= 290 mm, abs(b2))))",
+   "slice": [
+    [
+     "110.85 mm",
+     "min(y22, y23) - 25 mm",
+     "min(z22, z23) - 25 mm"
+    ],
+    [
+     "110.85 mm",
+     "max(y22, y23) + 25 mm",
+     "max(z22, z23) + 25 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Rod bends",
+   "shownAs": "length",
+   "range": [
+    "0 mm",
+    "4 mm"
+   ],
+   "over": true,
+   "value": "if(abs(hy - (-64 mm) - b2 * times) <= 10 mm, if(hz >= 290 mm, if(hz <= 610 mm, abs(b2))))",
+   "slice": [
+    [
+     "110.85 mm",
+     "min(y23, y24) - 25 mm",
+     "min(z23, z24) - 25 mm"
+    ],
+    [
+     "110.85 mm",
+     "max(y23, y24) + 25 mm",
+     "max(z23, z24) + 25 mm"
+    ]
+   ]
+  },
+  {
+   "name": "Rod bends",
+   "shownAs": "length",
+   "range": [
+    "0 mm",
+    "4 mm"
+   ],
+   "over": true,
+   "value": "if(abs(hy - (-64 mm) - b2 * times) <= 10 mm, if(hz >= 610 mm, if(hz <= 938 mm, abs(b2))))",
+   "slice": [
+    [
+     "110.85 mm",
+     "min(y24, y25) - 25 mm",
+     "min(z24, z25) - 25 mm"
+    ],
+    [
+     "110.85 mm",
+     "max(y24, y25) + 25 mm",
+     "max(z24, z25) + 25 mm"
+    ]
+   ]
+  }
+ ],
+ "moves": [
+  {
+   "parts": [
+    "cores_top",
+    "head_front",
+    "head_sky",
+    "top_focus",
+    "caps",
+    "spider",
+    "center_screw",
+    "center_nut",
+    "push_screws",
+    "holder",
+    "ring",
+    "ring_screws",
+    "secondary",
+    "focus_body",
+    "focus_panel",
+    "focus_screws",
+    "focus_plate",
+    "focus_ring",
+    "focus_idler",
+    "focus_pinion",
+    "focus_tube",
+    "focus_bearing",
+    "focus_motor",
+    "gear_cover",
+    "cover_screws",
+    "clamps[8]",
+    "clamps[9]",
+    "clamps[10]",
+    "clamps[11]",
+    "clamps[12]",
+    "clamps[13]",
+    "clamp_nuts[8]",
+    "clamp_nuts[9]",
+    "clamp_nuts[10]",
+    "clamp_nuts[11]",
+    "clamp_nuts[12]",
+    "clamp_nuts[13]",
+    "clamp_hexes[8]",
+    "clamp_hexes[9]",
+    "clamp_hexes[10]",
+    "clamp_hexes[11]",
+    "clamp_hexes[12]",
+    "clamp_hexes[13]",
+    "finder_shoe",
+    "lock_screw",
+    "lock_insert",
+    "lock_knob",
+    "red_dot"
+   ],
+   "by": [
+    0,
+    "-head_hi * times",
+    0
+   ],
+   "turn": "turn_h",
+   "axis": "x",
+   "about": [
+    0,
+    0,
+    "pz + 866 mm"
+   ]
+  },
+  {
+   "parts": [
+    "cores_low",
+    "low",
+    "leg_caps",
+    "big_nuts",
+    "weights",
+    "cell",
+    "primary",
+    "eva_back",
+    "shoes",
+    "eva_side",
+    "shoe_screws",
+    "shoe_inserts",
+    "springs",
+    "clamps[0]",
+    "clamps[1]",
+    "clamps[2]",
+    "clamps[3]",
+    "clamps[4]",
+    "clamps[5]",
+    "clamps[14]",
+    "clamps[15]",
+    "clamps[16]",
+    "clamps[17]",
+    "clamps[18]",
+    "clamps[19]",
+    "clamps[20]",
+    "clamps[21]",
+    "clamps[22]",
+    "clamps[23]",
+    "clamp_nuts[0]",
+    "clamp_nuts[1]",
+    "clamp_nuts[2]",
+    "clamp_nuts[3]",
+    "clamp_nuts[4]",
+    "clamp_nuts[5]",
+    "clamp_nuts[18]",
+    "clamp_nuts[19]",
+    "clamp_nuts[20]",
+    "clamp_nuts[21]",
+    "clamp_nuts[22]",
+    "clamp_nuts[23]",
+    "clamp_nuts[24]",
+    "clamp_nuts[25]",
+    "clamp_nuts[26]",
+    "clamp_nuts[27]",
+    "clamp_hexes[0]",
+    "clamp_hexes[1]",
+    "clamp_hexes[2]",
+    "clamp_hexes[3]",
+    "clamp_hexes[4]",
+    "clamp_hexes[5]",
+    "clamp_hexes[18]",
+    "clamp_hexes[19]",
+    "clamp_hexes[20]",
+    "clamp_hexes[21]",
+    "clamp_hexes[22]",
+    "clamp_hexes[23]",
+    "clamp_hexes[24]",
+    "clamp_hexes[25]",
+    "clamp_hexes[26]",
+    "clamp_hexes[27]"
+   ],
+   "by": [
+    0,
+    "-foot_hi * times",
+    0
+   ],
+   "turn": "turn_f",
+   "axis": "x",
+   "about": [
+    0,
+    0,
+    "pz - 553 mm"
+   ]
+  },
+  {
+   "parts": [
+    "cores_top",
+    "head_front",
+    "head_sky",
+    "top_focus",
+    "caps",
+    "spider",
+    "center_screw",
+    "center_nut",
+    "push_screws",
+    "holder",
+    "ring",
+    "ring_screws",
+    "secondary",
+    "focus_body",
+    "focus_panel",
+    "focus_screws",
+    "focus_plate",
+    "focus_ring",
+    "focus_idler",
+    "focus_pinion",
+    "focus_tube",
+    "focus_bearing",
+    "focus_motor",
+    "gear_cover",
+    "cover_screws",
+    "clamps[8]",
+    "clamps[9]",
+    "clamps[10]",
+    "clamps[11]",
+    "clamps[12]",
+    "clamps[13]",
+    "clamp_nuts[8]",
+    "clamp_nuts[9]",
+    "clamp_nuts[10]",
+    "clamp_nuts[11]",
+    "clamp_nuts[12]",
+    "clamp_nuts[13]",
+    "clamp_hexes[8]",
+    "clamp_hexes[9]",
+    "clamp_hexes[10]",
+    "clamp_hexes[11]",
+    "clamp_hexes[12]",
+    "clamp_hexes[13]",
+    "finder_shoe",
+    "lock_screw",
+    "lock_insert",
+    "lock_knob",
+    "red_dot",
+    "cores_mid",
+    "mid_right",
+    "mid_left",
+    "mid_front",
+    "wheel_right",
+    "wheel_left",
+    "hub_right",
+    "hub_left",
+    "clamps[6]",
+    "clamps[7]",
+    "clamp_nuts[6]",
+    "clamp_nuts[7]",
+    "clamp_nuts[14]",
+    "clamp_nuts[15]",
+    "clamp_nuts[16]",
+    "clamp_nuts[17]",
+    "clamp_hexes[6]",
+    "clamp_hexes[7]",
+    "clamp_hexes[14]",
+    "clamp_hexes[15]",
+    "clamp_hexes[16]",
+    "clamp_hexes[17]",
+    "handle_bolts",
+    "cores_low",
+    "low",
+    "leg_caps",
+    "big_nuts",
+    "weights",
+    "cell",
+    "primary",
+    "eva_back",
+    "shoes",
+    "eva_side",
+    "shoe_screws",
+    "shoe_inserts",
+    "springs",
+    "clamps[0]",
+    "clamps[1]",
+    "clamps[2]",
+    "clamps[3]",
+    "clamps[4]",
+    "clamps[5]",
+    "clamps[14]",
+    "clamps[15]",
+    "clamps[16]",
+    "clamps[17]",
+    "clamps[18]",
+    "clamps[19]",
+    "clamps[20]",
+    "clamps[21]",
+    "clamps[22]",
+    "clamps[23]",
+    "clamp_nuts[0]",
+    "clamp_nuts[1]",
+    "clamp_nuts[2]",
+    "clamp_nuts[3]",
+    "clamp_nuts[4]",
+    "clamp_nuts[5]",
+    "clamp_nuts[18]",
+    "clamp_nuts[19]",
+    "clamp_nuts[20]",
+    "clamp_nuts[21]",
+    "clamp_nuts[22]",
+    "clamp_nuts[23]",
+    "clamp_nuts[24]",
+    "clamp_nuts[25]",
+    "clamp_nuts[26]",
+    "clamp_nuts[27]",
+    "clamp_hexes[0]",
+    "clamp_hexes[1]",
+    "clamp_hexes[2]",
+    "clamp_hexes[3]",
+    "clamp_hexes[4]",
+    "clamp_hexes[5]",
+    "clamp_hexes[18]",
+    "clamp_hexes[19]",
+    "clamp_hexes[20]",
+    "clamp_hexes[21]",
+    "clamp_hexes[22]",
+    "clamp_hexes[23]",
+    "clamp_hexes[24]",
+    "clamp_hexes[25]",
+    "clamp_hexes[26]",
+    "clamp_hexes[27]"
+   ],
+   "turn": "lean",
+   "axis": "x",
+   "about": [
+    0,
+    0,
+    "pz"
+   ]
+  }
+ ]
+}

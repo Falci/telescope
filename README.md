@@ -6,7 +6,7 @@ A 3D-printable body for a 203 mm, 1600 mm nominal focal length (f/7.9) Newtonian
 
 **Version 0.1.0, work in progress.** The telescope has not been assembled yet. During v0, the design is fitted to the author's own mirror, hardware and mount, and changes as parts are printed and tested. v1 will be the finished telescope, as a generic project for anyone to adapt.
 
-Interactive model and assembly guide: <https://s.falci.me/telescope> (private to the owner, in Portuguese).
+Interactive model and assembly guide: <https://s.falci.me/telescope>.
 
 This repository has every printed part of the tube, so no other project is needed. It doesn't include a mount: the author's motorized base is a separate project. The tube rests on its two altitude wheels (200 mm in diameter, 15 mm thick), so it needs a base that supports them.
 
@@ -22,7 +22,7 @@ Designed for a printer with a 220 x 220 x 220 mm build volume (a Creality Ender-
 |---|---|
 | `tests/` | disposable pieces to try the fits, as three plates or one by one; **start here** |
 | `parts/` | an STL of every part, in mm and already in printing position |
-| `model/` | editable source (Partdown, the interactive model's format), including the assembly steps in `build_it.tab.txt` |
+| `model/` | editable source (Partdown, the interactive model's format), including the assembly steps in `build_it.tab.txt` and the bending estimate in `bending.tab.txt` |
 | `images/` | pictures used in this guide |
 | `CLAUDE.md` | the project's rules, for continuing it with Claude Code |
 
@@ -171,6 +171,10 @@ Two short tubes of matte black card inside the rods, from the head to the middle
 
 It is modeled in `model/shroud.asm.txt`, and the build guide has the steps. Not tested yet.
 
+### Bending
+
+On the wheels alone, the head sags an estimated 1 to 4 mm and the mirror about 1 mm as the tube tilts from upright to level. Against the zenith, the alignment moves up to about 3 mm; f/7.9 tolerates about 5 mm. So align the mirrors with the tube at about 45 degrees, which splits the error. This is a beam estimate (`model/bending.py`), without play in the clamps, and hasn't been measured.
+
 ### Collimation tools
 
 ![Collimation tools](images/collimation-tools.png)
@@ -236,10 +240,20 @@ No glue touches the mirror. It rests on three EVA discs, and three EVA-lined sho
 
 Strength estimates for typical PLA prints, with a target margin of 2: the cell holds 40 N per shoe for 30 days with a margin of 2.03, and each cover tab bends far enough to click with 2.61. The cover should let go at very roughly 30 N, and the mirror weighs about 16 N, so the cover is a backup: the shoes do the holding. The mirror's actual grip depends on your EVA, so test it.
 
+### Storage
+
+Whenever the telescope isn't in use, even for a few minutes by day, fit the primary's cover: `mirrors/transport-cover`, the same one used for transport (see [Holding the primary mirror](#holding-the-primary-mirror)). It blocks the sunlight and keeps dust off the mirror.
+
+- **Check that it clicked** at all three tabs. If you skipped the EVA inside, close the two strap slots with opaque tape on the outside.
+- **Keep the telescope out of direct sunlight anyway,** all year round: the low winter Sun reaches farther into a room. The cover is PLA and can soften in the sun, so it doesn't replace shade.
+- **No cover yet?** Keep the mirror in a closed, opaque box, not in the open tube.
+- **Take the cover off only to observe,** after sunset, or to align the mirrors with the Sun well away. Put it back right after.
+
 ## Safety
 
 - Black PLA softens in the sun and inside a car.
 - Never point the telescope or the mirror at the Sun.
+- **Storing or displaying it: keep the primary covered and out of direct sunlight.** The mirror focuses sunlight and can start a fire, even with nobody near the telescope. The tube is open, so the Sun can also reach the mirror from the side. See [Storage](#storage).
 - Strength checks are computer estimates, not tests of printed parts.
 
 ## Credits
