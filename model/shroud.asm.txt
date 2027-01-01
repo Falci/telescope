@@ -1,0 +1,17 @@
+partdown 3
+// The telescope with the optional shroud. It stays out of the main file so that the weight stays the same; Try it has a simple copy of it.
+assembly "Light shroud" {
+  use tube = assembly("main.asm")
+  use shroud = part("shroud.part")
+  use ring_1 = part("shroud_ring.part", copies: 3)
+  use ring_2 = part("shroud_ring.part", copies: 3)
+  use ring_3 = part("shroud_ring.part", copies: 3)
+  use ring_4 = part("shroud_ring.part", copies: 3)
+  // From the top of the middle ring (30 mm above the axis) to the head, going 12 mm into each
+  joint shroud_at = fixed(tube.rods[0].center, shroud.seat, same_way: true, offset_a: place(origin: [0, 0, 18 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  // why: every 215 mm, clear of the cable clips on rod B and the red dot on A
+  joint ring_1_at = fixed(tube.rods[0].twins, ring_1.seat, same_way: true, offset_a: place(origin: [0, 0, 50 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint ring_2_at = fixed(tube.rods[0].twins, ring_2.seat, same_way: true, offset_a: place(origin: [0, 0, 265 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint ring_3_at = fixed(tube.rods[0].twins, ring_3.seat, same_way: true, offset_a: place(origin: [0, 0, 480 mm], z: [0, 0, 1], x: [1, 0, 0]))
+  joint ring_4_at = fixed(tube.rods[0].twins, ring_4.seat, same_way: true, offset_a: place(origin: [0, 0, 695 mm], z: [0, 0, 1], x: [1, 0, 0]))
+}

@@ -2,7 +2,7 @@ partdown 3
 // Showcase: the ten head panels, to compare and download. The telescope uses two at a time.
 assembly "Head panels" {
   use falci = part("panel_falci.part")
-  use vibe = part("panel_vibe.part")
+  use prompt = part("panel_prompt.part")
   use moon = part("panel_moon.part")
   use crux = part("panel_crux.part")
   use saturn = part("panel_saturn.part")
@@ -12,7 +12,7 @@ assembly "Head panels" {
   use plain = part("panel_plain.part")
   use open = part("panel_open.part")
   joint falci_at = fixed(world, falci.seat, same_way: true, offset_a: place(origin: [0 mm, 0, 140 mm], z: [0, 0, 1], x: [0, -1, 0]))
-  joint vibe_at = fixed(world, vibe.seat, same_way: true, offset_a: place(origin: [280 mm, 0, 140 mm], z: [0, 0, 1], x: [0, -1, 0]))
+  joint prompt_at = fixed(world, prompt.seat, same_way: true, offset_a: place(origin: [280 mm, 0, 140 mm], z: [0, 0, 1], x: [0, -1, 0]))
   joint moon_at = fixed(world, moon.seat, same_way: true, offset_a: place(origin: [560 mm, 0, 140 mm], z: [0, 0, 1], x: [0, -1, 0]))
   joint crux_at = fixed(world, crux.seat, same_way: true, offset_a: place(origin: [840 mm, 0, 140 mm], z: [0, 0, 1], x: [0, -1, 0]))
   joint saturn_at = fixed(world, saturn.seat, same_way: true, offset_a: place(origin: [1120 mm, 0, 140 mm], z: [0, 0, 1], x: [0, -1, 0]))

@@ -4,7 +4,7 @@ part "Red-dot finder" {
   mass 75 g
   color "#4c5054"
   bought
-  designation "Red-dot finder for telescopes; measure yours"
+  designation "Red-dot finder for telescopes (optional, recommended; measure yours)"
   // Origin at the bottom of the foot; x points to the sky.
   sketch foot_plan on yz(-22 mm) { foot = polygon([[-15.4 mm, 0.2 mm], [15.4 mm, 0.2 mm], [11.7 mm, 10 mm], [9 mm, 10 mm], [9 mm, 22 mm], [-9 mm, 22 mm], [-9 mm, 10 mm], [-11.7 mm, 10 mm]]) }
   foot = extrude(foot_plan, 44 mm)

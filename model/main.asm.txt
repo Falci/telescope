@@ -1,5 +1,5 @@
 partdown 3
-assembly "Vibe 8" {
+assembly "Prompt 8" {
   // Open tube on three rods. Change "tail" to find the balance: the top ring follows and keeps the focus.
   param tail = 600 mm in 480..645 mm "Altitude axis to the base of the bottom ring"
   // why: the counterweight spider is optional. Without it, eyepiece only: tail 640, leg 30, rod_length 1568 and finder_z 686 mm
@@ -64,6 +64,8 @@ assembly "Vibe 8" {
   use focus_tube = part("focus_tube.part")
   use focus_bearing = part("bearing_6000.part")
   use focus_motor = part("motor.part")
+  use gear_cover = part("gear_cover.part")
+  use cover_screws = part("cover_screw.part", copies: 2)
   use clamps = part("clamp_set.part", copies: 24)
   use clamp_nuts = part("clamp_nut.part", copies: 28)
   use clamp_hexes = part("clamp_hex.part", copies: 28)
@@ -236,9 +238,14 @@ assembly "Vibe 8" {
   joint focus_idler_turns = revolute(focus_plate.idler_seat, focus_idler.seat, same_way: true, follows: focus, per_turn: -3 mm * 31 / 78, at: -10 * 360 * 78 / 31 / 3 * 1 deg)
   joint focus_motor_at = fixed(focus_plate.motor_seat, focus_motor.seat, same_way: true)
   joint focus_motor_turns = revolute(focus_plate.pinion_seat, focus_pinion.seat, same_way: true, follows: focus, per_turn: 3 mm * 20 / 78, at: 10 * 360 * 78 / 20 / 3 * 1 deg)
+  // why: the camera's cable passes beside the motor gear; the cover hides both small gears and carries the cable outside them
+  joint gear_cover_at = fixed(focus_plate.foot, gear_cover.seat, same_way: true)
+  joint cover_screw_0 = fixed(gear_cover.screw_0, cover_screws[0].seat, same_way: true)
+  joint cover_screw_1 = fixed(gear_cover.screw_1, cover_screws[1].seat, same_way: true)
   fit focus_gear_fit = pressed(focus_pinion, focus_motor, by: 0.5 mm)
   fit leg_grip = pressed(leg_caps, rods, by: 0.1 mm)
   fit finder_grip = pressed(finder_shoe, rods, by: 0.1 mm)
   fit cap_grip = pressed(caps, rods, by: 0.15 mm)
+  fit shoe_threads = threaded(shoe_screws, shoe_inserts)
   fit ring_threads = threaded(ring_screws, holder)
 }

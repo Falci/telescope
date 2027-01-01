@@ -1,0 +1,12 @@
+partdown 3
+part "Gear cover screw" {
+  material "304 stainless"
+  color "#c3c7cb"
+  bought
+  designation "M3 x 10 countersunk"
+  // rough: drawn at the thread's root diameter
+  // why: crosses 2.4 mm of the cover and 5 mm of the plate, and enters the motor 2.6 mm
+  sketch half_plan on xz { half = polygon([[0, 0], [2.8 mm, 0], [1.25 mm, -1.55 mm], [1.25 mm, -10 mm], [0, -10 mm]]) }
+  screw = revolve(half_plan, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

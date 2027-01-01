@@ -1,4 +1,4 @@
-# Vibe 8" (Make no mistakes)
+# Prompt 8" (Make no mistakes)
 
 A 3D-printable body for a 203 mm, 1600 mm nominal focal length (f/7.9) Newtonian telescope: three aluminum rods, printed rings, and a focuser driven by hand or by a motor.
 
@@ -14,7 +14,7 @@ Designed for a printer with a 220 x 220 x 220 mm build volume (a Creality Ender-
 
 ## About the name
 
-`Vibe 8"` comes from "vibe code": the whole project was created by AI (Claude), in conversation with its owner, who set the goals and reviewed the design. That covers the 3D model, the drawings on the panels, the assembly steps and this guide. The only exceptions are the reused parts listed under [Credits](#credits). The 8" is the mirror's diameter, and "Make no mistakes" is the classic way to end a prompt.
+`Prompt 8"` comes from the prompts that made it: the whole project was created by AI (Claude), in conversation with its owner, who set the goals and reviewed the design. That covers the 3D model, the drawings on the panels, the assembly steps and this guide. The only exceptions are the reused parts listed under [Credits](#credits). The 8" is the mirror's diameter, and "Make no mistakes" is the classic way to end a prompt.
 
 ## Folders
 
@@ -88,9 +88,10 @@ PLA, 4 walls unless noted, no supports. `_xN` in a file name is the quantity; wi
 | `mirrors/spider` | 1 | 15% |
 | `mirrors/secondary-retaining-ring` | 1 | 100% |
 | `accessories/counterweight-spider` | 1, optional | 25% |
-| `accessories/red-dot-mount` | 1 | 30% |
-| `accessories/red-dot-knob` | 1 | 40% |
+| `accessories/red-dot-mount` | 1, optional but recommended | 30% |
+| `accessories/red-dot-knob` | 1, with the red-dot mount | 40% |
 | `accessories/cable-clip_x4` | 4 | 40% |
+| `accessories/shroud-ring-third_x12` | 12 for four rings, or 9 for three; optional | 40% |
 | `mirrors/secondary-holder` | 1 | 20% |
 | `altitude/altitude-wheel_x2` | 2 | 25% |
 | `focuser/` | see below | 30% |
@@ -101,7 +102,7 @@ Only the parts near the light path need to be black. Rough estimates with 10% wa
 | Color | Parts | PLA |
 |---|---|---|
 | Black | rings, head, panels, spider, secondary retaining ring | 1.4 kg |
-| Black | focuser and secondary holder | 0.4 kg |
+| Black | focuser and secondary holder; the toothed ring and both gears can be any color (yellow in the model) | 0.4 kg |
 | Any | mirror cell, shoes and cover, knobs, rod caps, counterweight spider, clips, red-dot mount, collimation tools | 0.6 kg |
 | Any | altitude wheels | 0.25 kg |
 
@@ -113,7 +114,7 @@ Print the common parts, plus **one** of the two sets. Use 0.2 mm layers or finer
 |---|---|
 | Common | `focuser-body`, `focuser-grub-screw-panel`, `focuser-tube`, `focuser-grub`, `focuser-collet`, `focuser-collet-nut`, `eyepiece-adapter-1.25in` |
 | **Manual** | `focuser-manual-top`, `focuser-manual-ring` |
-| **Motorized** | `focuser-motor-top`, `focuser-toothed-ring`, `focuser-idler-gear-31t`, `focuser-motor-gear-20t` |
+| **Motorized** | `focuser-motor-top`, `focuser-toothed-ring`, `focuser-idler-gear-31t`, `focuser-motor-gear-20t`, `focuser-gear-cover` |
 
 - The two tops have the same screw holes and ring cavity, so you can start by hand and add the motor later. The toothed ring also fits the manual top.
 - Print the grub screw panel standing up, as supplied, with 6 to 8 walls.
@@ -128,6 +129,7 @@ To assemble it:
 4. Attach the grub screw panel with two screws. Its two thumb screws press on the grub.
 5. Put the collet in the tube and thread the collet nut over it.
 6. For the motorized set, press the bearing into the idler gear and onto its post, fix the motor and press on the small gear.
+7. Still for the motorized set, replace the motor's two outer screws with M3 x 10 countersunk ones, through `focuser-gear-cover`. It hides the two small gears, and its channel carries a 5 mm camera cable outside them, toward rod B. Leave about 3 cm of slack at the camera with the focuser all the way out, and keep the loop off the toothed ring, which stays open. Don't use longer screws: these enter the motor about 2.6 mm. Not printed or tested yet.
 
 ### Altitude wheels and secondary holder
 
@@ -156,6 +158,19 @@ With the counterweight spider and the mount below, the longer feet leave about 7
 
 A higher middle ring also brings the bottom of the tube closer to the mount. With the altitude axis 770 mm above the ground and a base plate 72 mm high, about 9 mm is left without the spider and with 30 mm feet, so heavier accessories need the spider or a taller mount. These figures are estimates from the model.
 
+### Light shroud (optional)
+
+Two short tubes of matte black card inside the rods, from the head to the middle ring, keep stray light away from the secondary and the focuser. Four thin rings around the card, 215 mm apart, hold it. The lower half of the telescope stays open.
+
+- **Rings:** each is three equal thirds, to fit the bed. A C snaps onto each rod from inside, the thirds lock together by sliding along the rods, and nine arrow tips point inward through the card.
+- **Card:** three 50 x 66 cm sheets, one layer. Lower tube: strips of 491 x 474 and 258 x 474 mm. Upper tube: 491 x 351 and 258 x 351 mm. Rolled, it is 223 mm across.
+- **Holes:** 6 mm, 12 mm from the side edge and then every 77.7 mm. Heights from the bottom edge: 34, 249 and 464 mm on the lower tube; 10 and 225 mm on the upper one.
+- **Printing:** flat, in black, without supports. Try one third on a rod and a scrap of card first.
+- **Balance:** it adds about 210 g above the axis. Expect two or three more M20 nuts, then balance again.
+- **Limits:** card waves when damp, so keep it away from dew. Nothing may hang into the light path.
+
+It is modeled in `model/shroud.asm.txt`, and the build guide has the steps. Not tested yet.
+
 ### Collimation tools
 
 ![Collimation tools](images/collimation-tools.png)
@@ -180,6 +195,7 @@ The + is 0.6 mm wide, a single line with a 0.4 mm nozzle: check in the slicer th
 | 1.2 x 10 x 20 mm compression spring | 3 | primary alignment |
 | M4 heat-set insert, up to 4 mm long | 3 | mirror shoes |
 | M4 x 6 grub screw, 2 mm hex key | 3 | mirror shoes |
+| Matte black card, 50 x 66 cm | 3 sheets | optional light shroud |
 | Firm 2 mm EVA foam | one A4 sheet | primary mirror, transport cover |
 | Flat 20 mm webbing, up to 1 mm thick | 30 cm | transport cover handle |
 | M5 x 12 socket head | 4 | focuser to the head |
@@ -187,21 +203,21 @@ The + is 0.6 mm wide, a single line with a 0.4 mm nozzle: check in the slicer th
 | M4 x 25 socket head | 8 | altitude wheels |
 | M4 x 30 hex head and M4 washer | 1 each | secondary center |
 | M4 x 20 hex head | 3 | secondary alignment |
-| M4 x 16 hex head | 1 | red-dot lock, inside the small knob |
-| M4 heat-set insert, about 6 mm across, up to 8 mm long | 1 | red-dot mount; measure yours, the hole is 5.6 mm |
+| M4 x 16 hex head | 1 | optional red-dot lock, inside the small knob |
+| M4 heat-set insert, about 6 mm across, up to 8 mm long | 1 | optional red-dot mount; measure yours, the hole is 5.6 mm |
 | M4 nylon lock nut | 9 | 8 on the wheels, 1 on the secondary |
 | Plain M4 nut | 3 | secondary |
-| M3 x 10 countersunk | 3 | secondary retaining ring |
+| M3 x 10 countersunk | 3, or 5 with the motorized focuser | secondary retaining ring; gear cover |
 | #10-24 x 1/2 in machine screw | 4 | focuser: 2 join the halves, 2 hold the panel |
 | #10-24 x 1/2 in thumb screw | 3 | focuser: 2 on the panel, 1 on the 1.25 in adapter |
 | #10-24 hex nut | 6, plus spares | focuser: halves and panel |
 | NEMA 17 motor with 5 mm shaft | 1 | motorized focuser only |
-| M3 x 8 screw | 4 | motorized focuser only; about 4 mm may enter the motor |
+| M3 x 8 screw | 4 | motorized focuser only, 2 stay after the gear cover goes on; about 4 mm may enter the motor |
 | 6000-2RS bearing, 10 x 26 x 8 mm | 1 | motorized focuser only |
 | M20 nut | 2 to 4 to start, up to 14 | counterweight spider only |
 | Rubber foot for 20 mm tube | 3 | feet |
 
-You also need a 203 mm f/7.9 primary mirror, a 50 mm (minor axis) flat elliptical secondary, a red-dot finder and an eyepiece.
+You also need a 203 mm f/7.9 primary mirror, a 50 mm (minor axis) flat elliptical secondary and an eyepiece. A red-dot finder is optional but recommended: the eyepiece shows only a narrow field, so aiming without one is slow. If you leave it out, balance the tube again; you may need fewer nuts.
 
 The #10-24 list follows the original Leavitt guide and hasn't been checked in an assembly of this version.
 

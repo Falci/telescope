@@ -10,7 +10,7 @@ part "Grub screw panel" {
   param engrave = 0.8 mm in 0.4..1 mm "Engraving depth"
   frame sky_face = place(origin: [0, 54 mm, -21 mm], z: [0, 1, 0], x: [1, 0, 0])
   sketch egg_plan on sky_face {
-    name = text("Vibe 8\"", height: 8 mm, font: bold, at: [0, -0.6 mm], align: center)
+    name = text("Prompt 8\"", height: 6.5 mm, font: bold, at: [0, 0.4 mm], align: center)
     motto = text("Make no mistakes", height: 5 mm, font: bold, at: [0, -8 mm], align: center)
     egg = name + motto
   }

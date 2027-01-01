@@ -1,0 +1,24 @@
+partdown 3
+part "Card light shroud" {
+  // Two short tubes of black card, inside the rods, that meet at the third ring. Drawn as one.
+  // why: goes 12 mm into each ring, to leave no gap for light
+  // rough: thickness of one 180 g/m2 layer; card shrinks and waves when damp
+  material "Paper" (density: 750 kg/m3)
+  color "#1f2022"
+  bought
+  designation "Matte black card, 50 x 66 cm: three sheets"
+  param r = 111.5 mm in 108..111.8 mm "Outside radius"
+  param length = 805 mm in 500..900 mm "Length"
+  param row_1 = 34 mm "Height of the holes for ring 1"
+  param row_2 = 249 mm "Height of the holes for ring 2"
+  param row_3 = 464 mm "Height of the holes for ring 3"
+  param row_4 = 679 mm "Height of the holes for ring 4"
+  sketch plan on xy { wall = circle(r: r) - circle(r: r - 0.25 mm) }
+  tube = extrude(plan, length)
+  // Nine 6 mm holes per row
+  frame hole_side = place(origin: [0, 120 mm, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  sketch hole_plan on hole_side { holes = repeat(circle(d: 6 mm), at: [[0, row_1], [0, row_2], [0, row_3], [0, row_4]]) }
+  hole_a = cut(hole_plan, depth: 20 mm)
+  more_holes = spin(hole_a, count: 9, about: z)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

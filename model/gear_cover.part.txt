@@ -1,0 +1,45 @@
+partdown 3
+part "Gear cover" {
+  material "PLA"
+  color "#26282b"
+  made by print(walls: 3, infill: 25)
+  or made by print(walls: 3, infill: 25), material "PETG"
+  // Covers the idler and motor gears and carries the camera's cable outside them. Origin: the focuser's axis, at the motor top's upper face.
+  param cable_d = 5 mm in 3..6 mm "Camera cable diameter"
+  let cable_x = 105.4 mm
+  let back = 108.6 mm
+  // Box from the side: low over the idler, higher over the end of the motor's shaft
+  sketch side on xz(-1 mm) { outline = polygon([[34 mm, 0], [back, 0], [back, 23.2 mm], [68.4 mm, 23.2 mm], [64.4 mm, 19.2 mm], [34 mm, 19.2 mm]]) }
+  box = extrude(side, 46 mm)
+  // Broken roof edges, only for looks
+  soft = chamfer(edges(box.side(edge[2]) + box.side(edge[4]), box.front + box.back), 1.2 mm)
+  // why: keeps about 2 mm or more from the teeth; open toward the toothed ring
+  sketch room_plan on xz(43 mm) { room = polygon([[30 mm, -1 mm], [88 mm, -1 mm], [88 mm, 21 mm], [69 mm, 21 mm], [65 mm, 17 mm], [30 mm, 17 mm]]) }
+  room = cut(room_plan, depth: 41.8 mm)
+  // why: a round pocket only around the motor gear, to leave solid walls at the screws
+  sketch pinion_plan on xy(21 mm) { pinion = circle(r: 13.5 mm, center: [78.5 mm, -24 mm]) & rect(20 mm, 30 mm, center: [90 mm, -24 mm]) }
+  pinion_room = cut(pinion_plan, depth: 22 mm)
+  // why: sides at 45 degrees, to print without supports with the channel's face on the bed
+  sketch taper_plan on xy { taper = polygon([[0, -60 mm], [back - 27 mm, -60 mm], [back, -33 mm], [back, -15 mm], [back - 27 mm, 12 mm], [0, 12 mm]]) }
+  taper = cut(taper_plan, outside: true)
+  // why: room for the focus tube, which passes through the middle, and for the ring's stop
+  sketch ring_plan on xy { clear = circle(r: 39 mm) + polygon([[20 mm, -3.2 mm], [52.6 mm, -3.2 mm], [52.6 mm, 10 mm], [20 mm, 10 mm]]) }
+  ring_room = cut(ring_plan)
+  // Cable channel: goes in from outside, snaps at both ends and is loose in the middle
+  sketch channel_plan on xy { channel = circle(d: cable_d + 0.4 mm, center: [cable_x, -24 mm]) + rect(10 mm, cable_d * 0.7, center: [cable_x + 5 mm, -24 mm]) }
+  channel = cut(channel_plan)
+  sketch loose_plan on xy(8 mm) { loose = rect(10 mm, cable_d + 0.4 mm, center: [cable_x + 5 mm, -24 mm]) }
+  loose = cut(loose_plan, depth: 7.2 mm, from: -7.2 mm)
+  // Two M3 x 10 countersunk screws, which also hold the motor
+  sketch head_plan on xy(2.4 mm) { heads = repeat(circle(d: 7 mm), at: [[94 mm, -8.65 mm], [94 mm, -39.35 mm]]) }
+  heads = cut(head_plan, depth: 40 mm, from: -40 mm)
+  // Hole and countersink for each screw
+  sketch screw_plan on xz(8.65 mm) { cone = polygon([[94 mm, -1 mm], [95.8 mm, -1 mm], [95.8 mm, 0.9 mm], [97.2 mm, 2.4 mm], [94 mm, 2.4 mm]]) }
+  screw_hole = cut(screw_plan, axis: y, at: 94 mm)
+  sketch screw_plan_2 on xz(39.35 mm) { cone = polygon([[94 mm, -1 mm], [95.8 mm, -1 mm], [95.8 mm, 0.9 mm], [97.2 mm, 2.4 mm], [94 mm, 2.4 mm]]) }
+  screw_hole_2 = cut(screw_plan_2, axis: y, at: 94 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_0 = place(origin: [94 mm, -8.65 mm, 2.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_1 = place(origin: [94 mm, -39.35 mm, 2.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [back, -24 mm, 0], z: [1, 0, 0])
+}

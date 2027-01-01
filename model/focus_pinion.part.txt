@@ -1,7 +1,7 @@
 partdown 2
 part "Motor gear" {
   material "PLA"
-  color "#26282b"
+  color "#e2b62c"
   // Print it from parts/focuser.
   mass 3 g
   bought

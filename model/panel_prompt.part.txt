@@ -1,5 +1,5 @@
 partdown 3
-part "Vibe 8\" panel" {
+part "Prompt 8\" panel" {
   use plain = part("head_panel.part")
   material "PLA"
   color "#26282b"
@@ -11,7 +11,7 @@ part "Vibe 8\" panel" {
   body = import("head_panel.part")
   param engrave = 1 mm in 0.4..1.2 mm "Engraving depth"
   sketch name_plan on yz {
-    name = text("Vibe 8\"", height: 33 mm, font: bold, at: [0, 50 mm], align: center)
+    name = text("Prompt 8\"", height: 23 mm, font: bold, at: [0, 53 mm], align: center)
     motto = text("Make no mistakes", height: 11.5 mm, font: bold, at: [0, 25 mm], align: center)
     words = name + motto
   }

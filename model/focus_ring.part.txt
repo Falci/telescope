@@ -1,7 +1,7 @@
 partdown 2
 part "Toothed focus ring" {
   material "PLA"
-  color "#26282b"
+  color "#e2b62c"
   // Print it from parts/focuser.
   mass 18 g
   bought

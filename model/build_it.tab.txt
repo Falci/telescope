@@ -130,6 +130,7 @@
     "mid_front.part",
     "rod_cap.part",
     "cable_clip.part",
+    "gear_cover.part",
     "focus_body.part",
     "clamp_nut.part",
     "focus_panel.part",
@@ -204,6 +205,11 @@
    "name": "Extra M20 nuts",
    "note": "Only with the counterweight spider. Same as the three in the drawing, 30 mm across flats. Up to 11, to complete the 14. Buy them as your accessories need them.",
    "count": 11
+  },
+  {
+   "name": "Matte black card, 50 x 66 cm",
+   "note": "Only for the optional shroud, in one layer. Prefer 180 g/m² or heavier.",
+   "count": 3
   }
  ],
  "tools": [
@@ -214,7 +220,8 @@
   "Masking tape",
   "7, 8 and 10 mm wrenches",
   "2, 3 and 4 mm hex (Allen) keys",
-  "Blanket, for assembling on the floor"
+  "Blanket, for assembling on the floor",
+  "Craft knife and ruler"
  ],
  "making": [
   {
@@ -298,7 +305,7 @@
    "steps": [
     {
      "title": "Choose two panels for the head",
-     "note": "There are ten: FALCI, Vibe 8\", Moon, Southern Cross, Saturn, Jupiter, Voyager record, handle, plain and lattice.\nThey all have the same fit: use one at the front and another on the red-dot side. The third segment is always the focuser's.\nDon't lift the telescope by the panels: use the middle ring's handles. The lattice lets side light in.\nThese steps show FALCI and Southern Cross."
+     "note": "There are ten: FALCI, Prompt 8\", Moon, Southern Cross, Saturn, Jupiter, Voyager record, handle, plain and lattice.\nThey all have the same fit: use one at the front and another on the red-dot side. The third segment is always the focuser's.\nDon't lift the telescope by the panels: use the middle ring's handles. The lattice lets side light in.\nThese steps show FALCI and Southern Cross."
     },
     {
      "title": "Print the head upright",
@@ -316,8 +323,8 @@
    ],
    "steps": [
     {
-     "title": "Print the red-dot mount and the small knob",
-     "note": "Mount standing up and knob floor-down, no supports.\nMeasure your M4 insert first: the hole is 5.6 mm, for an insert about 6 mm across. If yours differs, change the hole in the model.",
+     "title": "Print the red-dot mount and the small knob (optional, recommended)",
+     "note": "Skip this if you won't use a red dot.\nMount standing up and knob floor-down, no supports.\nMeasure your M4 insert first: the hole is 5.6 mm, for an insert about 6 mm across. If yours differs, change the hole in the model.",
      "do": "printer_3d"
     },
     {
@@ -461,12 +468,20 @@
     {
      "add": "shoe_inserts[0]",
      "on": "cell",
-     "from": "+x"
+     "from": [
+      0.866,
+      0.5,
+      0
+     ]
     },
     {
      "add": "shoe_inserts[1]",
      "on": "cell",
-     "from": "-x"
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ]
     },
     {
      "add": "shoe_inserts[2]",
@@ -476,12 +491,20 @@
     {
      "add": "shoe_screws[0]",
      "on": "shoe_inserts[0]",
-     "from": "+x"
+     "from": [
+      0.866,
+      0.5,
+      0
+     ]
     },
     {
      "add": "shoe_screws[1]",
      "on": "shoe_inserts[1]",
-     "from": "-x"
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ]
     },
     {
      "add": "shoe_screws[2]",
@@ -1258,7 +1281,7 @@
   },
   {
    "title": "Assemble the motorized focuser",
-   "note": "The motor goes on the side of rod B, the left one.\nSnap the toothed ring into the motor top; it is tight, but must turn afterwards.\nSlide the tube and the grub into the body, thread the tube into the ring and close the two halves with two #10-24 screws and nuts.\nClose the upper window with the panel: two #10-24 screws, and two thumb screws that press on the grub. The Vibe 8\" engraving is on it.\nPut the collet in the tube and thread the collet nut on. It takes 2 in eyepieces directly, and 1.25 in ones through the adapter.\nThe nut pockets are 9.7 mm wide, for #10-24 nuts. An M5 nut is 8 mm and spins in them.",
+   "note": "The motor goes on the side of rod B, the left one.\nSnap the toothed ring into the motor top; it is tight, but must turn afterwards.\nSlide the tube and the grub into the body, thread the tube into the ring and close the two halves with two #10-24 screws and nuts.\nClose the upper window with the panel: two #10-24 screws, and two thumb screws that press on the grub. The Prompt 8\" engraving is on it.\nPut the collet in the tube and thread the collet nut on. It takes 2 in eyepieces directly, and 1.25 in ones through the adapter.\nThe nut pockets are 9.7 mm wide, for #10-24 nuts. An M5 nut is 8 mm and spins in them.",
    "moves": [
     {
      "add": "focus_plate",
@@ -1293,6 +1316,43 @@
      "add": "focus_panel",
      "on": "focus_body",
      "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Cover the gears",
+   "note": "Remove the motor's two outer screws and put the cover on, with its channel toward rod B.\nUse two M3 x 10 countersunk screws: they hold both the cover and the motor. Don't use longer ones; these enter the motor only about 2.6 mm.\nTurn the small gear by hand: nothing may rub. The big toothed ring stays open.",
+   "moves": [
+    {
+     "add": "gear_cover",
+     "on": "focus_plate",
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ]
+    },
+    {
+     "add": "cover_screws[0]",
+     "on": "gear_cover",
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "cover_screws[1]",
+     "on": "gear_cover",
+     "from": [
+      -0.866,
+      0.5,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
     }
    ]
   },
@@ -1467,8 +1527,8 @@
    ]
   },
   {
-   "title": "Snap the red dot onto rod A",
-   "note": "Measure your finder's foot first: if it differs from the slot, change the model before printing.\nPass the M4 x 16 through the small knob until its head enters the hex, with a drop of glue away from the thread, and screw it into the insert.\nSlide the red dot in and lock it with your fingers only.\nPush the assembly from outside onto rod A, the back one, until it clicks. To remove it, pull.\nTo adjust, slide or turn it by hand, then realign on a distant target.",
+   "title": "Snap the red dot onto rod A (optional, recommended)",
+   "note": "It helps you aim: the eyepiece shows only a narrow field. Without it, skip this step and balance again; you may need fewer nuts.\nMeasure your finder's foot first: if it differs from the slot, change the model before printing.\nPass the M4 x 16 through the small knob until its head enters the hex, with a drop of glue away from the thread, and screw it into the insert.\nSlide the red dot in and lock it with your fingers only.\nPush the assembly from outside onto rod A, the back one, until it clicks. To remove it, pull.\nTo adjust, slide or turn it by hand, then realign on a distant target.",
    "moves": [
     {
      "add": "finder_shoe",
@@ -1522,7 +1582,7 @@
   },
   {
    "title": "Run the cables along the tube",
-   "note": "USB: leave an 8 cm loop at the camera, for the 20 mm of focus travel.\nBoth run down rod B, each in its own channel.\nAt the middle ring, pass them between rod B and the left wheel and strap them through the two slots.\nLeave the plugs there, so the tube can come off the base.",
+   "note": "USB: press the cable into the gear cover's channel, from outside, until it snaps in at the top and bottom.\nWith the focuser all the way out, leave about 3 cm of slack between the camera and the channel. The loop must not touch the toothed ring.\nIf the cable slides in the channel, wrap a turn of electrical tape around it.\nBoth run down rod B, each in its own channel.\nAt the middle ring, pass them between rod B and the left wheel and strap them through the two slots.\nLeave the plugs there, so the tube can come off the base.",
    "wires": [
     {
      "color": "black",
@@ -1543,6 +1603,36 @@
       "559.0 mm"
      ],
      "via": [
+      [
+       "-260.1 mm",
+       "115.5 mm",
+       "1545.0 mm"
+      ],
+      [
+       "-282.6 mm",
+       "76.5 mm",
+       "1535.0 mm"
+      ],
+      [
+       "-258.8 mm",
+       "27.7 mm",
+       "1529.0 mm"
+      ],
+      [
+       "-208.6 mm",
+       "-1.3 mm",
+       "1529.0 mm"
+      ],
+      [
+       "-189.5 mm",
+       "-12.3 mm",
+       "1529.0 mm"
+      ],
+      [
+       "-163.0 mm",
+       "-36.4 mm",
+       "1508.0 mm"
+      ],
       [
        "-119.2 mm",
        "-78.7 mm",
@@ -1616,6 +1706,13 @@
       ]
      ]
     }
+   ]
+  },
+  {
+   "title": "Fit the card shroud (optional)",
+   "note": "Keep the transport cover on the mirror until the end.\nPrint twelve thirds of the Light shroud ring in black: four rings. Try one third on the rod and on a scrap of card first.\nFrom inside, push each third's C onto its rod. Slide the three until their joints lock. The rings' base sits 50, 265, 480 and 695 mm above the wheels' axis, with the tips at the bottom.\nCut three sheets into four strips. Lower tube: 491 x 474 and 258 x 474 mm. Upper tube: 491 x 351 and 258 x 351 mm. Both narrow ones come from the same sheet.\nMake 6 mm holes 12 mm from the side edge, then every 77.7 mm. Heights from the bottom edge: 34, 249 and 464 mm on the lower tube; 10 and 225 mm on the upper one.\nPass the strips between the rods and, from inside, press the holes onto the tips. The seams sit at the rods, and the two tubes overlap at the third ring.\nWith only three rings, use 50, 372 and 695 mm and mark the holes at those heights.\nLook down the tube: nothing may hang inward. Then balance again: expect two or three more M20 nuts.",
+   "show": [
+    "rods"
    ]
   },
   {
@@ -1695,7 +1792,7 @@
   },
   {
    "title": "Before use",
-   "note": "Never point it at or near the Sun: it blinds instantly and can start a fire.\nCover both mirrors during the day.\nDon't leave it in a car or a tent in the sun: PLA softens near 55 °C, and black heats up faster.\nBefore each outing, check that the mirror doesn't move, and the secondary's ring and cord, the red-dot lock, the three top caps, the knobs and the counterweight nuts."
+   "note": "Never point it at or near the Sun: it blinds instantly and can start a fire.\nCover both mirrors during the day.\nDon't leave it in a car or a tent in the sun: PLA softens near 55 °C, and black heats up faster.\nBefore each outing, check that the mirror doesn't move, and the secondary's ring and cord, the red-dot lock (if fitted), the three top caps, the knobs and the counterweight nuts."
   }
  ]
 }
