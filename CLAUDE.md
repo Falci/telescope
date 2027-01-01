@@ -1,6 +1,6 @@
 # Vibe 8" telescope
 
-3D-printable body for a 203 mm f/7.9 Newtonian telescope. Not printed or assembled yet. `README.md` is the guide for people; this file holds the rules for changing the project.
+3D-printable body for a 203 mm f/7.9 Newtonian telescope. Currently v0: being printed and tested, not assembled yet. `README.md` is the guide for people; this file holds the rules for changing the project.
 
 ## Layout
 
@@ -10,6 +10,22 @@
 - `images/`: README pictures.
 
 The interactive model (<https://s.falci.me/telescope>) is in Portuguese; `model/` is its English copy. A change to one must reach the other.
+
+## Versions
+
+**v0 (now, 0.1.0): the owner's telescope.** Print, test, fix, repeat. Measurements of the owner's parts, the README checklist and notes about the owner's mount belong here.
+
+- Each round of printing and fixes that the owner accepts is a new minor version (0.2.0, 0.3.0...). Update the number in `README.md` and here, and tag the commit (`v0.2.0`) when the owner asks to commit.
+- When a part is printed or a real measurement arrives, tick or update the checklist and replace the assumption in `model/`.
+
+**v1.0.0: a generic project.** Only when the owner says that the telescope is ready. Then:
+
+- Remove the README checklist, "work in progress" and this v0 section.
+- Turn the owner's measurements into documented parameters: focal length and rod length (give the formula, not only the result), spare length at the feet, primary diameter, thickness and weight, secondary size, red-dot foot, insert sizes, mount height and base plate.
+- Say which nominal sizes the supplied STLs are for, and what to change and re-export for other parts.
+- Remove "the owner" and "the author's mount" from the README, the model's comments and the guides. Replace the FALCI panel as the default front panel with a neutral one; it can stay as an option.
+- Update the strength estimates and instructions with what was learned from the real build.
+- Keep the credits, licenses and safety notes.
 
 ## Design rules
 

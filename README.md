@@ -4,7 +4,7 @@ A 3D-printable body for a 203 mm, 1600 mm nominal focal length (f/7.9) Newtonian
 
 ![Telescope](images/telescope.png)
 
-Work in progress: this version has not been printed or assembled yet.
+**Version 0.1.0, work in progress.** The telescope has not been assembled yet. During v0, the design is fitted to the author's own mirror, hardware and mount, and changes as parts are printed and tested. v1 will be the finished telescope, as a generic project for anyone to adapt.
 
 Interactive model and assembly guide: <https://s.falci.me/telescope> (private to the owner, in Portuguese).
 
@@ -27,6 +27,8 @@ Designed for a printer with a 220 x 220 x 220 mm build volume (a Creality Ender-
 | `CLAUDE.md` | the project's rules, for continuing it with Claude Code |
 
 ## Before printing the real parts
+
+The author's checklist for v0. It goes away in v1.
 
 - [ ] Test batch 1 fits, and was repeated with the final filament
 - [ ] Test batches 2 and 3 checked
