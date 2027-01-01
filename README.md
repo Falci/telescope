@@ -31,11 +31,11 @@ Designed for a printer with a 220 x 220 x 220 mm build volume (a Creality Ender-
 The author's checklist for v0. It goes away in v1.
 
 - [ ] Test batch 1 fits, and was repeated with the final filament
-- [ ] Test batches 2 and 3 checked (passed so far: `2-m3-pilot`, `2-secondary-ring`; `2-red-dot-knob` needed a wider screw hole, now 4.8 mm)
+- [ ] Test batches 2 and 3 checked (passed so far: `2-m3-pilot`, `2-secondary-ring`, `2-spider-hub`, `2-wheel-hub`, and `2-red-dot-knob` with its screw hole widened to 4.8 mm)
 - [x] Primary's focal length measured: 1591 mm (it sets the tube length; measure again with a new mirror)
 - [ ] Primary's diameter and thickness measured (design: 203 mm and 22 mm)
 - [ ] New secondary bought and measured (design: 50 mm minor axis, 12 mm thick)
-- [x] Red-dot foot checked: the printed mount holds the finder, even without the lock
+- [x] Red-dot mount ready: printed, with the insert and the knob fitted; it holds the finder even without the lock
 - [ ] Focuser body printed and its holes checked with the batch 3 template
 
 ## Tests
