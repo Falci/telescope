@@ -10,7 +10,8 @@ part "Small M4 knob" {
   param head_fit = 7.15 mm in 7..7.5 mm "M4 head pocket (7 mm across flats)"
   sketch knob_plan on xy(4.5 mm) { knob = circle(d: width - 2.6 mm) + spin(circle(d: 3.4 mm, center: [width / 2 - 1.7 mm, 0]), count: 8) }
   knob = extrude(knob_plan, thick)
-  sketch hole_plan on xy(4.5 mm) { hole = circle(d: 4.4 mm) }
+  // why: 4.4 mm printed too tight for an M4 and had to be sanded
+  sketch hole_plan on xy(4.5 mm) { hole = circle(d: 4.8 mm) }
   hole = cut(hole_plan)
   // why: the head goes in from outside, in view; the 2.5 mm floor leaves enough screw for the insert and the foot
   frame outside = place(origin: [0, 0, 4.5 mm + thick], z: [0, 0, 1], x: [1, 0, 0])

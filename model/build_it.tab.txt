@@ -323,13 +323,13 @@
    ],
    "steps": [
     {
-     "title": "Print the red-dot mount and the small knob (optional, recommended)",
-     "note": "Skip this if you won't use a red dot.\nMount standing up and knob floor-down, no supports.\nMeasure your M4 insert first: the hole is 5.6 mm, for an insert about 6 mm across. If yours differs, change the hole in the model.",
+     "title": "Print the red-dot mount (optional, recommended)",
+     "note": "Skip this if you won't use a red dot.\nMount standing up, no supports.\nThe small knob is optional, like the M4 screw and insert: they only lock the red dot, and the mount can hold it by friction. Print the mount first and try it. The knob prints floor-down.\nIf you use the lock, measure your M4 insert first: the hole is 5.6 mm, for an insert about 6 mm across. If yours differs, change the hole in the model.",
      "do": "printer_3d"
     },
     {
-     "title": "Heat-set the insert",
-     "note": "Soldering iron at about 210 °C, with an insert tip if you have one. Work in a ventilated place: the iron and brass burn.\nRest the insert on the outer hole and let the heat sink it, straight, until flush with the face.\nLet it cool and try an M4 by hand. If plastic got into the hole, run the screw through slowly."
+     "title": "Heat-set the insert (optional)",
+     "note": "Only for the red-dot lock.\nSoldering iron at about 210 °C, with an insert tip if you have one. Work in a ventilated place: the iron and brass burn.\nRest the insert on the outer hole and let the heat sink it, straight, until flush with the face.\nLet it cool and try an M4 by hand. If plastic got into the hole, run the screw through slowly."
     }
    ]
   }
@@ -1384,7 +1384,7 @@
   },
   {
    "title": "Attach the retaining ring",
-   "note": "Before gluing, try the ring on the holder and check that its three holes meet the pilot holes. Clear them to 2.6 mm if needed.\nWith the glue still fresh, slide the ring on from the front, without touching the mirrored face.\nFit three M3 x 10 countersunk screws and stop as soon as they touch.\nLet it cure lying down for at least 48 hours. The ring should hold the glass if the glue lets go.",
+   "note": "Before gluing, try the ring on the holder and check that its three holes meet the pilot holes. Clear them to 2.6 mm if needed.\nStill without the glass, run each M3 in once, slowly, to cut its thread, and take it out. It should be tight; if the plastic cracks or whitens, clear the hole to 2.8 mm.\nWith the glue still fresh, slide the ring on from the front, without touching the mirrored face.\nFit three M3 x 10 countersunk screws and stop as soon as they touch.\nLet it cure lying down for at least 48 hours. The ring should hold the glass if the glue lets go.",
    "moves": [
     {
      "add": "ring",
@@ -1528,7 +1528,7 @@
   },
   {
    "title": "Snap the red dot onto rod A (optional, recommended)",
-   "note": "It helps you aim: the eyepiece shows only a narrow field. Without it, skip this step and balance again; you may need fewer nuts.\nMeasure your finder's foot first: if it differs from the slot, change the model before printing.\nPass the M4 x 16 through the small knob until its head enters the hex, with a drop of glue away from the thread, and screw it into the insert.\nSlide the red dot in and lock it with your fingers only.\nPush the assembly from outside onto rod A, the back one, until it clicks. To remove it, pull.\nTo adjust, slide or turn it by hand, then realign on a distant target.",
+   "note": "It helps you aim: the eyepiece shows only a narrow field. Without it, skip this step and balance again; you may need fewer nuts.\nMeasure your finder's foot first: if it differs from the slot, change the model before printing.\nSlide the red dot in. If it stays put when you shake the mount, it needs no lock.\nOptional lock: pass the M4 x 16 through the small knob until its head enters the hex, with a drop of glue away from the thread, and screw it into the insert, with your fingers only.\nPush the assembly from outside onto rod A, the back one, until it clicks. To remove it, pull.\nTo adjust, slide or turn it by hand, then realign on a distant target.",
    "moves": [
     {
      "add": "finder_shoe",

@@ -31,11 +31,11 @@ Designed for a printer with a 220 x 220 x 220 mm build volume (a Creality Ender-
 The author's checklist for v0. It goes away in v1.
 
 - [ ] Test batch 1 fits, and was repeated with the final filament
-- [ ] Test batches 2 and 3 checked
+- [ ] Test batches 2 and 3 checked (passed so far: `2-m3-pilot`, `2-secondary-ring`; `2-red-dot-knob` needed a wider screw hole, now 4.8 mm)
 - [x] Primary's focal length measured: 1591 mm (it sets the tube length; measure again with a new mirror)
 - [ ] Primary's diameter and thickness measured (design: 203 mm and 22 mm)
 - [ ] New secondary bought and measured (design: 50 mm minor axis, 12 mm thick)
-- [ ] Red-dot foot measured
+- [x] Red-dot foot checked: the printed mount holds the finder, even without the lock
 - [ ] Focuser body printed and its holes checked with the batch 3 template
 
 ## Tests
@@ -59,12 +59,12 @@ The author's checklist for v0. It goes away in v1.
 | `2-spider-hub` | screw and nut pocket | M4 screw, plain M4 nut |
 | `2-wheel-hub` | wheel screws, 25 mm apart | two M4 screws, M4 lock nuts, altitude wheel |
 | `2-red-dot-clip` | clip on the rod, sight's foot, insert hole | aluminum rod, red-dot, M4 insert |
-| `2-red-dot-knob` | hex head pocket; this is the real part, so keep it if it fits | M4 x 16 hex head screw |
+| `2-red-dot-knob` | hex head pocket and screw hole; this is the real part, so keep it if it fits | M4 x 16 hex head screw |
 | `2-cable-clip` | clip on the rod | aluminum rod, 5 mm cable |
 | `2-focuser-mount-nut` | nut channel | M5 x 12, M5 nut |
 | `2-cell-screw` | hex head pocket in the mirror cell | M5 x 50 hex head |
 | `2-counterweight-nut` | one station of the counterweight spider: hex head pocket and centering boss | M5 x 50 hex head, `1-knob`, M20 nut |
-| `2-secondary-ring`, `2-m3-pilot` | countersink and screw into plastic; print both | M3 x 10 countersunk screw |
+| `2-secondary-ring`, `2-m3-pilot` | countersink and screw into plastic; print both. The M3 cuts its own thread, so it should be tight, without cracking | M3 x 10 countersunk screw |
 | `3-mirror-post`, `3-mirror-shoe` | one post of the mirror cell: shoe slot and insert hole | short M4 insert, M4 x 6 grub screw, 2 mm EVA |
 | `3-cover-rail`, `3-cover-tab` | the transport cover's click: it should slide in and out by hand | each other |
 | `3-mirror-ring` | clearance around the primary; needs a 210 mm bed | primary mirror |
@@ -89,7 +89,7 @@ PLA, 4 walls unless noted, no supports. `_xN` in a file name is the quantity; wi
 | `mirrors/secondary-retaining-ring` | 1 | 100% |
 | `accessories/counterweight-spider` | 1, optional | 25% |
 | `accessories/red-dot-mount` | 1, optional but recommended | 30% |
-| `accessories/red-dot-knob` | 1, with the red-dot mount | 40% |
+| `accessories/red-dot-knob` | 1, optional: only for the red-dot lock | 40% |
 | `accessories/cable-clip_x4` | 4 | 40% |
 | `accessories/shroud-ring-third_x12` | 12 for four rings, or 9 for three; optional | 40% |
 | `mirrors/secondary-holder` | 1 | 20% |
@@ -204,7 +204,7 @@ The + is 0.6 mm wide, a single line with a 0.4 mm nozzle: check in the slicer th
 | M4 x 30 hex head and M4 washer | 1 each | secondary center |
 | M4 x 20 hex head | 3 | secondary alignment |
 | M4 x 16 hex head | 1 | optional red-dot lock, inside the small knob |
-| M4 heat-set insert, about 6 mm across, up to 8 mm long | 1 | optional red-dot mount; measure yours, the hole is 5.6 mm |
+| M4 heat-set insert, about 6 mm across, up to 8 mm long | 1 | optional red-dot lock; measure yours, the hole is 5.6 mm |
 | M4 nylon lock nut | 9 | 8 on the wheels, 1 on the secondary |
 | Plain M4 nut | 3 | secondary |
 | M3 x 10 countersunk | 3, or 5 with the motorized focuser | secondary retaining ring; gear cover |
@@ -217,7 +217,7 @@ The + is 0.6 mm wide, a single line with a 0.4 mm nozzle: check in the slicer th
 | M20 nut | 2 to 4 to start, up to 14 | counterweight spider only |
 | Rubber foot for 20 mm tube | 3 | feet |
 
-You also need a 203 mm f/7.9 primary mirror, a 50 mm (minor axis) flat elliptical secondary and an eyepiece. A red-dot finder is optional but recommended: the eyepiece shows only a narrow field, so aiming without one is slow. If you leave it out, balance the tube again; you may need fewer nuts.
+You also need a 203 mm f/7.9 primary mirror, a 50 mm (minor axis) flat elliptical secondary and an eyepiece. A red-dot finder is optional but recommended: the eyepiece shows only a narrow field, so aiming without one is slow. Its lock (small knob, M4 x 16 and M4 insert) is optional too: the mount can hold the finder by friction, so try it without the lock first. If you leave the finder out, balance the tube again; you may need fewer nuts.
 
 The #10-24 list follows the original Leavitt guide and hasn't been checked in an assembly of this version.
 
